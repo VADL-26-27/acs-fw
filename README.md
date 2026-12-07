@@ -9,7 +9,7 @@
    - Data logging
 2. Pressure cooker testing
 3. HIL Testing
- - Video with fins toggling integrated in the vehicle working with past flight data injection (if possible use JSBSim)
+   - Video with fins toggling integrated in the vehicle working with past flight data injection (if possible use JSBSim)
 
 ## Development Workflow
 
