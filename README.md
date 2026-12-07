@@ -17,6 +17,10 @@
  - update vn config
  - write out worst case fault tolerance; fin stuck at an angle, do we correct to that angle? fully explain
 
+## Block Diagram Link
+
+https://lucid.app/lucidchart/9d4fdc42-3dff-42b3-be4f-707cf234e2de/edit?viewport_loc=-1028%2C-48%2C3330%2C1967%2C0_0&invitationId=inv_dc4200bf-fd9b-4b88-8f4d-4666297820d0
+
 ## Development Workflow
 
 ### Creating a Github Issue, branch, and developing on it
