@@ -11,6 +11,12 @@
 3. HIL Testing
    - Video with fins toggling integrated in the vehicle working with past flight data injection (if possible use JSBSim)
 
+## Questions to answer
+
+ - MECO transition?
+ - update vn config
+ - write out worst case fault tolerance; fin stuck at an angle, do we correct to that angle? fully explain
+
 ## Development Workflow
 
 ### Creating a Github Issue, branch, and developing on it
