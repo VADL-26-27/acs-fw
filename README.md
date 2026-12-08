@@ -10,6 +10,7 @@
    - Encoder check will detect an incorrect shaft position out of any of the three shafts
    - Fault handler will correct all fins to the same position
    - Logging will give data on all stated fields
+   - GPIO pin will be toggled during the 20Hz control loop and watched on an oscilloscope to ensure that the 20Hz deadline is being met and not overrun with computation time
 
 3. Full system HIL testing
    - Video with fins toggling integrated in the vehicle working with past flight data injection. 
