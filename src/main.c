@@ -165,7 +165,7 @@ int main(void) {
     }
 
     while (1) {
-      // Search for the packet header.
+      // Search for the packet header
       if (!synced) {
         if (!usart_read(&uart1, &imu_packet[0], 1U)) {
           break; // No more bytes available.

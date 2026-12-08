@@ -7,7 +7,7 @@
 #define LAUNCH_ACCEL_THRESH 1.5f          /* G */
 #define LAUNCH_TIME_THRESH 50u            /* ms */
 #define MECO_ACCEL_THRESH 2.0f            /* G */
-#define MECO_ALTITUDE_THRESH 200.0f        /* ft */
+#define MECO_ALTITUDE_THRESH 200.0f       /* ft */
 #define MECO_TIME_THRESH 100u             /* ms */
 #define DESCENT_ALTITUDE_THRESH 200.0f    /* ft */
 #define DESCENT_TIME_THRESH 100u          /* ms */
