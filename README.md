@@ -2,7 +2,7 @@
 
 ## Testplan Desliverables
 
-1. Unit testing (not integrated, individual tests making sure things work independently)
+1. Unit testing (more details on individual issues)
    - MECO transition will have several HIL runs and pressure cooker runs.
    - MPC will match source of truth exactly for a wide range of inputs
    - Servo driver will turn the servo to the requested position
