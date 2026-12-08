@@ -20,8 +20,6 @@
 
 ## Questions to answer
 
- - MECO transition?
- - update vn config
  - write out worst case fault tolerance; fin stuck at an angle, do we correct to that angle? fully explain
 
 ## Block Diagram Link
