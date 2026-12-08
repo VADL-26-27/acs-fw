@@ -3,7 +3,7 @@
 ## Testplan Desliverables
 
 1. Unit testing (not integrated, individual tests making sure things work independently)
-   - MECO transition will have several HIL runs. Will validate backup altitude trigger with pressure testing (accel is always 0)
+   - MECO transition will have several HIL runs and pressure cooker runs.
    - MPC will match source of truth exactly for a wide range of inputs
    - Servo driver will turn the servo to the requested position
    - Encoder driver will accurately read shaft position
