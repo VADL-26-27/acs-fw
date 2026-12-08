@@ -7,6 +7,7 @@
 
 #define USART1_PRIORITY 4
 #define USART2_PRIORITY 8
+#define USART6_PRIORITY 5
 
 typedef struct usart usart_t;
 
@@ -19,6 +20,8 @@ struct usart {
   uint32_t clock_hz;
   uint32_t baud_rate;
 
+  bool half_duplex;
+
   void (*enable_clock)(void);
   void (*init_gpio)(void);
 };
@@ -30,5 +33,6 @@ void usart_handle_irq(usart_t *port);
 
 void usart_1_enable_clock(void);
 void usart_2_enable_clock(void);
+void usart_6_enable_clock(void);
 
 #endif // USART_H_

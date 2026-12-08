@@ -10,3 +10,8 @@ void USART2_IRQHandler(void)
 {
     usart_handle_irq(&uart2);
 }
+
+void USART6_IRQHandler(void)
+{
+    usart_handle_irq(&uart6);
+}
