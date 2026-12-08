@@ -1,15 +1,22 @@
 # acs-fw
 
 ## Testplan Desliverables
+
 1. Unit testing (not integrated, individual tests making sure things work independently)
-   - Servo actuation and load testing
-   - Encoder testing
-   - Power supply testing (buck for electronics and for servo)
-   - IMU reading
-   - Data logging
-2. Pressure cooker testing
-3. HIL Testing
-   - Video with fins toggling integrated in the vehicle working with past flight data injection (if possible use JSBSim)
+ - MECO transition will have several HIL runs. Will validate backup altitude trigger with pressure testing (accel is always 0)
+ - MPC will match source of truth exactly for a wide range of inputs
+ - Servo driver will turn the servo to the requested position
+ - Encoder driver will accurately read shaft position
+ - Encoder check will detect an incorrect shaft position out of any of the three shafts
+ - Fault handler will correct all fins to the same position
+ - Logging will give data on all stated fields
+
+3. Full system HIL testing
+   - Video with fins toggling integrated in the vehicle working with past flight data injection. 
+   - Each run will have:
+       - Expected MECO period and active ACS period (1 sec after MECO)
+       - Expected fin angle cmd and fin angle profile
+       - Expected EKF data, raw data
 
 ## Questions to answer
 
