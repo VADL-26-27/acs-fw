@@ -1,6 +1,6 @@
 # acs-fw
 
-## Testplan Desliverables
+## Testplan Deliverables
 
 1. Unit testing (more details on individual issues)
    - MECO transition will have several HIL runs and pressure cooker runs.
