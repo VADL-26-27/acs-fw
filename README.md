@@ -18,6 +18,8 @@
        - Expected MECO period and active ACS period (1 sec after MECO)
        - Expected fin angle cmd and fin angle profile
        - Expected EKF data, raw data
+   - Fault injection
+       - Decoupling motor from encoder mid-flight to simulate mechanical failure, ACS will stop
 
 ## Questions to answer
 
