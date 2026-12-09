@@ -2,16 +2,19 @@ function [d_cmd, apo_pred, state, info] = acs_mpc_step(meas, state, P, csv_file)
 % ACS_MPC_STEP  One 20 Hz tick of the ACS MPC, as a single callable function.
 %
 %   [d_cmd, apo_pred, state, info] = acs_mpc_step(meas, state, P, csv_file)
-%   [P0, state0]                    = acs_mpc_step('defaults')      % default parameters and a fresh state
+%   [P0, state0]                    = acs_mpc_step('defaults')      % constants (no drag table) and a fresh state
 %
 %   Extracted from the sims team (acs_update.m MPC branch + acs_mpc_step.m + acs_fin_aero.m) and
 %   brought in line with "ACS Flight Software: Math & Logic Specification for C Implementation":
 %     * MPC model is vertical motion + fin lag only. Roll states are removed (their cost weights were 0,
 %       so the plan is unchanged). Roll rate p is used only to pick the fin direction s [E28].
 %     * Total-vehicle drag coefficient comes from a lookup table C_D(|delta|, v) (bilinear, clamped).
+%       The table carries its own angle and velocity lists, so it can be any size.
 %       It REPLACES the body C_D; nothing is added to it. This replaces acs_fin_aero.m.
 %     * Optional actuation check: skip the MPC (fins stowed) when the stowed apogee is already at or
 %       below target + h_band, with hysteresis.
+%   Physics shared with acs_controller lives in the package folder +acs_model (one C module, acs_model.c):
+%     acs_model.air_density(h, P) and acs_model.drag_coefficient(fin_angle, v, P.lut).
 %   The caller owns the gate (spec Section 5): call this only on ticks where the gate is open.
 %   When the gate closes for a normal reason, pass state = [] next time (clears plan, d_prev, s).
 %
@@ -25,7 +28,9 @@ function [d_cmd, apo_pred, state, info] = acs_mpc_step(meas, state, P, csv_file)
 %     .c        [-]      drag scale from the estimator [E20], > 0
 %     .case_id  (optional, char) label copied to the CSV row
 %   state     struct returned by the previous call, or [] for a fresh start
-%   P         parameter struct, or [] for defaults (see default_params below)
+%   P         parameter struct, required: the constants from acs_mpc_step('defaults') plus
+%               P.lut  the drag table, loaded ONCE at boot by the caller (acs_controller does this):
+%                      P.lut = acs_model.load_drag_table(file)  or  acs_model.placeholder_drag_table(P)
 %   csv_file  (optional, char) if non-empty, one row is appended per call (header written if new)
 %
 % OUTPUTS
@@ -53,7 +58,10 @@ function [d_cmd, apo_pred, state, info] = acs_mpc_step(meas, state, P, csv_file)
         return
     end
     if nargin < 2 || isempty(state), state = init_state(); end
-    if nargin < 3 || isempty(P),     P = default_params(); end
+    if nargin < 3 || ~isstruct(P) || ~isfield(P, 'lut')
+        error('acs_mpc_step:params', ['P must include the drag table P.lut, loaded once at boot, e.g. ', ...
+              'P = acs_mpc_step(''defaults''); P.lut = acs_model.placeholder_drag_table(P);']);
+    end
     if nargin < 4, csv_file = ''; end
     if ~isfield(meas, 'case_id'), meas.case_id = ''; end
 
@@ -194,8 +202,8 @@ end
 function Xd = fmodel(X, d_cmd, c, P)
 % Vertical flight + fin lag [E21][A14]. X = [h; v; delta_s], one column per candidate.
     h = X(1, :);  v = X(2, :);  ds = X(3, :);
-    q  = 0.5 * rho(h, P) .* v.^2;
-    vd = -P.g - q .* P.A .* c .* cd_lut(ds, v, P.lut) / P.m;
+    q  = 0.5 * acs_model.air_density(h, P) .* v.^2;
+    vd = -P.g - q .* P.A .* c .* acs_model.drag_coefficient(ds, v, P.lut) / P.m;
     Xd = [v; vd; (d_cmd - ds) / P.tau];
 end
 
@@ -206,36 +214,12 @@ function hh = apogee_hold(h, v, d, c, P)
     v0 = max(v, 1);  dw = v0 / n;  hh = h;
     for j = 1:n
         w  = v0 - (j - 1) * dw;
-        k1 = rho(hh, P) .* c .* cd_lut(d, w, P.lut) * P.A / (2 * P.m);
+        k1 = acs_model.air_density(hh, P) .* c .* acs_model.drag_coefficient(d, w, P.lut) * P.A / (2 * P.m);
         f1 = w ./ (P.g + k1 .* w.^2);
         hm = hh + 0.5 * dw .* f1;  wm = w - 0.5 * dw;
-        k2 = rho(hm, P) .* c .* cd_lut(d, wm, P.lut) * P.A / (2 * P.m);
+        k2 = acs_model.air_density(hm, P) .* c .* acs_model.drag_coefficient(d, wm, P.lut) * P.A / (2 * P.m);
         hh = hh + dw .* wm ./ (P.g + k2 .* wm.^2);
     end
-end
-
-function r = rho(h, P)
-% Air density [E1], identical to rho_h in simulate_ascent.m. h in m AGL.
-    pr = 101325 * (1 - 0.0065 * (h + P.h_launch) / P.T0).^5.255;
-    r  = pr ./ (287.058 * (P.T0 - 0.0065 * h));
-end
-
-function cd = cd_lut(delta, v, L)
-% Total-vehicle C_D from the table, bilinear on a uniform grid, inputs clamped (spec Section 6).
-% L.cd is n_ang x n_vel: row j = angle L.ang0 + (j-1)*L.dang [rad], column i = velocity L.vel0 + (i-1)*L.dvel [m/s].
-    a = abs(delta);
-    a = min(max(a, L.ang0), L.ang0 + (L.n_ang - 1) * L.dang);
-    v = min(max(v, L.vel0), L.vel0 + (L.n_vel - 1) * L.dvel);
-    j = min(floor((a - L.ang0) / L.dang), L.n_ang - 2);       % 0-based row below
-    i = min(floor((v - L.vel0) / L.dvel), L.n_vel - 2);       % 0-based column below
-    ta = (a - (L.ang0 + j * L.dang)) / L.dang;
-    tv = (v - (L.vel0 + i * L.dvel)) / L.dvel;
-    T  = L.cd;  sz = size(T);
-    c00 = T(sub2ind(sz, j + 1, i + 1));  c01 = T(sub2ind(sz, j + 1, i + 2));
-    c10 = T(sub2ind(sz, j + 2, i + 1));  c11 = T(sub2ind(sz, j + 2, i + 2));
-    c_lo = (1 - tv) .* c00 + tv .* c01;
-    c_hi = (1 - tv) .* c10 + tv .* c11;
-    cd = (1 - ta) .* c_lo + ta .* c_hi;
 end
 
 % =================================================================================================
@@ -282,23 +266,8 @@ function P = default_params()
     P.skip_if_not_needed = true;       % actuation check (spec Section 5)
     P.h_band   = 5;                    % [m] accepted overshoot (placeholder)
     P.max_fails = 3;                   % consecutive failures that latch the fault
-    P.lut      = default_lut(P);
-end
-
-function L = default_lut(P)
-% PLACEHOLDER table until CFD is loaded: the simulation's model, velocity independent:
-%   C_D = 0.391 + 3*S_f*C_Nf(delta)*sin(delta)/A,  C_Nf = C_Nmax*tanh(C_Na*delta/C_Nmax)
-    in = 1 / 39.3701;
-    Sf = (3.65 * in) * (4.24 * in);    % fin planform area [m^2]
-    AR = 2 * (4.24 * in) / (3.65 * in);
-    beta = sqrt(1 - 0.4^2);
-    CNa = 2 * pi * AR / (2 + sqrt(4 + (beta * AR)^2));
-    CNmax = 1.28;
-    L.ang0 = 0;  L.dang = 5 * pi / 180;  L.n_ang = 19;     % 0..90 deg
-    L.vel0 = 0;  L.dvel = 10;            L.n_vel = 17;     % 0..160 m/s (covers 500 ft/s)
-    ang = L.ang0 + (0:L.n_ang - 1)' * L.dang;
-    cd_ang = 0.391 + 3 * Sf * CNmax * tanh(CNa * ang / CNmax) .* sin(ang) / P.A;
-    L.cd = cd_ang * ones(1, L.n_vel);
+    % P.lut (the drag table) is NOT set here: the caller loads it once at boot (acs_controller does).
+    % Air density and the table lookup live in the shared module +acs_model.
 end
 
 % =================================================================================================
