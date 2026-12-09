@@ -1,0 +1,1562 @@
+Archive member included to satisfy reference by file (symbol)
+
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
+                              build/vn_kalman.o (powf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o) (finitef)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
+                              build/vn_kalman.o (cosf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
+                              build/vn_kalman.o (sinf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o) (__kernel_cosf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o) (__kernel_sinf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o) (__ieee754_powf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o) (__ieee754_rem_pio2f)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o) (__math_uflowf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o) (scalbnf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o) (fabsf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o) (__kernel_rem_pio2f)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o) (__ieee754_sqrtf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o) (floorf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+                              build/flash_mem.o (memcmp)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+                              build/flash_mem.o (memset)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o) (__errno)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-init.o)
+                              build/startup.o (__libc_init_array)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+                              build/flash_mem.o (memcpy)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+                              build/main.o (strlen)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o) (_impure_ptr)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o) (__sf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o) (__retarget_lock_init_recursive)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o) (_malloc_r)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o) (__malloc_lock)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o) (_fwalk_sglue)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o) (_fclose_r)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o) (__sflush_r)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o) (__sread)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o) (_close_r)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o) (errno)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o) (_lseek_r)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o) (_read_r)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o) (_sbrk_r)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o) (_write_r)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o) (sysconf)
+/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+                              /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o) (_free_r)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 build/flash_mem.o
+ .data          0x00000000        0x0 build/flash_mem.o
+ .bss           0x00000000        0x0 build/flash_mem.o
+ .text          0x00000000        0x0 build/flight_state_logic.o
+ .data          0x00000000        0x0 build/flight_state_logic.o
+ .bss           0x00000000        0x0 build/flight_state_logic.o
+ .bss.max_altitude
+                0x00000000        0x4 build/flight_state_logic.o
+ .text          0x00000000        0x0 build/hardware.o
+ .data          0x00000000        0x0 build/hardware.o
+ .bss           0x00000000        0x0 build/hardware.o
+ .text          0x00000000        0x0 build/imu.o
+ .data          0x00000000        0x0 build/imu.o
+ .bss           0x00000000        0x0 build/imu.o
+ .text          0x00000000        0x0 build/latch.o
+ .data          0x00000000        0x0 build/latch.o
+ .bss           0x00000000        0x0 build/latch.o
+ .text          0x00000000        0x0 build/log.o
+ .data          0x00000000        0x0 build/log.o
+ .bss           0x00000000        0x0 build/log.o
+ .text          0x00000000        0x0 build/main.o
+ .data          0x00000000        0x0 build/main.o
+ .bss           0x00000000        0x0 build/main.o
+ .data.delay    0x00000000        0x4 build/main.o
+ .bss.on        0x00000000        0x1 build/main.o
+ .bss.switch_on
+                0x00000000        0x4 build/main.o
+ .bss.packet_count
+                0x00000000        0x1 build/main.o
+ .text          0x00000000        0x0 build/ring_buf.o
+ .data          0x00000000        0x0 build/ring_buf.o
+ .bss           0x00000000        0x0 build/ring_buf.o
+ .text          0x00000000        0x0 build/spi_board.o
+ .data          0x00000000        0x0 build/spi_board.o
+ .bss           0x00000000        0x0 build/spi_board.o
+ .text          0x00000000        0x0 build/spi_irq.o
+ .data          0x00000000        0x0 build/spi_irq.o
+ .bss           0x00000000        0x0 build/spi_irq.o
+ .text          0x00000000        0x0 build/spi.o
+ .data          0x00000000        0x0 build/spi.o
+ .bss           0x00000000        0x0 build/spi.o
+ .text          0x00000000        0x0 build/syscalls.o
+ .data          0x00000000        0x0 build/syscalls.o
+ .bss           0x00000000        0x0 build/syscalls.o
+ .text          0x00000000        0x0 build/system_stm32f4xx.o
+ .data          0x00000000        0x0 build/system_stm32f4xx.o
+ .bss           0x00000000        0x0 build/system_stm32f4xx.o
+ .text          0x00000000        0x0 build/timer.o
+ .data          0x00000000        0x0 build/timer.o
+ .bss           0x00000000        0x0 build/timer.o
+ .text          0x00000000        0x0 build/usart_board.o
+ .data          0x00000000        0x0 build/usart_board.o
+ .bss           0x00000000        0x0 build/usart_board.o
+ .text          0x00000000        0x0 build/usart_irq.o
+ .data          0x00000000        0x0 build/usart_irq.o
+ .bss           0x00000000        0x0 build/usart_irq.o
+ .text          0x00000000        0x0 build/usart.o
+ .data          0x00000000        0x0 build/usart.o
+ .bss           0x00000000        0x0 build/usart.o
+ .text          0x00000000        0x0 build/vn_kalman.o
+ .data          0x00000000        0x0 build/vn_kalman.o
+ .bss           0x00000000        0x0 build/vn_kalman.o
+ .text          0x00000000       0x14 build/startup.o
+ .data          0x00000000        0x0 build/startup.o
+ .bss           0x00000000        0x0 build/startup.o
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .text.__math_divzerof
+                0x00000000       0x24 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .text.__math_invalidf
+                0x00000000       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-init.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-init.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-init.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .ARM.extab     0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .ARM.extab     0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.stdio_exit_handler
+                0x00000000       0x18 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.cleanup_stdio
+                0x00000000       0x40 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.__fp_lock
+                0x00000000       0x1c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.__fp_unlock
+                0x00000000       0x1c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.global_stdio_init.part.0
+                0x00000000       0xf0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.__sfp    0x00000000       0xc0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.__sinit  0x00000000       0x3c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.__sfp_lock_acquire
+                0x00000000        0xc /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.__sfp_lock_release
+                0x00000000        0xc /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.__fp_lock_all
+                0x00000000       0x24 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text.__fp_unlock_all
+                0x00000000       0x24 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .data.__sglue  0x00000000        0xc /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .bss.__stdio_exit_handler
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text.__retarget_lock_init
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text.__retarget_lock_init_recursive
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text.__retarget_lock_close
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text.__retarget_lock_close_recursive
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text.__retarget_lock_acquire
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text.__retarget_lock_acquire_recursive
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text.__retarget_lock_try_acquire
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text.__retarget_lock_try_acquire_recursive
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text.__retarget_lock_release
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text.__retarget_lock_release_recursive
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .bss.__lock___arc4random_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .bss.__lock___dd_hash_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .bss.__lock___tz_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .bss.__lock___env_recursive_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .bss.__lock___malloc_recursive_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .bss.__lock___at_quick_exit_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .bss.__lock___atexit_recursive_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .bss.__lock___sfp_recursive_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .debug_frame   0x00000000       0xb0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lock.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .text._malloc_r
+                0x00000000      0x5ac /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .bss.__malloc_current_mallinfo
+                0x00000000       0x28 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .bss.__malloc_max_total_mem
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .bss.__malloc_max_sbrked_mem
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .data.__malloc_sbrk_base
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .bss.__malloc_top_pad
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .data.__malloc_trim_threshold
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .data.__malloc_av_
+                0x00000000      0x408 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .debug_frame   0x00000000       0x54 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mallocr.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .text.__malloc_lock
+                0x00000000        0xc /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .text.__malloc_unlock
+                0x00000000        0xc /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .debug_frame   0x00000000       0x30 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-mlock.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .text._fwalk_sglue
+                0x00000000       0x44 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .debug_frame   0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fwalk.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .text._fclose_r
+                0x00000000       0xc4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .text.fclose   0x00000000       0x10 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .debug_frame   0x00000000       0x3c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fclose.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .text.__sflush_r
+                0x00000000      0x134 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .text._fflush_r
+                0x00000000       0x70 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .text.fflush   0x00000000       0x90 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .debug_frame   0x00000000       0x84 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-fflush.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .text.__sread  0x00000000       0x24 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .text.__seofread
+                0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .text.__swrite
+                0x00000000       0x40 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .text.__sseek  0x00000000       0x24 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .text.__sclose
+                0x00000000        0x8 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .debug_frame   0x00000000       0x8c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-stdio.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .text._close_r
+                0x00000000       0x24 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .debug_frame   0x00000000       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-closer.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .text._reclaim_reent
+                0x00000000       0x6c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .bss.errno     0x00000000        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .debug_frame   0x00000000       0x3c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-reent.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .text._lseek_r
+                0x00000000       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .debug_frame   0x00000000       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-lseekr.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .text._read_r  0x00000000       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .debug_frame   0x00000000       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-readr.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .text._sbrk_r  0x00000000       0x24 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .debug_frame   0x00000000       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sbrkr.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .text._write_r
+                0x00000000       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .debug_frame   0x00000000       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-writer.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .text.sysconf  0x00000000       0x1c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .debug_frame   0x00000000       0x28 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-sysconf.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .text._malloc_trim_r
+                0x00000000       0xac /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .text._free_r  0x00000000      0x218 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .debug_frame   0x00000000       0x80 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+ .ARM.attributes
+                0x00000000       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-freer.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x20000000         0x00050000         xrw
+FLASH            0x08000000         0x00100000         xr
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/flash_mem.o
+LOAD build/flight_state_logic.o
+LOAD build/hardware.o
+LOAD build/imu.o
+LOAD build/latch.o
+LOAD build/log.o
+LOAD build/main.o
+LOAD build/ring_buf.o
+LOAD build/spi_board.o
+LOAD build/spi_irq.o
+LOAD build/spi.o
+LOAD build/syscalls.o
+LOAD build/system_stm32f4xx.o
+LOAD build/timer.o
+LOAD build/usart_board.o
+LOAD build/usart_irq.o
+LOAD build/usart.o
+LOAD build/vn_kalman.o
+LOAD build/startup.o
+START GROUP
+LOAD /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
+LOAD /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a
+LOAD /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+fp/hard/libgcc.a
+END GROUP
+                0x20050000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+                0x2004fc00                        _sstack = (_estack - _Min_Stack_Size)
+                0x00000200                        _Min_Heap_Size = 0x200
+                0x00000400                        _Min_Stack_Size = 0x400
+
+.isr_vector     0x08000000      0x1d8
+                0x08000000                        . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x08000000      0x1d8 build/startup.o
+                0x08000000                g_pfnVectors
+                0x080001d8                        . = ALIGN (0x4)
+
+.text           0x08000200     0x5ca4
+                0x08000200                        . = ALIGN (0x4)
+ *(.text)
+ .text          0x08000200      0x134 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+                0x08000200                memcpy
+ *fill*         0x08000334        0xc 
+ .text          0x08000340       0xd8 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+                0x08000340                strlen
+ *(.text*)
+ .text.range_ok
+                0x08000418       0x3a build/flash_mem.o
+ .text.available
+                0x08000452       0x78 build/flash_mem.o
+ .text.finish   0x080004ca       0x46 build/flash_mem.o
+ .text.ready_wait
+                0x08000510       0x34 build/flash_mem.o
+ .text.begin    0x08000544       0x5e build/flash_mem.o
+ .text.address_command
+                0x080005a2       0x4e build/flash_mem.o
+ .text.submit   0x080005f0       0x58 build/flash_mem.o
+ .text.flash_init
+                0x08000648       0xb4 build/flash_mem.o
+                0x08000648                flash_init
+ .text.flash_probe
+                0x080006fc       0x84 build/flash_mem.o
+                0x080006fc                flash_probe
+ .text.flash_read
+                0x08000780       0x5a build/flash_mem.o
+                0x08000780                flash_read
+ .text.flash_program
+                0x080007da       0x5a build/flash_mem.o
+                0x080007da                flash_program
+ .text.flash_erase_sector
+                0x08000834       0x58 build/flash_mem.o
+                0x08000834                flash_erase_sector
+ .text.flash_poll
+                0x0800088c      0x53c build/flash_mem.o
+                0x0800088c                flash_poll
+ .text.flash_ack_result
+                0x08000dc8       0x4a build/flash_mem.o
+                0x08000dc8                flash_ack_result
+ *fill*         0x08000e12        0x2 
+ .text.FlightState_Update
+                0x08000e14      0x2fc build/flight_state_logic.o
+                0x08000e14                FlightState_Update
+ .text.__NVIC_SetPriority
+                0x08001110       0x54 build/hardware.o
+ .text.SysTick_Config
+                0x08001164       0x44 build/hardware.o
+ .text.wait_register
+                0x080011a8       0x40 build/hardware.o
+ .text.led0Init
+                0x080011e8       0x48 build/hardware.o
+                0x080011e8                led0Init
+ .text.timer_init
+                0x08001230       0x3c build/hardware.o
+                0x08001230                timer_init
+ .text.clock_init
+                0x0800126c      0x15c build/hardware.o
+                0x0800126c                clock_init
+ .text.latch_init
+                0x080013c8       0x9c build/hardware.o
+                0x080013c8                latch_init
+ .text.enable_12V
+                0x08001464       0x5c build/hardware.o
+                0x08001464                enable_12V
+ .text.hardwareInit
+                0x080014c0       0x40 build/hardware.o
+                0x080014c0                hardwareInit
+ .text.vn_crc16
+                0x08001500       0x94 build/imu.o
+                0x08001500                vn_crc16
+ .text.validate_packet
+                0x08001594       0x8a build/imu.o
+                0x08001594                validate_packet
+ .text.parsePacket
+                0x0800161e       0x66 build/imu.o
+                0x0800161e                parsePacket
+ .text.set_latch_high
+                0x08001684       0x48 build/latch.o
+                0x08001684                set_latch_high
+ .text.set_latch_low
+                0x080016cc       0x48 build/latch.o
+                0x080016cc                set_latch_low
+ .text.put_word
+                0x08001714       0x44 build/log.o
+ .text.put_record
+                0x08001758       0x92 build/log.o
+ *fill*         0x080017ea        0x2 
+ .text.block_crc
+                0x080017ec       0x74 build/log.o
+ .text.write_block
+                0x08001860      0x1a8 build/log.o
+ .text.write_complete
+                0x08001a08      0x128 build/log.o
+ .text.logger_init
+                0x08001b30       0x38 build/log.o
+                0x08001b30                logger_init
+ .text.logger_request_clear
+                0x08001b68       0x88 build/log.o
+                0x08001b68                logger_request_clear
+ .text.logger_status_reply
+                0x08001bf0       0x9c build/log.o
+                0x08001bf0                logger_status_reply
+ .text.clear_complete
+                0x08001c8c       0xac build/log.o
+ .text.sector_is_blank
+                0x08001d38       0x3c build/log.o
+ .text.logger_request_dump
+                0x08001d74       0x60 build/log.o
+                0x08001d74                logger_request_dump
+ .text.logger_dump_poll
+                0x08001dd4      0x1c4 build/log.o
+                0x08001dd4                logger_dump_poll
+ .text.logger_push_ground
+                0x08001f98       0x98 build/log.o
+                0x08001f98                logger_push_ground
+ .text.logger_start
+                0x08002030       0x94 build/log.o
+                0x08002030                logger_start
+ .text.logger_push_flight
+                0x080020c4       0xe8 build/log.o
+                0x080020c4                logger_push_flight
+ .text.logger_finish
+                0x080021ac       0x7c build/log.o
+                0x080021ac                logger_finish
+ .text.logger_poll
+                0x08002228      0x2e4 build/log.o
+                0x08002228                logger_poll
+ .text.__NVIC_EnableIRQ
+                0x0800250c       0x38 build/main.o
+ .text.__NVIC_DisableIRQ
+                0x08002544       0x48 build/main.o
+ .text.__NVIC_ClearPendingIRQ
+                0x0800258c       0x3c build/main.o
+ .text.oscillate_led
+                0x080025c8       0x70 build/main.o
+ .text.dump_send
+                0x08002638       0x24 build/main.o
+ .text.poll_dump
+                0x0800265c       0xdc build/main.o
+ .text.poll_log_commands
+                0x08002738      0x230 build/main.o
+ .text.main     0x08002968      0x280 build/main.o
+                0x08002968                main
+ .text.init_buf
+                0x08002be8       0x42 build/ring_buf.o
+                0x08002be8                init_buf
+ .text.enqueue  0x08002c2a       0x92 build/ring_buf.o
+                0x08002c2a                enqueue
+ .text.read_from_buf
+                0x08002cbc       0xc8 build/ring_buf.o
+                0x08002cbc                read_from_buf
+ .text.hardwareSPI1Init
+                0x08002d84       0x98 build/spi_board.o
+ .text.flash_cs_high
+                0x08002e1c       0x18 build/spi_board.o
+ .text.flash_cs_low
+                0x08002e34       0x18 build/spi_board.o
+ .text.board_spi_init
+                0x08002e4c       0x1c build/spi_board.o
+                0x08002e4c                board_spi_init
+ .text.SPI1_IRQHandler
+                0x08002e68       0x14 build/spi_irq.o
+                0x08002e68                SPI1_IRQHandler
+ .text.DMA2_Stream3_IRQHandler
+                0x08002e7c       0x14 build/spi_irq.o
+                0x08002e7c                DMA2_Stream3_IRQHandler
+ .text.DMA2_Stream0_IRQHandler
+                0x08002e90       0x14 build/spi_irq.o
+                0x08002e90                DMA2_Stream0_IRQHandler
+ .text.__NVIC_EnableIRQ
+                0x08002ea4       0x38 build/spi.o
+ .text.__NVIC_ClearPendingIRQ
+                0x08002edc       0x3c build/spi.o
+ .text.__NVIC_SetPriority
+                0x08002f18       0x54 build/spi.o
+ .text.clear_dma_flags
+                0x08002f6c       0x1c build/spi.o
+ .text.spi1_enable_clock
+                0x08002f88       0x30 build/spi.o
+                0x08002f88                spi1_enable_clock
+ .text.spi_dma_init
+                0x08002fb8      0x120 build/spi.o
+ .text.spi_init
+                0x080030d8       0x82 build/spi.o
+                0x080030d8                spi_init
+ *fill*         0x0800315a        0x2 
+ .text.spi_transfer_dma
+                0x0800315c      0x1e0 build/spi.o
+                0x0800315c                spi_transfer_dma
+ .text.spi_handle_irq
+                0x0800333c       0x40 build/spi.o
+                0x0800333c                spi_handle_irq
+ .text.spi1_reset_periphreal
+                0x0800337c       0x50 build/spi.o
+                0x0800337c                spi1_reset_periphreal
+ .text.spi_recover
+                0x080033cc      0x17c build/spi.o
+                0x080033cc                spi_recover
+ .text.spi_handle_tx_dma_irq
+                0x08003548       0x6a build/spi.o
+                0x08003548                spi_handle_tx_dma_irq
+ .text.spi_handle_rx_dma_irq
+                0x080035b2       0x68 build/spi.o
+                0x080035b2                spi_handle_rx_dma_irq
+ .text.spi_poll
+                0x0800361a      0x126 build/spi.o
+                0x0800361a                spi_poll
+ .text.spi_take_result
+                0x08003740       0x7a build/spi.o
+                0x08003740                spi_take_result
+ .text._init    0x080037ba        0xc build/syscalls.o
+                0x080037ba                _init
+ *fill*         0x080037c6        0x2 
+ .text.SystemInit
+                0x080037c8       0x20 build/system_stm32f4xx.o
+                0x080037c8                SystemInit
+ .text.SystemCoreClockUpdate
+                0x080037e8       0xec build/system_stm32f4xx.o
+                0x080037e8                SystemCoreClockUpdate
+ .text.SysTick_Handler
+                0x080038d4       0x1c build/timer.o
+                0x080038d4                SysTick_Handler
+ .text.now_ms   0x080038f0       0x14 build/timer.o
+                0x080038f0                now_ms
+ .text.delay_ms
+                0x08003904       0x2a build/timer.o
+                0x08003904                delay_ms
+ *fill*         0x0800392e        0x2 
+ .text.hardwareUsart2Init
+                0x08003930       0x64 build/usart_board.o
+ .text.hardwareUsart1Init
+                0x08003994       0x64 build/usart_board.o
+ .text.board_usart_init
+                0x080039f8       0x8c build/usart_board.o
+                0x080039f8                board_usart_init
+ .text.USART1_IRQHandler
+                0x08003a84       0x14 build/usart_irq.o
+                0x08003a84                USART1_IRQHandler
+ .text.USART2_IRQHandler
+                0x08003a98       0x14 build/usart_irq.o
+                0x08003a98                USART2_IRQHandler
+ .text.__NVIC_EnableIRQ
+                0x08003aac       0x38 build/usart.o
+ .text.__NVIC_ClearPendingIRQ
+                0x08003ae4       0x3c build/usart.o
+ .text.__NVIC_SetPriority
+                0x08003b20       0x54 build/usart.o
+ .text.usart_1_enable_clock
+                0x08003b74       0x28 build/usart.o
+                0x08003b74                usart_1_enable_clock
+ .text.usart_2_enable_clock
+                0x08003b9c       0x28 build/usart.o
+                0x08003b9c                usart_2_enable_clock
+ .text.usart_init
+                0x08003bc4       0xbc build/usart.o
+                0x08003bc4                usart_init
+ .text.usart_handle_irq
+                0x08003c80       0xdc build/usart.o
+                0x08003c80                usart_handle_irq
+ .text.usart_write
+                0x08003d5c       0xa0 build/usart.o
+                0x08003d5c                usart_write
+ .text.usart_read
+                0x08003dfc       0x76 build/usart.o
+                0x08003dfc                usart_read
+ *fill*         0x08003e72        0x2 
+ .text.vn_kf_init
+                0x08003e74       0x54 build/vn_kalman.o
+                0x08003e74                vn_kf_init
+ .text.altitude_calculation
+                0x08003ec8       0x4c build/vn_kalman.o
+ .text.vertical_accel_up
+                0x08003f14      0x108 build/vn_kalman.o
+ .text.predict  0x0800401c      0x36a build/vn_kalman.o
+ .text.update_baro
+                0x08004386      0x208 build/vn_kalman.o
+ .text.vn_kf_step
+                0x0800458e       0xae build/vn_kalman.o
+                0x0800458e                vn_kf_step
+ .text.vn_kf_altitude
+                0x0800463c       0x1c build/vn_kalman.o
+                0x0800463c                vn_kf_altitude
+ .text.vn_kf_velocity
+                0x08004658       0x1c build/vn_kalman.o
+                0x08004658                vn_kf_velocity
+ .text.vn_kf_bias
+                0x08004674       0x1c build/vn_kalman.o
+                0x08004674                vn_kf_bias
+ .text.updateState
+                0x08004690       0xf0 build/vn_kalman.o
+                0x08004690                updateState
+ .text.Reset_Handler
+                0x08004780       0x50 build/startup.o
+                0x08004780                Reset_Handler
+ .text.Default_Handler
+                0x080047d0        0x2 build/startup.o
+                0x080047d0                DMA1_Stream3_IRQHandler
+                0x080047d0                EXTI2_IRQHandler
+                0x080047d0                TIM8_CC_IRQHandler
+                0x080047d0                DebugMon_Handler
+                0x080047d0                UART8_IRQHandler
+                0x080047d0                FMPI2C1_EV_IRQHandler
+                0x080047d0                SPI4_IRQHandler
+                0x080047d0                TIM1_CC_IRQHandler
+                0x080047d0                DMA2_Stream5_IRQHandler
+                0x080047d0                HardFault_Handler
+                0x080047d0                DMA1_Stream5_IRQHandler
+                0x080047d0                CAN3_RX1_IRQHandler
+                0x080047d0                PVD_IRQHandler
+                0x080047d0                SDIO_IRQHandler
+                0x080047d0                TAMP_STAMP_IRQHandler
+                0x080047d0                PendSV_Handler
+                0x080047d0                NMI_Handler
+                0x080047d0                CAN2_RX1_IRQHandler
+                0x080047d0                EXTI3_IRQHandler
+                0x080047d0                TIM8_TRG_COM_TIM14_IRQHandler
+                0x080047d0                DFSDM1_FLT1_IRQHandler
+                0x080047d0                TIM1_UP_TIM10_IRQHandler
+                0x080047d0                TIM8_UP_TIM13_IRQHandler
+                0x080047d0                I2C3_ER_IRQHandler
+                0x080047d0                EXTI0_IRQHandler
+                0x080047d0                I2C2_EV_IRQHandler
+                0x080047d0                DMA1_Stream2_IRQHandler
+                0x080047d0                CAN1_RX0_IRQHandler
+                0x080047d0                FPU_IRQHandler
+                0x080047d0                CAN3_SCE_IRQHandler
+                0x080047d0                UsageFault_Handler
+                0x080047d0                CAN2_SCE_IRQHandler
+                0x080047d0                DMA2_Stream2_IRQHandler
+                0x080047d0                TIM6_DAC_IRQHandler
+                0x080047d0                TIM1_BRK_TIM9_IRQHandler
+                0x080047d0                CAN2_RX0_IRQHandler
+                0x080047d0                USART6_IRQHandler
+                0x080047d0                CAN3_RX0_IRQHandler
+                0x080047d0                USART3_IRQHandler
+                0x080047d0                DFSDM2_FLT3_IRQHandler
+                0x080047d0                CAN1_RX1_IRQHandler
+                0x080047d0                UART5_IRQHandler
+                0x080047d0                TIM4_IRQHandler
+                0x080047d0                QUADSPI_IRQHandler
+                0x080047d0                I2C1_EV_IRQHandler
+                0x080047d0                DMA1_Stream6_IRQHandler
+                0x080047d0                DMA1_Stream1_IRQHandler
+                0x080047d0                UART4_IRQHandler
+                0x080047d0                TIM3_IRQHandler
+                0x080047d0                RCC_IRQHandler
+                0x080047d0                UART9_IRQHandler
+                0x080047d0                TIM8_BRK_TIM12_IRQHandler
+                0x080047d0                Default_Handler
+                0x080047d0                EXTI15_10_IRQHandler
+                0x080047d0                ADC_IRQHandler
+                0x080047d0                DMA1_Stream7_IRQHandler
+                0x080047d0                DFSDM2_FLT0_IRQHandler
+                0x080047d0                SPI5_IRQHandler
+                0x080047d0                TIM7_IRQHandler
+                0x080047d0                CAN2_TX_IRQHandler
+                0x080047d0                TIM5_IRQHandler
+                0x080047d0                DMA2_Stream7_IRQHandler
+                0x080047d0                I2C3_EV_IRQHandler
+                0x080047d0                DFSDM2_FLT2_IRQHandler
+                0x080047d0                EXTI9_5_IRQHandler
+                0x080047d0                RTC_WKUP_IRQHandler
+                0x080047d0                SPI2_IRQHandler
+                0x080047d0                MemManage_Handler
+                0x080047d0                DMA1_Stream0_IRQHandler
+                0x080047d0                CAN1_TX_IRQHandler
+                0x080047d0                SVC_Handler
+                0x080047d0                FMPI2C1_ER_IRQHandler
+                0x080047d0                EXTI4_IRQHandler
+                0x080047d0                DFSDM2_FLT1_IRQHandler
+                0x080047d0                RNG_IRQHandler
+                0x080047d0                FSMC_IRQHandler
+                0x080047d0                WWDG_IRQHandler
+                0x080047d0                CAN3_TX_IRQHandler
+                0x080047d0                TIM2_IRQHandler
+                0x080047d0                OTG_FS_WKUP_IRQHandler
+                0x080047d0                TIM1_TRG_COM_TIM11_IRQHandler
+                0x080047d0                EXTI1_IRQHandler
+                0x080047d0                UART7_IRQHandler
+                0x080047d0                DFSDM1_FLT0_IRQHandler
+                0x080047d0                I2C2_ER_IRQHandler
+                0x080047d0                DMA2_Stream1_IRQHandler
+                0x080047d0                CAN1_SCE_IRQHandler
+                0x080047d0                FLASH_IRQHandler
+                0x080047d0                DMA2_Stream4_IRQHandler
+                0x080047d0                BusFault_Handler
+                0x080047d0                OTG_FS_IRQHandler
+                0x080047d0                SPI3_IRQHandler
+                0x080047d0                DMA1_Stream4_IRQHandler
+                0x080047d0                I2C1_ER_IRQHandler
+                0x080047d0                LPTIM1_IRQHandler
+                0x080047d0                DMA2_Stream6_IRQHandler
+                0x080047d0                UART10_IRQHandler
+                0x080047d0                SAI1_IRQHandler
+                0x080047d0                RTC_Alarm_IRQHandler
+ *fill*         0x080047d2        0x2 
+ .text.powf     0x080047d4       0xf0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
+                0x080047d4                powf
+ .text.finitef  0x080048c4       0x14 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
+                0x080048c4                finitef
+ .text.cosf     0x080048d8       0x70 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
+                0x080048d8                cosf
+ .text.sinf     0x08004948       0x74 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
+                0x08004948                sinf
+ .text.__kernel_cosf
+                0x080049bc      0x104 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
+                0x080049bc                __kernel_cosf
+ .text.__kernel_sinf
+                0x08004ac0       0x90 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
+                0x08004ac0                __kernel_sinf
+ .text.__ieee754_powf
+                0x08004b50      0x714 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
+                0x08004b50                __ieee754_powf
+ .text.__ieee754_rem_pio2f
+                0x08005264      0x26c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+                0x08005264                __ieee754_rem_pio2f
+ .text.with_errnof
+                0x080054d0       0x18 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .text.xflowf   0x080054e8       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .text.__math_uflowf
+                0x08005508        0xc /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+                0x08005508                __math_uflowf
+ .text.__math_oflowf
+                0x08005514        0xc /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+                0x08005514                __math_oflowf
+ .text.scalbnf  0x08005520       0xdc /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+                0x08005520                scalbnf
+ .text.fabsf    0x080055fc       0x10 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+                0x080055fc                fabsf
+ .text.__kernel_rem_pio2f
+                0x0800560c      0x698 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+                0x0800560c                __kernel_rem_pio2f
+ .text.__ieee754_sqrtf
+                0x08005ca4        0x8 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+                0x08005ca4                __ieee754_sqrtf
+ .text.floorf   0x08005cac       0x94 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+                0x08005cac                floorf
+ .text.memcmp   0x08005d40       0x84 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+                0x08005d40                memcmp
+ .text.memset   0x08005dc4       0x88 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+                0x08005dc4                memset
+ .text.__errno  0x08005e4c        0xc /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+                0x08005e4c                __errno
+ .text.__libc_init_array
+                0x08005e58       0x4c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-init.o)
+                0x08005e58                __libc_init_array
+ *(.glue_7)
+ .glue_7        0x08005ea4        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x08005ea4        0x0 linker stubs
+ *(.eh_frame)
+ *(.init)
+ *(.fini)
+                0x08005ea4                        . = ALIGN (0x4)
+                0x08005ea4                        _etext = .
+
+.vfp11_veneer   0x08005ea4        0x0
+ .vfp11_veneer  0x08005ea4        0x0 linker stubs
+
+.v4_bx          0x08005ea4        0x0
+ .v4_bx         0x08005ea4        0x0 linker stubs
+
+.iplt           0x08005ea4        0x0
+ .iplt          0x08005ea4        0x0 build/flash_mem.o
+
+.rodata         0x08005ea4      0x520
+                0x08005ea4                        . = ALIGN (0x4)
+ *(.rodata)
+ .rodata        0x08005ea4       0x7e build/log.o
+ *fill*         0x08005f22        0x2 
+ .rodata        0x08005f24       0x85 build/main.o
+ *(.rodata*)
+ *fill*         0x08005fa9        0x3 
+ .rodata.banner.0
+                0x08005fac        0xf build/log.o
+ *fill*         0x08005fbb        0x1 
+ .rodata.imu_command
+                0x08005fbc       0x20 build/main.o
+                0x08005fbc                imu_command
+ .rodata.AHBPrescTable
+                0x08005fdc       0x10 build/system_stm32f4xx.o
+                0x08005fdc                AHBPrescTable
+ .rodata.APBPrescTable
+                0x08005fec        0x8 build/system_stm32f4xx.o
+                0x08005fec                APBPrescTable
+ .rodata.npio2_hw
+                0x08005ff4       0x80 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+ .rodata.two_over_pi
+                0x08006074      0x318 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+ .rodata.PIo2   0x0800638c       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+ .rodata.init_jk
+                0x080063b8        0xc /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+                0x080063c4                        . = ALIGN (0x4)
+
+.ARM.extab      0x080063c4        0x0
+                0x080063c4                        . = ALIGN (0x4)
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+                0x080063c4                        . = ALIGN (0x4)
+
+.ARM            0x080063c4        0x8
+                0x080063c4                        . = ALIGN (0x4)
+                0x080063c4                        __exidx_start = .
+ *(.ARM.exidx*)
+ .ARM.exidx     0x080063c4        0x8 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .ARM.exidx     0x080063cc        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+                                  0x8 (size before relaxing)
+                0x080063cc                        __exidx_end = .
+                0x080063cc                        . = ALIGN (0x4)
+
+.rel.dyn        0x080063cc        0x0
+ .rel.iplt      0x080063cc        0x0 build/flash_mem.o
+
+.preinit_array  0x080063cc        0x0
+                0x080063cc                        . = ALIGN (0x4)
+                0x080063cc                        PROVIDE (__preinit_array_start = .)
+ *(.preinit_array*)
+                0x080063cc                        PROVIDE (__preinit_array_end = .)
+                0x080063cc                        . = ALIGN (0x4)
+
+.init_array     0x080063cc        0x0
+                0x080063cc                        . = ALIGN (0x4)
+                0x080063cc                        PROVIDE (__init_array_start = .)
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+                0x080063cc                        PROVIDE (__init_array_end = .)
+                0x080063cc                        . = ALIGN (0x4)
+
+.fini_array     0x080063cc        0x0
+                0x080063cc                        . = ALIGN (0x4)
+                [!provide]                        PROVIDE (__fini_array_start = .)
+ *(SORT_BY_NAME(.fini_array.*))
+ *(.fini_array*)
+                [!provide]                        PROVIDE (__fini_array_end = .)
+                0x080063cc                        . = ALIGN (0x4)
+                0x080063cc                        _sidata = LOADADDR (.data)
+
+.data           0x20000000      0x4d0 load address 0x080063cc
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data)
+ *(.data*)
+ .data.sector   0x20000000        0x4 build/log.o
+ .data.led_delay
+                0x20000004        0x4 build/main.o
+                0x20000004                led_delay
+ .data.spi1     0x20000008       0x2c build/spi_board.o
+                0x20000008                spi1
+ .data.flash    0x20000034      0x24c build/spi_board.o
+                0x20000034                flash
+ .data.SystemCoreClock
+                0x20000280        0x4 build/system_stm32f4xx.o
+                0x20000280                SystemCoreClock
+ .data.uart1    0x20000284       0x20 build/usart_board.o
+                0x20000284                uart1
+ .data.uart2    0x200002a4       0x20 build/usart_board.o
+                0x200002a4                uart2
+ .data.dt       0x200002c4        0x4 build/vn_kalman.o
+                0x200002c4                dt
+ .data._impure_ptr
+                0x200002c8        0x4 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+                0x200002c8                _impure_ptr
+ *fill*         0x200002cc        0x4 
+ .data._impure_data
+                0x200002d0      0x200 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+                0x200002d0                _impure_data
+ *(.RamFunc)
+ *(.RamFunc*)
+                0x200004d0                        . = ALIGN (0x4)
+                0x200004d0                        _edata = .
+
+.igot.plt       0x200004d0        0x0 load address 0x0800689c
+ .igot.plt      0x200004d0        0x0 build/flash_mem.o
+                0x200004d0                        . = ALIGN (0x4)
+
+.bss            0x200004d0    0x2770c load address 0x0800689c
+                0x200004d0                        _sbss = .
+                0x200004d0                        __bss_start__ = _sbss
+ *(.bss)
+ *(.bss*)
+ .bss.launch_start_time
+                0x200004d0        0x4 build/flight_state_logic.o
+                0x200004d0                launch_start_time
+ .bss.launch_time
+                0x200004d4        0x4 build/flight_state_logic.o
+                0x200004d4                launch_time
+ .bss.meco_start_time
+                0x200004d8        0x4 build/flight_state_logic.o
+                0x200004d8                meco_start_time
+ .bss.meco_time
+                0x200004dc        0x4 build/flight_state_logic.o
+                0x200004dc                meco_time
+ .bss.descent_start_time
+                0x200004e0        0x4 build/flight_state_logic.o
+                0x200004e0                descent_start_time
+ .bss.descent_time
+                0x200004e4        0x4 build/flight_state_logic.o
+                0x200004e4                descent_time
+ .bss.deployment_start_time
+                0x200004e8        0x4 build/flight_state_logic.o
+                0x200004e8                deployment_start_time
+ .bss.deployment_time
+                0x200004ec        0x4 build/flight_state_logic.o
+                0x200004ec                deployment_time
+ .bss.landed_start_time
+                0x200004f0        0x4 build/flight_state_logic.o
+                0x200004f0                landed_start_time
+ .bss.landed_time
+                0x200004f4        0x4 build/flight_state_logic.o
+                0x200004f4                landed_time
+ .bss.deployed  0x200004f8        0x1 build/flight_state_logic.o
+                0x200004f8                deployed
+ *fill*         0x200004f9        0x3 
+ .bss.deployed_time
+                0x200004fc        0x4 build/flight_state_logic.o
+                0x200004fc                deployed_time
+ .bss.oscillate
+                0x20000500        0x1 build/flight_state_logic.o
+                0x20000500                oscillate
+ .bss.timer.0   0x20000501        0x1 build/flight_state_logic.o
+ *fill*         0x20000502        0x2 
+ .bss.ground    0x20000504    0x23288 build/log.o
+ .bss.flight    0x2002378c     0x3010 build/log.o
+ .bss.fill_index
+                0x2002679c        0x1 build/log.o
+ .bss.write_index
+                0x2002679d        0x1 build/log.o
+ *fill*         0x2002679e        0x2 
+ .bss.flight_offset
+                0x200267a0        0x4 build/log.o
+ .bss.ground_index
+                0x200267a4        0x4 build/log.o
+ .bss.ground_remaining
+                0x200267a8        0x4 build/log.o
+ .bss.started   0x200267ac        0x1 build/log.o
+ .bss.finishing
+                0x200267ad        0x1 build/log.o
+ *fill*         0x200267ae        0x2 
+ .bss.storage   0x200267b0        0x4 build/log.o
+ .bss.logger_status
+                0x200267b4        0x1 build/log.o
+ *fill*         0x200267b5        0x3 
+ .bss.dropped_records
+                0x200267b8        0x4 build/log.o
+ .bss.clear_cancelled
+                0x200267bc        0x1 build/log.o
+ *fill*         0x200267bd        0x3 
+ .bss.block_sequence
+                0x200267c0        0x4 build/log.o
+ .bss.records_written
+                0x200267c4        0x4 build/log.o
+ .bss.block     0x200267c8     0x1000 build/log.o
+ .bss.pending_kind
+                0x200277c8        0x1 build/log.o
+ *fill*         0x200277c9        0x3 
+ .bss.pending_records
+                0x200277cc        0x4 build/log.o
+ .bss.dump_stage
+                0x200277d0        0x1 build/log.o
+ *fill*         0x200277d1        0x3 
+ .bss.dump_address
+                0x200277d4        0x4 build/log.o
+ .bss.dump_offset
+                0x200277d8        0x4 build/log.o
+ .bss.imu_packet
+                0x200277dc       0x24 build/main.o
+                0x200277dc                imu_packet
+ .bss.state     0x20027800        0xc build/main.o
+                0x20027800                state
+ .bss.kalman_filter
+                0x2002780c       0x50 build/main.o
+                0x2002780c                kalman_filter
+ .bss.maxAltitude
+                0x2002785c        0x4 build/main.o
+ .bss.current_flight_state
+                0x20027860        0x1 build/main.o
+                0x20027860                current_flight_state
+ .bss.synced    0x20027861        0x1 build/main.o
+                0x20027861                synced
+ .bss.green     0x20027862        0x1 build/main.o
+                0x20027862                green
+ *fill*         0x20027863        0x1 
+ .bss.last_time
+                0x20027864        0x4 build/main.o
+                0x20027864                last_time
+ .bss.imu_started
+                0x20027868        0x1 build/main.o
+ *fill*         0x20027869        0x3 
+ .bss.last_imu_command_ms
+                0x2002786c        0x4 build/main.o
+ .bss.dump_active
+                0x20027870        0x1 build/main.o
+ .bss.dump_queued
+                0x20027871        0x1 build/main.o
+ *fill*         0x20027872        0x2 
+ .bss.reply.3   0x20027874        0x4 build/main.o
+ .bss.length.2  0x20027878        0x4 build/main.o
+ .bss.command.1
+                0x2002787c       0x10 build/main.o
+ .bss.overflow.0
+                0x2002788c        0x1 build/main.o
+ *fill*         0x2002788d        0x3 
+ .bss.ms_ticks  0x20027890        0x4 build/timer.o
+ .bss.uart1_rx  0x20027894       0x83 build/usart_board.o
+ *fill*         0x20027917        0x1 
+ .bss.uart1_tx  0x20027918       0x83 build/usart_board.o
+ *fill*         0x2002799b        0x1 
+ .bss.uart2_rx  0x2002799c       0x83 build/usart_board.o
+ *fill*         0x20027a1f        0x1 
+ .bss.uart2_tx  0x20027a20       0x83 build/usart_board.o
+ *fill*         0x20027aa3        0x1 
+ .bss.__sf      0x20027aa4      0x138 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+                0x20027aa4                __sf
+ *(COMMON)
+                0x20027bdc                        . = ALIGN (0x4)
+                0x20027bdc                        _ebss = .
+                0x20027bdc                        __bss_end__ = _ebss
+
+._user_heap_stack
+                0x20027bdc      0x604 load address 0x0800689c
+                0x20027be0                        . = ALIGN (0x8)
+ *fill*         0x20027bdc        0x4 
+                [!provide]                        PROVIDE (end = .)
+                [!provide]                        PROVIDE (_end = .)
+                0x20027de0                        . = (. + _Min_Heap_Size)
+ *fill*         0x20027be0      0x200 
+                0x200281e0                        . = (. + _Min_Stack_Size)
+ *fill*         0x20027de0      0x400 
+                0x200281e0                        . = ALIGN (0x8)
+
+/DISCARD/
+ libc.a(*)
+ libm.a(*)
+ libgcc.a(*)
+OUTPUT(build/firmware.elf elf32-littlearm)
+LOAD linker stubs
+LOAD /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a
+LOAD /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
+LOAD /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+fp/hard/libgcc.a
+
+.debug_info     0x00000000     0x90c3
+ .debug_info    0x00000000      0xc25 build/flash_mem.o
+ .debug_info    0x00000c25      0x32a build/flight_state_logic.o
+ .debug_info    0x00000f4f      0xaec build/hardware.o
+ .debug_info    0x00001a3b      0x20c build/imu.o
+ .debug_info    0x00001c47      0x1a3 build/latch.o
+ .debug_info    0x00001dea     0x1142 build/log.o
+ .debug_info    0x00002f2c     0x13b3 build/main.o
+ .debug_info    0x000042df      0x372 build/ring_buf.o
+ .debug_info    0x00004651      0xafb build/spi_board.o
+ .debug_info    0x0000514c      0x610 build/spi_irq.o
+ .debug_info    0x0000575c      0xfda build/spi.o
+ .debug_info    0x00006736       0x8d build/syscalls.o
+ .debug_info    0x000067c3      0x53f build/system_stm32f4xx.o
+ .debug_info    0x00006d02       0xf7 build/timer.o
+ .debug_info    0x00006df9      0x80a build/usart_board.o
+ .debug_info    0x00007603      0x4e1 build/usart_irq.o
+ .debug_info    0x00007ae4      0xe18 build/usart.o
+ .debug_info    0x000088fc      0x797 build/vn_kalman.o
+ .debug_info    0x00009093       0x30 build/startup.o
+
+.debug_abbrev   0x00000000     0x20fc
+ .debug_abbrev  0x00000000      0x2bc build/flash_mem.o
+ .debug_abbrev  0x000002bc      0x164 build/flight_state_logic.o
+ .debug_abbrev  0x00000420      0x1f3 build/hardware.o
+ .debug_abbrev  0x00000613      0x123 build/imu.o
+ .debug_abbrev  0x00000736       0xf7 build/latch.o
+ .debug_abbrev  0x0000082d      0x351 build/log.o
+ .debug_abbrev  0x00000b7e      0x344 build/main.o
+ .debug_abbrev  0x00000ec2      0x149 build/ring_buf.o
+ .debug_abbrev  0x0000100b      0x1c9 build/spi_board.o
+ .debug_abbrev  0x000011d4      0x148 build/spi_irq.o
+ .debug_abbrev  0x0000131c      0x3a3 build/spi.o
+ .debug_abbrev  0x000016bf       0x43 build/syscalls.o
+ .debug_abbrev  0x00001702      0x118 build/system_stm32f4xx.o
+ .debug_abbrev  0x0000181a       0xb2 build/timer.o
+ .debug_abbrev  0x000018cc      0x1bb build/usart_board.o
+ .debug_abbrev  0x00001a87      0x15f build/usart_irq.o
+ .debug_abbrev  0x00001be6      0x2f6 build/usart.o
+ .debug_abbrev  0x00001edc      0x1fc build/vn_kalman.o
+ .debug_abbrev  0x000020d8       0x24 build/startup.o
+
+.debug_aranges  0x00000000      0x540
+ .debug_aranges
+                0x00000000       0x88 build/flash_mem.o
+ .debug_aranges
+                0x00000088       0x20 build/flight_state_logic.o
+ .debug_aranges
+                0x000000a8       0x60 build/hardware.o
+ .debug_aranges
+                0x00000108       0x30 build/imu.o
+ .debug_aranges
+                0x00000138       0x28 build/latch.o
+ .debug_aranges
+                0x00000160       0xa0 build/log.o
+ .debug_aranges
+                0x00000200       0x58 build/main.o
+ .debug_aranges
+                0x00000258       0x30 build/ring_buf.o
+ .debug_aranges
+                0x00000288       0x38 build/spi_board.o
+ .debug_aranges
+                0x000002c0       0x30 build/spi_irq.o
+ .debug_aranges
+                0x000002f0       0x90 build/spi.o
+ .debug_aranges
+                0x00000380       0x20 build/syscalls.o
+ .debug_aranges
+                0x000003a0       0x28 build/system_stm32f4xx.o
+ .debug_aranges
+                0x000003c8       0x30 build/timer.o
+ .debug_aranges
+                0x000003f8       0x30 build/usart_board.o
+ .debug_aranges
+                0x00000428       0x28 build/usart_irq.o
+ .debug_aranges
+                0x00000450       0x60 build/usart.o
+ .debug_aranges
+                0x000004b0       0x68 build/vn_kalman.o
+ .debug_aranges
+                0x00000518       0x28 build/startup.o
+
+.debug_rnglists
+                0x00000000      0x40b
+ .debug_rnglists
+                0x00000000       0x72 build/flash_mem.o
+ .debug_rnglists
+                0x00000072       0x14 build/flight_state_logic.o
+ .debug_rnglists
+                0x00000086       0x45 build/hardware.o
+ .debug_rnglists
+                0x000000cb       0x21 build/imu.o
+ .debug_rnglists
+                0x000000ec       0x19 build/latch.o
+ .debug_rnglists
+                0x00000105       0xa4 build/log.o
+ .debug_rnglists
+                0x000001a9       0x5e build/main.o
+ .debug_rnglists
+                0x00000207       0x21 build/ring_buf.o
+ .debug_rnglists
+                0x00000228       0x26 build/spi_board.o
+ .debug_rnglists
+                0x0000024e       0x1f build/spi_irq.o
+ .debug_rnglists
+                0x0000026d       0x6c build/spi.o
+ .debug_rnglists
+                0x000002d9       0x13 build/syscalls.o
+ .debug_rnglists
+                0x000002ec       0x1a build/system_stm32f4xx.o
+ .debug_rnglists
+                0x00000306       0x1f build/timer.o
+ .debug_rnglists
+                0x00000325       0x20 build/usart_board.o
+ .debug_rnglists
+                0x00000345       0x19 build/usart_irq.o
+ .debug_rnglists
+                0x0000035e       0x46 build/usart.o
+ .debug_rnglists
+                0x000003a4       0x4e build/vn_kalman.o
+ .debug_rnglists
+                0x000003f2       0x19 build/startup.o
+
+.debug_line     0x00000000     0x4262
+ .debug_line    0x00000000      0x8b6 build/flash_mem.o
+ .debug_line    0x000008b6      0x30d build/flight_state_logic.o
+ .debug_line    0x00000bc3      0x3fd build/hardware.o
+ .debug_line    0x00000fc0      0x1ed build/imu.o
+ .debug_line    0x000011ad      0x171 build/latch.o
+ .debug_line    0x0000131e      0x894 build/log.o
+ .debug_line    0x00001bb2      0x700 build/main.o
+ .debug_line    0x000022b2      0x238 build/ring_buf.o
+ .debug_line    0x000024ea      0x1ea build/spi_board.o
+ .debug_line    0x000026d4      0x165 build/spi_irq.o
+ .debug_line    0x00002839      0x8c2 build/spi.o
+ .debug_line    0x000030fb       0x41 build/syscalls.o
+ .debug_line    0x0000313c      0x1d0 build/system_stm32f4xx.o
+ .debug_line    0x0000330c      0x14c build/timer.o
+ .debug_line    0x00003458      0x240 build/usart_board.o
+ .debug_line    0x00003698      0x166 build/usart_irq.o
+ .debug_line    0x000037fe      0x498 build/usart.o
+ .debug_line    0x00003c96      0x556 build/vn_kalman.o
+ .debug_line    0x000041ec       0x76 build/startup.o
+
+.debug_str      0x00000000     0x1bc2
+ .debug_str     0x00000000     0x1bc2 build/flash_mem.o
+                                0xc7b (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/flight_state_logic.o
+                                0x33e (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/hardware.o
+                                0xa21 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/imu.o
+                                0x208 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/latch.o
+                                0x1cf (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/log.o
+                               0x1070 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/main.o
+                               0x10c9 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/ring_buf.o
+                                0x296 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/spi_board.o
+                                0xd3f (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/spi_irq.o
+                                0x927 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/spi.o
+                                0xbf5 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/syscalls.o
+                                0x16f (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/system_stm32f4xx.o
+                                0x362 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/timer.o
+                                0x1a1 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/usart_board.o
+                                0x9ce (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/usart_irq.o
+                                0x7f0 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/usart.o
+                                0xb21 (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/vn_kalman.o
+                                0x33e (size before relaxing)
+ .debug_str     0x00001bc2        0x0 build/startup.o
+                                 0x5d (size before relaxing)
+
+.comment        0x00000000       0x45
+ .comment       0x00000000       0x45 build/flash_mem.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/flight_state_logic.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/hardware.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/imu.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/latch.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/log.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/main.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/ring_buf.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/spi_board.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/spi_irq.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/spi.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/syscalls.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/system_stm32f4xx.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/timer.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/usart_board.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/usart_irq.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/usart.o
+                                 0x46 (size before relaxing)
+ .comment       0x00000045        0x0 build/vn_kalman.o
+                                 0x46 (size before relaxing)
+
+.ARM.attributes
+                0x00000000       0x32
+ .ARM.attributes
+                0x00000000       0x34 build/flash_mem.o
+ .ARM.attributes
+                0x00000034       0x34 build/flight_state_logic.o
+ .ARM.attributes
+                0x00000068       0x34 build/hardware.o
+ .ARM.attributes
+                0x0000009c       0x34 build/imu.o
+ .ARM.attributes
+                0x000000d0       0x34 build/latch.o
+ .ARM.attributes
+                0x00000104       0x34 build/log.o
+ .ARM.attributes
+                0x00000138       0x34 build/main.o
+ .ARM.attributes
+                0x0000016c       0x34 build/ring_buf.o
+ .ARM.attributes
+                0x000001a0       0x34 build/spi_board.o
+ .ARM.attributes
+                0x000001d4       0x34 build/spi_irq.o
+ .ARM.attributes
+                0x00000208       0x34 build/spi.o
+ .ARM.attributes
+                0x0000023c       0x34 build/syscalls.o
+ .ARM.attributes
+                0x00000270       0x34 build/system_stm32f4xx.o
+ .ARM.attributes
+                0x000002a4       0x34 build/timer.o
+ .ARM.attributes
+                0x000002d8       0x34 build/usart_board.o
+ .ARM.attributes
+                0x0000030c       0x34 build/usart_irq.o
+ .ARM.attributes
+                0x00000340       0x34 build/usart.o
+ .ARM.attributes
+                0x00000374       0x34 build/vn_kalman.o
+ .ARM.attributes
+                0x000003a8       0x21 build/startup.o
+ .ARM.attributes
+                0x000003c9       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
+ .ARM.attributes
+                0x000003fd       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
+ .ARM.attributes
+                0x00000431       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
+ .ARM.attributes
+                0x00000465       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
+ .ARM.attributes
+                0x00000499       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
+ .ARM.attributes
+                0x000004cd       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
+ .ARM.attributes
+                0x00000501       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
+ .ARM.attributes
+                0x00000535       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+ .ARM.attributes
+                0x00000569       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .ARM.attributes
+                0x0000059d       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+ .ARM.attributes
+                0x000005d1       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+ .ARM.attributes
+                0x00000605       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+ .ARM.attributes
+                0x00000639       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+ .ARM.attributes
+                0x0000066d       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .ARM.attributes
+                0x000006a1       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .ARM.attributes
+                0x000006d5       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .ARM.attributes
+                0x00000709       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .ARM.attributes
+                0x0000073d       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-init.o)
+ .ARM.attributes
+                0x00000771       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .ARM.attributes
+                0x00000791       0x1c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .ARM.attributes
+                0x000007ad       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-impure.o)
+ .ARM.attributes
+                0x000007e1       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+
+.debug_frame    0x00000000     0x15fc
+ .debug_frame   0x00000000      0x220 build/flash_mem.o
+ .debug_frame   0x00000220       0x38 build/flight_state_logic.o
+ .debug_frame   0x00000258      0x138 build/hardware.o
+ .debug_frame   0x00000390       0x84 build/imu.o
+ .debug_frame   0x00000414       0x60 build/latch.o
+ .debug_frame   0x00000474      0x280 build/log.o
+ .debug_frame   0x000006f4      0x13c build/main.o
+ .debug_frame   0x00000830       0x88 build/ring_buf.o
+ .debug_frame   0x000008b8       0x8c build/spi_board.o
+ .debug_frame   0x00000944       0x64 build/spi_irq.o
+ .debug_frame   0x000009a8      0x244 build/spi.o
+ .debug_frame   0x00000bec       0x30 build/syscalls.o
+ .debug_frame   0x00000c1c       0x58 build/system_stm32f4xx.o
+ .debug_frame   0x00000c74       0x74 build/timer.o
+ .debug_frame   0x00000ce8       0x74 build/usart_board.o
+ .debug_frame   0x00000d5c       0x48 build/usart_irq.o
+ .debug_frame   0x00000da4      0x158 build/usart.o
+ .debug_frame   0x00000efc      0x1ac build/vn_kalman.o
+ .debug_frame   0x000010a8       0x40 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_pow.o)
+ .debug_frame   0x000010e8       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_finite.o)
+ .debug_frame   0x00001108       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
+ .debug_frame   0x0000113c       0x34 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
+ .debug_frame   0x00001170       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
+ .debug_frame   0x00001190       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
+ .debug_frame   0x000011b0       0x80 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_pow.o)
+ .debug_frame   0x00001230       0x38 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+ .debug_frame   0x00001268       0x80 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-math_errf.o)
+ .debug_frame   0x000012e8       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+ .debug_frame   0x00001308       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+ .debug_frame   0x00001328       0x5c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+ .debug_frame   0x00001384       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+ .debug_frame   0x000013a4       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .debug_frame   0x000013c4       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcmp.o)
+ .debug_frame   0x000013f0       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memset.o)
+ .debug_frame   0x0000141c       0x20 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-errno.o)
+ .debug_frame   0x0000143c       0x2c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-init.o)
+ .debug_frame   0x00001468       0x28 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+ .debug_frame   0x00001490       0x30 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+ .debug_frame   0x000014c0      0x13c /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-findfp.o)
+
+.debug_line_str
+                0x00000000      0x13c
+ .debug_line_str
+                0x00000000      0x13c build/startup.o
+                                 0x41 (size before relaxing)
+ .debug_line_str
+                0x0000013c        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-memcpy.o)
+                                 0xec (size before relaxing)
+ .debug_line_str
+                0x0000013c        0x0 /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a(libc_a-strlen.o)
+                                 0xeb (size before relaxing)

@@ -19,11 +19,13 @@ FIELDS = (
     "timestamp_ms", "yaw", "pitch", "roll", "ax", "ay", "az", "pressure",
     "altitude", "velocity", "acceleration", "flight_state", "phase",
 )
-STATES = ("STANDBY", "LAUNCH", "DESCENT", "DEPLOYMENT", "LANDED")
+
+STATES = ("STANDBY", "LAUNCH", "MECO", "DESCENT", "DEPLOYMENT", "LANDED")
 FORMATS = {
     b"LOG1": (struct.Struct("<I10fI"), 80, FIELDS),
     b"LOG2": (struct.Struct("<I13fI"), 67, (*FIELDS[:4], "gx", "gy", "gz", *FIELDS[4:])),
 }
+
 
 
 def receive_dump(port, output):
