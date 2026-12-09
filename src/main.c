@@ -15,7 +15,7 @@
 #include <string.h>
 #include <math.h>
 
-const char imu_command[] = "$VNWRG,75,2,8,05,0108,0020*XX\r\n";
+const char imu_command[] = "$VNWRG,75,2,8,05,0128,0020*XX\r\n";
 
 uint8_t imu_packet[PACKET_SIZE];
 IMUState state;
