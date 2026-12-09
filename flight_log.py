@@ -19,7 +19,7 @@ FIELDS = (
     "timestamp_ms", "yaw", "pitch", "roll", "ax", "ay", "az", "pressure",
     "altitude", "velocity", "acceleration", "flight_state", "phase",
 )
-STATES = ("STANDBY", "LAUNCH", "DESCENT", "DEPLOYMENT", "LANDED")
+STATES = ("STANDBY", "LAUNCH", "MECO", "DESCENT", "DEPLOYMENT", "LANDED")
 
 
 def receive_dump(port, output):

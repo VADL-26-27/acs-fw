@@ -1201,47 +1201,47 @@ LOAD /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-no
 LOAD /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
 LOAD /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+fp/hard/libgcc.a
 
-.debug_info     0x00000000     0x90c1
+.debug_info     0x00000000     0x90c3
  .debug_info    0x00000000      0xc25 build/flash_mem.o
  .debug_info    0x00000c25      0x32a build/flight_state_logic.o
  .debug_info    0x00000f4f      0xaec build/hardware.o
  .debug_info    0x00001a3b      0x20c build/imu.o
  .debug_info    0x00001c47      0x1a3 build/latch.o
  .debug_info    0x00001dea     0x1142 build/log.o
- .debug_info    0x00002f2c     0x13b1 build/main.o
- .debug_info    0x000042dd      0x372 build/ring_buf.o
- .debug_info    0x0000464f      0xafb build/spi_board.o
- .debug_info    0x0000514a      0x610 build/spi_irq.o
- .debug_info    0x0000575a      0xfda build/spi.o
- .debug_info    0x00006734       0x8d build/syscalls.o
- .debug_info    0x000067c1      0x53f build/system_stm32f4xx.o
- .debug_info    0x00006d00       0xf7 build/timer.o
- .debug_info    0x00006df7      0x80a build/usart_board.o
- .debug_info    0x00007601      0x4e1 build/usart_irq.o
- .debug_info    0x00007ae2      0xe18 build/usart.o
- .debug_info    0x000088fa      0x797 build/vn_kalman.o
- .debug_info    0x00009091       0x30 build/startup.o
+ .debug_info    0x00002f2c     0x13b3 build/main.o
+ .debug_info    0x000042df      0x372 build/ring_buf.o
+ .debug_info    0x00004651      0xafb build/spi_board.o
+ .debug_info    0x0000514c      0x610 build/spi_irq.o
+ .debug_info    0x0000575c      0xfda build/spi.o
+ .debug_info    0x00006736       0x8d build/syscalls.o
+ .debug_info    0x000067c3      0x53f build/system_stm32f4xx.o
+ .debug_info    0x00006d02       0xf7 build/timer.o
+ .debug_info    0x00006df9      0x80a build/usart_board.o
+ .debug_info    0x00007603      0x4e1 build/usart_irq.o
+ .debug_info    0x00007ae4      0xe18 build/usart.o
+ .debug_info    0x000088fc      0x797 build/vn_kalman.o
+ .debug_info    0x00009093       0x30 build/startup.o
 
-.debug_abbrev   0x00000000     0x20fd
+.debug_abbrev   0x00000000     0x20fc
  .debug_abbrev  0x00000000      0x2bc build/flash_mem.o
  .debug_abbrev  0x000002bc      0x164 build/flight_state_logic.o
  .debug_abbrev  0x00000420      0x1f3 build/hardware.o
  .debug_abbrev  0x00000613      0x123 build/imu.o
  .debug_abbrev  0x00000736       0xf7 build/latch.o
  .debug_abbrev  0x0000082d      0x351 build/log.o
- .debug_abbrev  0x00000b7e      0x345 build/main.o
- .debug_abbrev  0x00000ec3      0x149 build/ring_buf.o
- .debug_abbrev  0x0000100c      0x1c9 build/spi_board.o
- .debug_abbrev  0x000011d5      0x148 build/spi_irq.o
- .debug_abbrev  0x0000131d      0x3a3 build/spi.o
- .debug_abbrev  0x000016c0       0x43 build/syscalls.o
- .debug_abbrev  0x00001703      0x118 build/system_stm32f4xx.o
- .debug_abbrev  0x0000181b       0xb2 build/timer.o
- .debug_abbrev  0x000018cd      0x1bb build/usart_board.o
- .debug_abbrev  0x00001a88      0x15f build/usart_irq.o
- .debug_abbrev  0x00001be7      0x2f6 build/usart.o
- .debug_abbrev  0x00001edd      0x1fc build/vn_kalman.o
- .debug_abbrev  0x000020d9       0x24 build/startup.o
+ .debug_abbrev  0x00000b7e      0x344 build/main.o
+ .debug_abbrev  0x00000ec2      0x149 build/ring_buf.o
+ .debug_abbrev  0x0000100b      0x1c9 build/spi_board.o
+ .debug_abbrev  0x000011d4      0x148 build/spi_irq.o
+ .debug_abbrev  0x0000131c      0x3a3 build/spi.o
+ .debug_abbrev  0x000016bf       0x43 build/syscalls.o
+ .debug_abbrev  0x00001702      0x118 build/system_stm32f4xx.o
+ .debug_abbrev  0x0000181a       0xb2 build/timer.o
+ .debug_abbrev  0x000018cc      0x1bb build/usart_board.o
+ .debug_abbrev  0x00001a87      0x15f build/usart_irq.o
+ .debug_abbrev  0x00001be6      0x2f6 build/usart.o
+ .debug_abbrev  0x00001edc      0x1fc build/vn_kalman.o
+ .debug_abbrev  0x000020d8       0x24 build/startup.o
 
 .debug_aranges  0x00000000      0x540
  .debug_aranges
@@ -1324,26 +1324,26 @@ LOAD /Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/../lib/gcc/arm-no
  .debug_rnglists
                 0x000003f2       0x19 build/startup.o
 
-.debug_line     0x00000000     0x4260
+.debug_line     0x00000000     0x4262
  .debug_line    0x00000000      0x8b6 build/flash_mem.o
  .debug_line    0x000008b6      0x30d build/flight_state_logic.o
  .debug_line    0x00000bc3      0x3fd build/hardware.o
  .debug_line    0x00000fc0      0x1ed build/imu.o
  .debug_line    0x000011ad      0x171 build/latch.o
  .debug_line    0x0000131e      0x894 build/log.o
- .debug_line    0x00001bb2      0x6fe build/main.o
- .debug_line    0x000022b0      0x238 build/ring_buf.o
- .debug_line    0x000024e8      0x1ea build/spi_board.o
- .debug_line    0x000026d2      0x165 build/spi_irq.o
- .debug_line    0x00002837      0x8c2 build/spi.o
- .debug_line    0x000030f9       0x41 build/syscalls.o
- .debug_line    0x0000313a      0x1d0 build/system_stm32f4xx.o
- .debug_line    0x0000330a      0x14c build/timer.o
- .debug_line    0x00003456      0x240 build/usart_board.o
- .debug_line    0x00003696      0x166 build/usart_irq.o
- .debug_line    0x000037fc      0x498 build/usart.o
- .debug_line    0x00003c94      0x556 build/vn_kalman.o
- .debug_line    0x000041ea       0x76 build/startup.o
+ .debug_line    0x00001bb2      0x700 build/main.o
+ .debug_line    0x000022b2      0x238 build/ring_buf.o
+ .debug_line    0x000024ea      0x1ea build/spi_board.o
+ .debug_line    0x000026d4      0x165 build/spi_irq.o
+ .debug_line    0x00002839      0x8c2 build/spi.o
+ .debug_line    0x000030fb       0x41 build/syscalls.o
+ .debug_line    0x0000313c      0x1d0 build/system_stm32f4xx.o
+ .debug_line    0x0000330c      0x14c build/timer.o
+ .debug_line    0x00003458      0x240 build/usart_board.o
+ .debug_line    0x00003698      0x166 build/usart_irq.o
+ .debug_line    0x000037fe      0x498 build/usart.o
+ .debug_line    0x00003c96      0x556 build/vn_kalman.o
+ .debug_line    0x000041ec       0x76 build/startup.o
 
 .debug_str      0x00000000     0x1bc2
  .debug_str     0x00000000     0x1bc2 build/flash_mem.o
