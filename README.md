@@ -4,7 +4,7 @@
 
 1. Unit testing (more details on individual issues)
    - MECO transition will have several HIL runs and pressure cooker runs.
-   - MPC will match source of truth exactly for a wide range of inputs
+   - MPC will match source of truth exactly for a wide range of inputs on a single step. Additionally, MPC will be run against summer data and each timestep will be assessed, ensuring that the commanded fin angle and output is correct for its state.
    - Servo driver will turn the servo to the requested position
    - Encoder driver will accurately read shaft position
    - Encoder check will detect an incorrect shaft position out of any of the three shafts
