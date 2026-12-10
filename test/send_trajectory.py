@@ -20,35 +20,42 @@ def vn_crc16(data):
     return crc & 0xFFFF
 
 
-def build_packet(yaw, pitch, roll, ax, ay, az, pressure, layout="flight"):
-    packet = bytearray(36)
-    packet[:3] = b"\xfa\x01\x05"
+def build_packet(yaw, pitch, roll, gx, gy, gz,
+                 ax, ay, az, pressure):
 
-    if layout == "flight":
-        packet[:6] = b"\xfa\x05\x08\x01\x20\x00"
+    packet = bytearray(48)
 
-    offset = 5 if layout == "repo" else 6
+    packet[:6] = b"\xfa\x05\x28\x01\x20\x00"
 
-    struct.pack_into("<7f", packet, offset,
-                     yaw, pitch, roll, ax, ay, az, pressure)
+    struct.pack_into(
+        "<10f", packet, 6,
+        yaw, pitch, roll,
+        gx, gy, gz,
+        ax, ay, az,
+        pressure
+    )
 
-    crc_offset = offset + 28
-    crc = vn_crc16(packet[1:crc_offset])
-    struct.pack_into(">H", packet, crc_offset, crc)
+    crc = vn_crc16(packet[1:46])
+    struct.pack_into(">H", packet, 46, crc)
 
     return bytes(packet)
 
 
-def load_packets(path, layout):
+def load_packets(path):
     packets = []
-    fields = ("yaw", "pitch", "roll", "ax", "ay", "az", "pressure")
+    fields = (
+        "yaw", "pitch", "roll",
+        "gx", "gy", "gz",
+        "ax", "ay", "az",
+        "pressure"
+    )
 
     with path.open(newline="", encoding="utf-8-sig") as source:
         reader = csv.DictReader(source)
 
         if not set(fields).issubset(reader.fieldnames or []):
             raise ValueError(
-                "CSV needs yaw, pitch, roll, ax, ay, az, pressure columns"
+                f"CSV needs the following columns: {', '.join(fields)}"
             )
 
         for row in reader:
@@ -58,7 +65,7 @@ def load_packets(path, layout):
                 if not all(map(math.isfinite, values)):
                     raise ValueError("Non-finite value")
 
-                packets.append(build_packet(*values, layout=layout))
+                packets.append(build_packet(*values))
 
             except (ValueError, TypeError, OverflowError, struct.error) as exc:
                 raise ValueError(f"CSV line {reader.line_num}: {exc}") from exc
@@ -81,7 +88,7 @@ def main():
     args = parser.parse_args()
 
     try:
-        packets = load_packets(args.csv, args.layout)
+        packets = load_packets(args.csv)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
 
@@ -100,8 +107,7 @@ def main():
 
             time.sleep(1.0)
 
-            print(f"Sending {len(packets)} rows at 100 Hz, {args.baud} baud, "
-                  f"layout={args.layout}")
+            print(f"Sending {len(packets)} rows at 100 Hz, "f"{args.baud} baud")
 
             period = 0.01
             started = time.perf_counter()

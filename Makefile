@@ -11,7 +11,7 @@ CPUFLAGS := -mcpu=cortex-m4 -mthumb \
             -mfpu=fpv4-sp-d16 -mfloat-abi=hard
 
 CPPFLAGS := -DSTM32F413xx -Iinc -Icmsis -Isrc
-CFLAGS   := $(CPUFLAGS) -std=c11 -O0 -g \
+CFLAGS   := $(CPUFLAGS) -std=c11 -O2 -g \
             -ffunction-sections -fdata-sections \
             -Wall -Wextra -MMD -MP
 

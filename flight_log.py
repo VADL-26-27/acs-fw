@@ -1,4 +1,4 @@
-"""Download a LOG1 or LOG2 flight over USART2 and write a CSV and PNG."""
+"""Download a LOG1, LOG2, or LOG3 flight over USART2 and write a CSV and PNG."""
 
 import argparse
 import csv
@@ -19,12 +19,73 @@ FIELDS = (
     "timestamp_ms", "yaw", "pitch", "roll", "ax", "ay", "az", "pressure",
     "altitude", "velocity", "acceleration", "flight_state", "phase",
 )
+ACS_MEASUREMENT_FIELDS = (
+    "acs_t",
+    "acs_h",
+    "acs_v",
+    "acs_p",
+    "acs_delta_s",
+    "acs_c",
+)
+
+ACS_OUTPUT_FIELDS = (
+    "acs_d_cmd",
+    "acs_apo_pred",
+    "acs_ok",
+    "acs_fault",
+)
+
+ACS_INFO_FIELDS = (
+    "acs_mode",
+    "acs_info_ok",
+    "acs_cost",
+    "acs_iters",
+    "acs_apo_stowed",
+    "acs_apo_full",
+    "acs_s",
+    "acs_z1",
+    "acs_z2",
+    "acs_z3",
+    "acs_z4",
+    "acs_z5",
+    "acs_z6",
+    "acs_lambda",
+    "acs_fails",
+    "acs_info_fault",
+)
 
 STATES = ("STANDBY", "LAUNCH", "MECO", "DESCENT", "DEPLOYMENT", "LANDED")
+
+IMU_FIELDS = (
+    *FIELDS[:4],
+    "gx", "gy", "gz",
+    *FIELDS[4:],
+)
+
+ACS_FIELDS = (
+    "timestamp_ms",
+    *ACS_MEASUREMENT_FIELDS,
+    *ACS_OUTPUT_FIELDS,
+    *ACS_INFO_FIELDS,
+)
+
+ACS_FORMAT = struct.Struct("<I8dBBIBdI10dIB")
+
+ACS_MAX_RECORDS = (
+    SECTOR_SIZE - HEADER.size - CRC.size
+) // ACS_FORMAT.size
+
 FORMATS = {
     b"LOG1": (struct.Struct("<I10fI"), 80, FIELDS),
-    b"LOG2": (struct.Struct("<I13fI"), 67, (*FIELDS[:4], "gx", "gy", "gz", *FIELDS[4:])),
+    b"LOG2": (struct.Struct("<I13fI"), 67, IMU_FIELDS),
+    b"LOG3": (struct.Struct("<I13fI"), 67, IMU_FIELDS),
 }
+
+BLOCK_HEADER = 1
+BLOCK_GROUND = 2
+BLOCK_FLIGHT = 3
+BLOCK_FOOTER = 4
+BLOCK_ACS = 5
 
 
 
@@ -60,68 +121,259 @@ def receive_dump(port, output):
         sectors += 1
 
 
-def parse_dump(source, output):
-    """Write the valid prefix to CSV and return (records, dropped).
+def parse_dump(source, output, acs_output=None):
+    """Decode IMU and ACS records into separate CSV streams."""
 
-    A missing or invalid footer raises ValueError after writing that prefix.
-    """
     writer = csv.writer(output)
-    sequence = ground_records = total_records = 0
+    acs_writer = csv.writer(acs_output) if acs_output is not None else None
+
+    sequence = 0
+    ground_records = 0
+    imu_records = 0
+    acs_records = 0
+
     expected_ground = None
     seen_flight = False
     log_magic = None
 
     while sector := source.read(SECTOR_SIZE):
+
         if len(sector) != SECTOR_SIZE:
             raise ValueError(f"truncated sector {sequence}")
+
         if sector == b"\xff" * SECTOR_SIZE:
             break
-        magic, kind, flight_id, index, count, info = HEADER.unpack_from(sector)
+
+        magic, kind, flight_id, index, count, info = (
+            HEADER.unpack_from(sector)
+        )
+
         if sequence == 0 and magic in FORMATS:
             log_magic = magic
-            record_format, max_records, fields = FORMATS[magic]
-            writer.writerow(fields)
-        if magic != log_magic or flight_id != LOG_START or index != sequence:
-            raise ValueError(f"invalid header or sequence in sector {sequence}")
-        if kind not in (1, 2, 3, 4) or (sequence == 0) != (kind == 1):
-            raise ValueError(f"unexpected block type in sector {sequence}")
+            imu_format, imu_max_records, fields = FORMATS[magic]
 
-        data_block = kind in (2, 3)
+            writer.writerow(fields)
+
+            if magic == b"LOG3":
+                if acs_writer is None:
+                    raise ValueError("LOG3 requires an ACS output stream")
+
+                acs_writer.writerow(ACS_FIELDS)
+
+        if (
+            magic != log_magic
+            or flight_id != LOG_START
+            or index != sequence
+        ):
+            raise ValueError(
+                f"invalid header or sequence in sector {sequence}"
+            )
+
+        valid_kinds = (
+            BLOCK_HEADER,
+            BLOCK_GROUND,
+            BLOCK_FLIGHT,
+            BLOCK_FOOTER,
+        )
+
+        if log_magic == b"LOG3":
+            valid_kinds += (BLOCK_ACS,)
+
+        if (
+            kind not in valid_kinds
+            or (sequence == 0) != (kind == BLOCK_HEADER)
+        ):
+            raise ValueError(
+                f"unexpected block type in sector {sequence}"
+            )
+
+        # Select the record format for this sector.
+        if kind == BLOCK_ACS:
+            record_format = ACS_FORMAT
+            max_records = ACS_MAX_RECORDS
+        else:
+            record_format = imu_format
+            max_records = imu_max_records
+
+        data_block = kind in (
+            BLOCK_GROUND,
+            BLOCK_FLIGHT,
+            BLOCK_ACS,
+        )
+
         if data_block and not 1 <= count <= max_records:
-            raise ValueError(f"invalid record count in sector {sequence}")
-        payload_end = HEADER.size + (count * record_format.size if data_block else 0)
+            raise ValueError(
+                f"invalid record count in sector {sequence}"
+            )
+
+        payload_end = HEADER.size + (
+            count * record_format.size if data_block else 0
+        )
+
         expected_crc, = CRC.unpack_from(sector, payload_end)
+
         if zlib.crc32(sector[:payload_end]) != expected_crc:
             raise ValueError(f"CRC mismatch in sector {sequence}")
 
-        if kind == 1:
+        # Header
+        if kind == BLOCK_HEADER:
             if count != 0 or info > 3000:
                 raise ValueError("invalid prelaunch record count")
+
             expected_ground = info
-        elif kind == 4:
-            if count != total_records or ground_records != expected_ground:
-                raise ValueError("footer record count does not match the log")
-            return total_records, info
+
+        # Footer
+        elif kind == BLOCK_FOOTER:
+            total_records = imu_records + acs_records
+
+            if (
+                count != total_records
+                or ground_records != expected_ground
+            ):
+                raise ValueError(
+                    "footer record count does not match the log"
+                )
+
+            return imu_records, acs_records, info
+
+        # ACS data
+        elif kind == BLOCK_ACS:
+            if ground_records != expected_ground:
+                raise ValueError(
+                    "ACS data starts before all ground records"
+                )
+
+            seen_flight = True
+
+            for row in ACS_FORMAT.iter_unpack(
+                sector[HEADER.size:payload_end]
+            ):
+                acs_writer.writerow(row)
+
+            acs_records += count
+
+        # IMU data
         else:
-            if kind == 2:
-                if seen_flight or ground_records + count > expected_ground:
-                    raise ValueError(f"unexpected ground records in sector {sequence}")
+            if kind == BLOCK_GROUND:
+                if (
+                    seen_flight
+                    or ground_records + count > expected_ground
+                ):
+                    raise ValueError(
+                        f"unexpected ground records in sector {sequence}"
+                    )
+
                 ground_records += count
+
             else:
                 if ground_records != expected_ground:
-                    raise ValueError("flight data starts before all ground records")
+                    raise ValueError(
+                        "flight data starts before all ground records"
+                    )
+
                 seen_flight = True
-            phase = "ground" if kind == 2 else "flight"
-            records = list(record_format.iter_unpack(sector[HEADER.size:payload_end]))
+
+            phase = "ground" if kind == BLOCK_GROUND else "flight"
+
+            records = list(
+                imu_format.iter_unpack(
+                    sector[HEADER.size:payload_end]
+                )
+            )
+
             if any(row[-1] >= len(STATES) for row in records):
-                raise ValueError(f"invalid flight state in sector {sequence}")
+                raise ValueError(
+                    f"invalid flight state in sector {sequence}"
+                )
+
             for *values, state in records:
                 writer.writerow((*values, STATES[state], phase))
-            total_records += count
+
+            imu_records += count
+
         sequence += 1
 
-    raise ValueError(f"no valid completion footer; recovered {total_records} records")
+    raise ValueError(
+        f"no valid completion footer; recovered "
+        f"{imu_records} IMU records and {acs_records} ACS records"
+    )
 
+def parse_to_csv(source, output_path):
+    """Create the appropriate CSV files for the log version."""
+
+    acs_path = output_path.with_name(
+        f"{output_path.stem}_acs.csv"
+    )
+
+    # Determine the log version without consuming the header.
+    magic = source.read(4)
+    source.seek(0)
+
+    if magic == b"LOG3":
+        for path in (output_path, acs_path):
+            if path.exists() or path.is_symlink():
+                raise FileExistsError(f"{path} already exists")
+
+        with output_path.open(
+            "x", encoding="utf-8", newline=""
+        ) as output, acs_path.open(
+            "x", encoding="utf-8", newline=""
+        ) as acs_output:
+
+            result = parse_dump(source, output, acs_output)
+
+        print(f"Wrote {acs_path}")
+
+    else:
+        with output_path.open(
+            "x", encoding="utf-8", newline=""
+        ) as output:
+
+            result = parse_dump(source, output)
+
+    imu_records, acs_records, dropped = result
+
+    print(f"Wrote {output_path}")
+    print(f"IMU records: {imu_records}")
+    print(f"ACS records: {acs_records}")
+    print(f"Dropped records: {dropped}")
+
+    if acs_records > 1:
+        print_acs_timing(acs_path)
+
+    return result
+
+def print_acs_timing(path):
+    with path.open("r", encoding="utf-8", newline="") as source:
+        timestamps = [
+            int(row["timestamp_ms"])
+            for row in csv.DictReader(source)
+        ]
+
+    if len(timestamps) < 2:
+        return
+
+    periods = [
+        (b - a) & 0xFFFFFFFF
+        for a, b in zip(timestamps, timestamps[1:])
+    ]
+
+    mean_period = sum(periods) / len(periods)
+
+    print("\nACS control loop timing:")
+    print(f"  Target frequency: 20 Hz")
+    print(f"  Target period:    50 ms")
+
+    if mean_period > 0:
+        print(f"  Measured rate:    {1000.0 / mean_period:.3f} Hz")
+    else:
+        print("  Measured rate:    undefined")
+
+    print(f"  Mean period:      {mean_period:.3f} ms")
+    print(f"  Minimum period:   {min(periods)} ms")
+    print(f"  Maximum period:   {max(periods)} ms")
+    print(f"  Periods > 50 ms:  {sum(p > 50 for p in periods)}")
+    print(f"  Periods < 50 ms:  {sum(p < 50 for p in periods)}")
 
 def run_dump_command(argv):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -146,11 +398,8 @@ def run_dump_command(argv):
                     sectors = receive_dump(port, output)
             print(f"Saved {sectors} sectors to {args.output}. Run parse to verify the log.")
         else:
-            with args.input.open("rb") as source, args.output.open(
-                "x", encoding="utf-8", newline=""
-            ) as output:
-                count, dropped = parse_dump(source, output)
-            print(f"Verified {count} records. Firmware reports {dropped} dropped.")
+            with args.input.open("rb") as source:
+                parse_to_csv(source, args.output)
     except (OSError, ValueError) as error:
         print(f"{error}. Any output already written was preserved.", file=sys.stderr)
         return 1
@@ -184,12 +433,14 @@ def main():
             if path.exists() or path.is_symlink():
                 raise FileExistsError(f"{path} already exists")
         with tempfile.TemporaryFile() as dump:
-            with serial.Serial(args.port, args.baud, timeout=1.5, write_timeout=2) as port:
+            with serial.Serial(
+                args.port, args.baud, timeout=1.5, write_timeout=2
+            ) as port:
                 receive_dump(port, dump)
+
             dump.seek(0)
-            with args.output.open("x", encoding="utf-8", newline="") as output:
-                count, dropped = parse_dump(dump, output)
-        print(f"Wrote {args.output}. Verified {count} records, with {dropped} dropped by firmware.")
+
+            parse_to_csv(dump, args.output)
         plot_flight(pd.read_csv(args.output), args.title or default_title(args.output), image, exclusive=True)
         print(f"Wrote {image}")
     except (OSError, ValueError) as error:
