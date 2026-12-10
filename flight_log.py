@@ -20,7 +20,7 @@ FIELDS = (
     "altitude", "velocity", "acceleration", "flight_state", "phase",
 )
 
-STATES = ("STANDBY", "LAUNCH", "MECO", "DESCENT", "DEPLOYMENT", "LANDED")
+STATES = ("STANDBY", "LAUNCH", "MECO", "ACTUATE", "DESCENT", "DEPLOYMENT", "LANDED")
 FORMATS = {
     b"LOG1": (struct.Struct("<I10fI"), 80, FIELDS),
     b"LOG2": (struct.Struct("<I13fI"), 67, (*FIELDS[:4], "gx", "gy", "gz", *FIELDS[4:])),

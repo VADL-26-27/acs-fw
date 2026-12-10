@@ -15,8 +15,9 @@
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
+#include "servo.h"
 
-#define HIL_TEST 0
+#define HIL_TEST 1
 
 #if HIL_TEST
 #define IMU_UART (&uart2)
@@ -51,6 +52,14 @@ static uint32_t last_imu_command_ms;
 static bool dump_active;
 static bool dump_queued;
 #endif
+
+Servo acs_servo = {
+    .id = 1,
+    .zero_offset = 180.0f,
+    .inverted = false,
+    .min_angle = 0.0f,
+    .max_angle = 100.0f,
+};
 
 static void oscillate_led(uint8_t osc) {
   uint32_t now = now_ms();
@@ -149,11 +158,17 @@ static void poll_log_commands(void) {
 }
 #endif
 
+volatile int servo_status;
+
 int main(void) {
   vn_kf_init(&kalman_filter, 0.5f, 0.01f, 0.5f);
 
   hardwareInit();
   board_usart_init();
+  board_spi_init();
+  servo_status = servo_init(&acs_servo);
+  servo_status = servo_enable(&acs_servo);
+  servo_status = servo_set_position(&acs_servo, 0.0f);
 
 #if !HIL_TEST
   usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
@@ -227,6 +242,13 @@ int main(void) {
 
         if (previous == STANDBY && current_flight_state == LAUNCH)
           logger_start();
+
+        if (current_flight_state == ACTUATE) {
+          servo_status = servo_set_position(&acs_servo, 90.0f);
+        }
+        if (current_flight_state == DESCENT) {
+          servo_status = servo_set_position(&acs_servo, 0.0f);
+        }
 
         if (current_flight_state == STANDBY) {
           logger_push_ground(&record);

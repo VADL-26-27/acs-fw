@@ -9,7 +9,9 @@
 #define MECO_ACCEL_THRESH 2.0f            /* G */
 #define MECO_ALTITUDE_THRESH 200.0f       /* ft */
 #define MECO_TIME_THRESH 100u             /* ms */
-#define DESCENT_ALTITUDE_THRESH 200.0f    /* ft */
+#define ACTUATE_VELOCITY_THRESH 275.0f    /* ft/s */
+#define ACTUATE_TIME_THRESH 100u          /* ms */
+#define DESCENT_ALTITUDE_THRESH 20.0f    /* ft */
 #define DESCENT_TIME_THRESH 100u          /* ms */
 #define DEPLOYMENT_ALTITUDE_THRESH 250.0f /* ft above ground */
 #define DEPLOYMENT_TIME_THRESH 100u       /* ms */
@@ -22,6 +24,8 @@ uint32_t launch_start_time = 0;
 uint32_t launch_time = 0;
 uint32_t meco_start_time = 0;
 uint32_t meco_time = 0;
+uint32_t actuate_time = 0;
+uint32_t actuate_start_time = 0;
 uint32_t descent_start_time = 0;
 uint32_t descent_time = 0;
 uint32_t max_altitude = 0;
@@ -84,6 +88,24 @@ void FlightState_Update(State *current_flight_state, float altitude,
     break;
 
   case MECO: // MECO
+    // while velocity is less than threshold
+    if (velocity < ACTUATE_VELOCITY_THRESH) {
+      if (timer == 0) {
+        actuate_start_time = now_ms();
+        timer = 1;
+      }
+
+      if (now_ms() - actuate_start_time >= ACTUATE_TIME_THRESH) {
+        actuate_time = now_ms() - actuate_start_time;
+        *current_flight_state = ACTUATE;
+        timer = 0;
+      }
+    } else {
+      timer = 0;
+    }
+    break;
+
+  case ACTUATE: // ACTUATE
     // while altitude is greater than max altitude - 500
     if (altitude < maxAltitude - DESCENT_ALTITUDE_THRESH) {
 
