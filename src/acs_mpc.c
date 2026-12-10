@@ -223,7 +223,7 @@ void acs_mpc_default_params(ACSParams *P)
     const double ft = 0.3048, in = 1.0 / 39.3701;
     memset(P, 0, sizeof *P);
     P->g        = 9.80665;
-    P->h_tgt    = 4250.0 * ft;
+    P->h_tgt    = 1086.0 * ft;
     P->h_launch = 650.0 * ft;
     P->T0       = 24.0 + 273.15;
     P->m        = 37.48 * 0.453592;

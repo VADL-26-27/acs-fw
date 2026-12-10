@@ -5,10 +5,12 @@
 
 #define PRELAUNCH_RECORDS 3000U
 #define FLIGHT_BUFFER_RECORDS 128U
+#define ACS_BUFFER_RECORDS 32U
 
 #include <stdint.h>
 #include "flight_state_logic.h"
 #include "imu.h"
+#include "acs_mpc_types.h"
 
 typedef struct {
   uint32_t timestamp_ms;
@@ -16,6 +18,12 @@ typedef struct {
   IMUState postKf;
   State flightState;
 } IMURecord;
+typedef struct {
+    uint32_t timestamp_ms;
+    ACSMeasurement acsMeasurement;
+    ACSOutput acsOutput;
+    ACSInfo acsInfo;
+} ACSRecord;
 typedef enum {
   LOG_BUF_FREE,
   LOG_BUF_FILLING,
@@ -34,6 +42,12 @@ typedef struct {
   BufferState state;
 } FlightBuf;
 
+typedef struct {
+    ACSRecord records[ACS_BUFFER_RECORDS];
+    uint32_t count;
+    BufferState state;
+} ACSBuf;
+
 void logger_init(flash_t *device);
 void logger_poll(void);
 
@@ -46,5 +60,6 @@ void logger_start(void);
 void logger_finish(void);
 void logger_push_ground(const IMURecord *record);
 void logger_push_flight(const IMURecord *record);
+void logger_push_acs(const ACSRecord *record);
 
 #endif // LOG_H_
