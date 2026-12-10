@@ -10,8 +10,17 @@ void usart_2_enable_clock(void) {
   RCC->APB1LPENR |= RCC_APB1LPENR_USART2LPEN;
 }
 
+void usart_6_enable_clock(void) {
+  RCC->APB2ENR |= RCC_APB2ENR_USART6EN;
+  RCC->APB2LPENR |= RCC_APB2LPENR_USART6LPEN;
+}
+
 void usart_init(usart_t *port) {
-  init_buf(port->rx);
+  uint32_t cr1 = USART_CR1_TE | USART_CR1_UE;
+  if (port->rx != NULL) {
+    init_buf(port->rx);
+    cr1 |= USART_CR1_RE | USART_CR1_RXNEIE;
+  }
   init_buf(port->tx);
 
   port->enable_clock();
@@ -27,19 +36,21 @@ void usart_init(usart_t *port) {
     NVIC_SetPriority(port->irqn, USART1_PRIORITY);
   if (port->regs == USART2)
     NVIC_SetPriority(port->irqn, USART2_PRIORITY);
+  if (port->regs == USART6)
+    NVIC_SetPriority(port->irqn, USART6_PRIORITY);
 
   NVIC_ClearPendingIRQ(port->irqn);
   NVIC_EnableIRQ(port->irqn);
 
-  port->regs->CR1 =
-      USART_CR1_TE | USART_CR1_RE | USART_CR1_UE | USART_CR1_RXNEIE;
+  port->regs->CR1 = cr1;
 }
 
 void usart_handle_irq(usart_t *port) {
   uint32_t status = port->regs->SR;
 
   // Receive data and clear receive errors using the SR/DR sequence.
-  if (status & (USART_SR_RXNE | USART_SR_FE | USART_SR_NE | USART_SR_ORE)) {
+  if (port->rx != NULL &&
+      (status & (USART_SR_RXNE | USART_SR_FE | USART_SR_NE | USART_SR_ORE))) {
     uint8_t byte = (uint8_t)port->regs->DR;
 
     if (status & USART_SR_RXNE) {
@@ -95,6 +106,9 @@ bool usart_write(usart_t *port, const uint8_t *data, uint32_t len) {
 }
 
 bool usart_read(usart_t *port, uint8_t *data, uint32_t len) {
+  if (port->rx == NULL)
+    return false;
+
   uint32_t primask = __get_PRIMASK();
   __disable_irq();
 
