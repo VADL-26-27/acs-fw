@@ -9,6 +9,7 @@
 #include "latch.h"
 #include "spi_board.h"
 #include "log.h"
+#include "encoder.h"
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -236,6 +237,11 @@ int main(void) {
         }
       }
     }
+
+    if (read_encoders() == 0x07U) {
+      usart_write(&uart2, (const uint8_t *)encoder_pos, sizeof encoder_pos);
+    }
+    
 
 #if !HIL_TEST
     poll_log_commands();
