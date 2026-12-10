@@ -15,7 +15,15 @@
 #include <string.h>
 #include <math.h>
 
-const char imu_command[] = "$VNWRG,75,2,8,05,0108,0020*XX\r\n";
+#define HIL_TEST 0
+
+#if HIL_TEST
+#define IMU_UART (&uart2)
+#else
+#define IMU_UART (&uart1)
+#endif
+
+const char imu_command[] = "$VNWRG,75,2,8,05,0128,0020*XX\r\n";
 
 uint8_t imu_packet[PACKET_SIZE];
 IMUState state;
@@ -36,9 +44,12 @@ uint32_t led_delay = 200U;
 uint32_t last_time = 0;
 
 static bool imu_started = false;
+
+#if !HIL_TEST
 static uint32_t last_imu_command_ms;
 static bool dump_active;
 static bool dump_queued;
+#endif
 
 static void oscillate_led(uint8_t osc) {
   uint32_t now = now_ms();
@@ -56,6 +67,7 @@ static void oscillate_led(uint8_t osc) {
   }
 }
 
+#if !HIL_TEST
 static bool dump_send(const uint8_t *data, uint32_t length) {
   return usart_write(&uart2, data, length);
 }
@@ -134,6 +146,7 @@ static void poll_log_commands(void) {
       return;
   }
 }
+#endif
 
 int main(void) {
   vn_kf_init(&kalman_filter, 0.5f, 0.01f, 0.5f);
@@ -142,9 +155,11 @@ int main(void) {
   board_usart_init();
   board_spi_init();
 
+#if !HIL_TEST
   usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
   delay_ms(500U);
   last_imu_command_ms = now_ms();
+#endif
 
   logger_init(&flash);
 
@@ -159,15 +174,17 @@ int main(void) {
     spi_poll(&spi1);
     flash_poll(&flash);
 
+#if !HIL_TEST
     if (dump_active) {
       poll_dump();
       continue;
     }
+#endif
 
     while (1) {
-      // Search for the packet header.
+      // Search for the packet header
       if (!synced) {
-        if (!usart_read(&uart1, &imu_packet[0], 1U)) {
+        if (!usart_read(IMU_UART, &imu_packet[0], 1U)) {
           break; // No more bytes available.
         }
 
@@ -179,7 +196,7 @@ int main(void) {
       }
 
       // Read the remaining packet once all its bytes are available.
-      if (!usart_read(&uart1, &imu_packet[1], PACKET_SIZE - 1U)) {
+      if (!usart_read(IMU_UART, &imu_packet[1], PACKET_SIZE - 1U)) {
         break; // Preserve synced until more bytes arrive.
       }
 
@@ -216,10 +233,15 @@ int main(void) {
       }
     }
 
+#if !HIL_TEST
     poll_log_commands();
     if (dump_active)
       continue;
+#endif
+
     logger_poll();
+
+#if !HIL_TEST
     uint32_t now = now_ms();
 
     if (!imu_started && (uint32_t)(now - last_imu_command_ms) >= 1000U) {
@@ -228,5 +250,6 @@ int main(void) {
         last_imu_command_ms = now;
       }
     }
+#endif
   }
 }

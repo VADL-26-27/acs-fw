@@ -4,13 +4,16 @@
 #include <stdint.h>
 #include <string.h>
 
-#define PACKET_SIZE 36
+#define PACKET_SIZE 48
 
 #define VN_SYNC_BYTE 0xFA
 typedef struct {
   float yaw;
   float pitch;
   float roll;
+  float gx;
+  float gy;
+  float gz;
   float ax;
   float ay;
   float az;

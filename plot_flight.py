@@ -59,7 +59,7 @@ def callout(ax, x, y, text, dx, dy, ha="left"):
     ax.plot([x], [y], "o", ms=6, color=S1, mec=SURFACE, mew=1.5, zorder=5)
 
 
-def plot_flight(d, title, output):
+def plot_flight(d, title, output, *, exclusive=False):
     launch = d.loc[d.flight_state == "LAUNCH", "timestamp_ms"]
     if launch.empty:
         raise ValueError("log never reaches LAUNCH, so it has no T=0 to plot against")
@@ -76,14 +76,19 @@ def plot_flight(d, title, output):
         "axes.facecolor": SURFACE,
         "figure.facecolor": SURFACE,
     })
-    fig, axes = plt.subplots(len(PANELS), 1, sharex=True, figsize=(12, 15),
-                             gridspec_kw={"height_ratios": [p[1] for p in PANELS], "hspace": 0.26})
+    gyro_columns = (("gx", S1), ("gy", S2), ("gz", S3))
+    has_gyro = all(name in d.columns for name, _ in gyro_columns)
+    panels = PANELS
+    if has_gyro:
+        panels = (*PANELS[:-1], ("Body angular velocity (rad/s)", 1.5), PANELS[-1])
+    fig, axes = plt.subplots(len(panels), 1, sharex=True, figsize=(12, 17 if has_gyro else 15),
+                             gridspec_kw={"height_ratios": [p[1] for p in panels], "hspace": 0.26})
 
     # Flight-state spans, shaded alternately on every panel.
     spans = d.groupby((d.flight_state != d.flight_state.shift()).cumsum()).agg(
         state=("flight_state", "first"), t0=("t", "first"), t1=("t", "last"))
     xmin, xmax = d.t.min(), d.t.max()
-    for ax, (panel_title, _) in zip(axes, PANELS):
+    for ax, (panel_title, _) in zip(axes, panels):
         for i, s in enumerate(spans.itertuples()):
             if i % 2:
                 ax.axvspan(s.t0, s.t1, color=BAND, lw=0, zorder=0)
@@ -97,10 +102,20 @@ def plot_flight(d, title, output):
             ax.spines[side].set_visible(False)
         ax.set_xlim(xmin, xmax)
 
-    ax_alt, ax_vel, ax_acc, ax_body, ax_att, ax_p = axes
-    ax_alt.plot(d.t, d.altitude, color=S1, lw=2)
+    ax_alt, ax_vel, ax_acc, ax_body, ax_att = axes[:5]
+    ax_p = axes[-1]
+    ax_alt.plot(d.t, d.altitude, color=S1, lw=2, label="Filtered")
+    valid_pressure = np.isfinite(d.pressure) & (d.pressure > 0)
+    reference = d.loc[valid_pressure & np.isfinite(d.altitude)].head(1)
+    if not reference.empty:
+        p0 = reference.pressure.iloc[0]
+        offset = reference.altitude.iloc[0]
+        baro = offset + 44330.0 * 3.28084 * (1 - (d.pressure.where(valid_pressure) / p0) ** 0.190295)
+        ax_alt.plot(d.t, baro, color=S2, lw=1.2, ls="--", label="From pressure")
+        ax_alt.legend(loc="upper left", frameon=False)
     # Headroom so the apogee callout clears the state names above the panel.
-    ax_alt.set_ylim(top=d.altitude.max() + 0.128 * np.ptp(d.altitude))
+    lo, hi = ax_alt.get_ylim()
+    ax_alt.set_ylim(top=hi + 0.078 * (hi - lo))
     ax_vel.plot(d.t, d.velocity, color=S1, lw=1.6)
     ax_acc.plot(d.t, d.acceleration, color=S1, lw=1.1)
     ax_p.plot(d.t, d.pressure, color=S1, lw=1.6)
@@ -109,6 +124,11 @@ def plot_flight(d, title, output):
     for c, col in (("yaw", S1), ("pitch", S2), ("roll", S3)):
         ax_att.plot(d.t, break_at_wraps(d[c]), color=col, lw=1.1)
     ax_att.set_yticks([-180, -90, 0, 90, 180])
+    if has_gyro:
+        ax_gyro = axes[-2]
+        for name, color in gyro_columns:
+            ax_gyro.plot(d.t, d[name], color=color, lw=1.1)
+        end_labels(ax_gyro, [(name, d[name].iloc[-1], color) for name, color in gyro_columns])
 
     # Selective direct labels: the handful of values people read this chart for.
     i = d.altitude.idxmax()
@@ -142,8 +162,14 @@ def plot_flight(d, title, output):
     ax_p.set_xticks(np.arange(math.ceil(xmin / 10) * 10, xmax, 10))
     fig.text(0.07, 0.968, title, ha="left", va="center", fontsize=16, fontweight="bold", color=INK)
     fig.subplots_adjust(left=0.07, right=0.93, top=0.91, bottom=0.05)
-    fig.savefig(output, dpi=170)
-    plt.close(fig)
+    try:
+        if exclusive:
+            with output.open("xb") as image:
+                fig.savefig(image, format="png", dpi=170)
+        else:
+            fig.savefig(output, dpi=170)
+    finally:
+        plt.close(fig)
 
 
 def default_title(path):

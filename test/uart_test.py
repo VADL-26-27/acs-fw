@@ -1,7 +1,7 @@
-PORT = "COM14"
+PORT = "/dev/cu.usbmodem11103"
 BAUD = 1000000
-PACKET_SIZE = 36
-HEADER = bytes.fromhex("fa 05 08 01 20 00")
+PACKET_SIZE = 48
+HEADER = bytes.fromhex("fa 05 28 01 20 00")
 
 
 def crc16(data):
@@ -29,7 +29,7 @@ def extract_packets(pending):
         if len(pending) < PACKET_SIZE:
             return
         packet = bytes(pending[:PACKET_SIZE])
-        if crc16(packet[1:34]) != int.from_bytes(packet[34:36], "big"):
+        if crc16(packet[1:-2]) != int.from_bytes(packet[-2:], "big"):
             # Recover one byte at a time, including sync bytes in a bad frame.
             del pending[0]
             continue
@@ -40,7 +40,7 @@ def extract_packets(pending):
 def main():
     import serial
     import time
-    import struct 
+    import struct
 
     print(f"Listening on {PORT} at {BAUD} baud. Ctrl+C stops.")
     pending = bytearray()
@@ -55,14 +55,20 @@ def main():
                 if incoming:
                     received_bytes += len(incoming)
                     recent.extend(incoming)
-                    del recent[:-36]
+                    del recent[:-PACKET_SIZE]
                     pending.extend(incoming)
                     for packet in extract_packets(pending):
                         valid_packets += 1
-                        yaw, pitch, roll, ax, ay, az, pres = struct.unpack_from("<7f", packet, 6)
-                        print(f"Yaw: {yaw:8.2f}°  Pitch: {pitch:8.2f}°  Roll: {roll:8.2f}° | "
-                        f"Ax: {ax:8.3f}  Ay: {ay:8.3f}  Az: {az:8.3f} m/s² | "
-                        f"Pressure: {pres:9.3f} kPa", flush=True)
+                        yaw, pitch, roll, gx, gy, gz, ax, ay, az, pres = struct.unpack_from(
+                            "<10f", packet, len(HEADER)
+                        )
+                        print(
+                            f"Yaw: {yaw:8.2f}°  Pitch: {pitch:8.2f}°  Roll: {roll:8.2f}° | "
+                            f"Gx: {gx:8.3f}  Gy: {gy:8.3f}  Gz: {gz:8.3f} rad/s | "
+                            f"Ax: {ax:8.3f}  Ay: {ay:8.3f}  Az: {az:8.3f} m/s² | "
+                            f"Pressure: {pres:9.3f} kPa",
+                            flush=True,
+                        )
                 now = time.monotonic()
                 if now - last_status >= 3:
                     if received_bytes == 0:

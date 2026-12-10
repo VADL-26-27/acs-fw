@@ -1,20 +1,28 @@
 # acs-fw
 
-## Testplan Desliverables
-1. Unit testing (not integrated, individual tests making sure things work independently)
-   - Servo actuation and load testing
-   - Encoder testing
-   - Power supply testing (buck for electronics and for servo)
-   - IMU reading
-   - Data logging
-2. Pressure cooker testing
-3. HIL Testing
-   - Video with fins toggling integrated in the vehicle working with past flight data injection (if possible use JSBSim)
+## Testplan Deliverables
+
+1. Unit testing (more details on individual issues)
+   - MECO transition will have several HIL runs and pressure cooker runs.
+   - MPC will match source of truth exactly for a wide range of inputs
+   - Servo driver will turn the servo to the requested position
+   - Encoder driver will accurately read shaft position
+   - Encoder check will detect an incorrect shaft position out of any of the three shafts
+   - Fault handler will correct all fins to the same position
+   - Logging will give data on all stated fields
+   - GPIO pin will be toggled during the 20Hz control loop and watched on an oscilloscope to ensure that the 20Hz deadline is being met and not overrun with computation time
+
+3. Full system HIL testing
+   - Video with fins toggling integrated in the vehicle working with past flight data injection. 
+   - Each run will have:
+       - Expected MECO period and active ACS period (1 sec after MECO)
+       - Expected fin angle cmd and fin angle profile
+       - Expected EKF data, raw data
+   - Fault injection
+       - Decoupling motor from encoder mid-flight to simulate mechanical failure, ACS will stop
 
 ## Questions to answer
 
- - MECO transition?
- - update vn config
  - write out worst case fault tolerance; fin stuck at an angle, do we correct to that angle? fully explain
 
 ## Block Diagram Link
