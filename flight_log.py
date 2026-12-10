@@ -1,4 +1,4 @@
-"""Download a LOG1, LOG2, or LOG3 flight over USART2 and write a CSV and PNG."""
+"""Download a LOG1, LOG2, LOG3, or LOG4 flight over USART2 and write a CSV and PNG."""
 
 import argparse
 import csv
@@ -75,10 +75,51 @@ ACS_MAX_RECORDS = (
     SECTOR_SIZE - HEADER.size - CRC.size
 ) // ACS_FORMAT.size
 
+ACS_FIELDS_V4 = (
+    "timestamp_ms",
+    "acs_t",
+    "acs_h",
+    "acs_v",
+    "acs_p",
+    "acs_accel",
+    "acs_delta_s",
+    "acs_motor_cutoff",
+    "acs_measurement_fault",
+    "acs_d_cmd",
+    "acs_apo_pred",
+    "acs_ok",
+    "acs_fault",
+    "acs_mode",
+    "acs_info_ok",
+    "acs_info_fault",
+)
+
+ACS_FORMAT_V4 = struct.Struct("<I6fBB2fBBIBB")
+
+ACS_MAX_RECORDS_V4 = (
+    SECTOR_SIZE - HEADER.size - CRC.size
+) // ACS_FORMAT_V4.size
+
+assert ACS_FORMAT_V4.size == 46
+
+ACS_FORMATS = {
+    b"LOG3": (
+        ACS_FORMAT,
+        ACS_MAX_RECORDS,
+        ACS_FIELDS,
+    ),
+    b"LOG4": (
+        ACS_FORMAT_V4,
+        ACS_MAX_RECORDS_V4,
+        ACS_FIELDS_V4,
+    ),
+}
+
 FORMATS = {
     b"LOG1": (struct.Struct("<I10fI"), 80, FIELDS),
     b"LOG2": (struct.Struct("<I13fI"), 67, IMU_FIELDS),
     b"LOG3": (struct.Struct("<I13fI"), 67, IMU_FIELDS),
+    b"LOG4": (struct.Struct("<I13fI"), 67, IMU_FIELDS),
 }
 
 BLOCK_HEADER = 1
@@ -154,11 +195,15 @@ def parse_dump(source, output, acs_output=None):
 
             writer.writerow(fields)
 
-            if magic == b"LOG3":
+            if magic in ACS_FORMATS:
                 if acs_writer is None:
-                    raise ValueError("LOG3 requires an ACS output stream")
+                    raise ValueError(
+                        f"{magic.decode()} requires an ACS output stream"
+                    )
 
-                acs_writer.writerow(ACS_FIELDS)
+                acs_format, acs_max_records, acs_fields = ACS_FORMATS[magic]
+
+                acs_writer.writerow(acs_fields)
 
         if (
             magic != log_magic
@@ -176,7 +221,7 @@ def parse_dump(source, output, acs_output=None):
             BLOCK_FOOTER,
         )
 
-        if log_magic == b"LOG3":
+        if log_magic in ACS_FORMATS:
             valid_kinds += (BLOCK_ACS,)
 
         if (
@@ -189,8 +234,8 @@ def parse_dump(source, output, acs_output=None):
 
         # Select the record format for this sector.
         if kind == BLOCK_ACS:
-            record_format = ACS_FORMAT
-            max_records = ACS_MAX_RECORDS
+            record_format = acs_format
+            max_records = acs_max_records
         else:
             record_format = imu_format
             max_records = imu_max_records
@@ -245,7 +290,7 @@ def parse_dump(source, output, acs_output=None):
 
             seen_flight = True
 
-            for row in ACS_FORMAT.iter_unpack(
+            for row in acs_format.iter_unpack(
                 sector[HEADER.size:payload_end]
             ):
                 acs_writer.writerow(row)
@@ -309,7 +354,7 @@ def parse_to_csv(source, output_path):
     magic = source.read(4)
     source.seek(0)
 
-    if magic == b"LOG3":
+    if magic in ACS_FORMATS:
         for path in (output_path, acs_path):
             if path.exists() or path.is_symlink():
                 raise FileExistsError(f"{path} already exists")

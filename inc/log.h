@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include "flight_state_logic.h"
 #include "imu.h"
-#include "acs_mpc_types.h"
+#include "acs_single_types.h"
 
 typedef struct {
   uint32_t timestamp_ms;
@@ -20,9 +20,9 @@ typedef struct {
 } IMURecord;
 typedef struct {
     uint32_t timestamp_ms;
-    ACSMeasurement acsMeasurement;
-    ACSOutput acsOutput;
-    ACSInfo acsInfo;
+    ACSSingleMeasurement acsMeasurement;
+    ACSSingleOutput acsOutput;
+    ACSSingleInfo acsInfo;
 } ACSRecord;
 typedef enum {
   LOG_BUF_FREE,

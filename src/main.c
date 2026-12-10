@@ -14,13 +14,19 @@
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
-#include "acs_mpc_types.h"
+#include "acs_single.h"
+#include "acs_single_types.h"
 
-#define HIL_TEST 1
+#define HIL_TEST 0
 
 #define IMU_FREQ_HZ      100U
 #define ACS_FREQ_HZ       20U
 #define ACS_LOOP_DIVIDER (IMU_FREQ_HZ / ACS_FREQ_HZ)
+
+_Static_assert(
+    IMU_FREQ_HZ % ACS_FREQ_HZ == 0U,
+    "ACS frequency must divide IMU frequency"
+);
 
 static uint32_t acs_loop_counter = 0U;
 
@@ -36,15 +42,12 @@ uint8_t imu_packet[PACKET_SIZE];
 IMUState state;
 vn_kf_t kalman_filter;
 
-static ACSState acs_state;
-static ACSParams acs_params;
+static ACSSingleState acs_state;
+static ACSSingleParams acs_params;
 static volatile uint32_t acs_exec_time_ms = 0U;
 static volatile uint32_t acs_max_exec_time_ms = 0U;
 static volatile uint32_t acs_exec_count = 0U;
 static volatile uint32_t acs_overrun_count = 0U;
-
-static double acs_fin_angle_rad = 0.0;
-static const double acs_drag_correction = 1.0;
 
 static float maxAltitude;
 
@@ -176,8 +179,8 @@ static bool acs_loop_ready(void)
 
 int main(void) {
   vn_kf_init(&kalman_filter, 0.5f, 0.01f, 0.5f);
-  acs_mpc_init_state(&acs_state);
-  acs_mpc_default_params(&acs_params);
+  acs_single_init_state(&acs_state);
+  acs_single_default_params(&acs_params);
   hardwareInit();
   board_usart_init();
   board_spi_init();
@@ -251,13 +254,15 @@ int main(void) {
           logger_start();
         
         if (current_flight_state == MECO && acs_loop_ready()) {
-            ACSMeasurement acs_measurement = {
-                .t       = (double)record.timestamp_ms / 1000.0,
-                .h       = (double)state.altitude * 0.3048,
-                .v       = (double)state.velocity * 0.3048,
-                .p       = (double)record.rawPacket.gz,
-                .delta_s = acs_fin_angle_rad,
-                .c       = acs_drag_correction,
+            ACSSingleMeasurement acs_measurement = {
+                .t            = (float)record.timestamp_ms * 0.001f,
+                .h            = 0.0f,
+                .v            = 0.0f,
+                .p            = 0.0f,
+                .accel        = 9.80665f,
+                .delta_s      = 0.0f,
+                .motor_cutoff = false,
+                .fault        = false,
             };
           
             ACSRecord acs_record = {
@@ -267,7 +272,7 @@ int main(void) {
 
             uint32_t start = now_ms();
 
-            acs_record.acsOutput = acs_mpc_step(
+            acs_record.acsOutput = acs_single_step(
                 &acs_record.acsMeasurement,
                 &acs_state,
                 &acs_params,

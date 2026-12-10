@@ -31,21 +31,14 @@ ACS_PERIOD_MS = 50.0
 METERS_TO_FEET = 3.28084
 
 ACS_MODES = (
-    "MPC",
-    "MPC_UNREACHABLE",
-    "SKIP_STOWED",
+    "IDLE",
     "BAD_INPUT",
-    "SOLVE_FAIL",
     "FAULT",
+    "TEST",
 )
 
 ACS_PANELS = (
-    ("Control loop period (ms)", 1.3),
-    ("Predicted apogee (ft)", 2.0),
-    ("Fin deflection (deg)", 1.5),
-    ("Optimization cost", 1.3),
-    ("Solver iterations", 1.1),
-    ("Solver damping", 1.3),
+    ("Control loop period (ms)", 1.5),
     ("Controller mode", 1.5),
     ("Controller health", 1.3),
 )
@@ -237,7 +230,7 @@ def plot_acs(d, imu, title, output, *, exclusive=False):
         len(ACS_PANELS),
         1,
         sharex=True,
-        figsize=(12, 19),
+        figsize=(12, 8),
         gridspec_kw={
             "height_ratios": [p[1] for p in ACS_PANELS],
             "hspace": 0.32,
@@ -286,16 +279,7 @@ def plot_acs(d, imu, title, output, *, exclusive=False):
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
 
-    (
-        ax_period,
-        ax_apo,
-        ax_fin,
-        ax_cost,
-        ax_iters,
-        ax_lambda,
-        ax_mode,
-        ax_health,
-    ) = axes
+    ax_period, ax_mode, ax_health = axes
 
     # --------------------------------------------------
     # Control loop timing
@@ -348,96 +332,6 @@ def plot_acs(d, imu, title, output, *, exclusive=False):
     )
 
     # --------------------------------------------------
-    # Apogee predictions
-    # --------------------------------------------------
-
-    ax_apo.plot(
-        d.t,
-        d.acs_apo_pred * METERS_TO_FEET,
-        color=S1, lw=1.8,
-        label="Predicted",
-    )
-
-    ax_apo.plot(
-        d.t,
-        d.acs_apo_stowed * METERS_TO_FEET,
-        color=S2, lw=1.2, ls="--",
-        label="Stowed",
-    )
-
-    ax_apo.plot(
-        d.t,
-        d.acs_apo_full * METERS_TO_FEET,
-        color=S3, lw=1.2, ls="--",
-        label="Full deployment",
-    )
-
-    ax_apo.legend(
-        loc="upper right", frameon=False, fontsize=9
-    )
-
-    # --------------------------------------------------
-    # Fin deflection
-    # --------------------------------------------------
-
-    ax_fin.step(
-        d.t,
-        np.rad2deg(d.acs_d_cmd),
-        where="post",
-        color=S1, lw=1.6,
-        label="Commanded",
-    )
-
-    ax_fin.plot(
-        d.t,
-        np.rad2deg(d.acs_delta_s),
-        color=S2, lw=1.2, ls="--",
-        label="Measured",
-    )
-
-    ax_fin.legend(
-        loc="upper right", frameon=False, fontsize=9
-    )
-
-    # --------------------------------------------------
-    # Optimization cost
-    # --------------------------------------------------
-
-    ax_cost.plot(
-        d.t, d.acs_cost,
-        color=S1, lw=1.2,
-    )
-
-    ax_cost.set_yscale("symlog", linthresh=1e-6)
-
-    # --------------------------------------------------
-    # Solver iterations
-    # --------------------------------------------------
-
-    ax_iters.step(
-        d.t, d.acs_iters,
-        where="post",
-        color=S1, lw=1.2,
-    )
-
-    ax_iters.set_ylim(bottom=0)
-
-    ax_iters.yaxis.set_major_locator(
-        matplotlib.ticker.MaxNLocator(integer=True)
-    )
-
-    # --------------------------------------------------
-    # Solver damping
-    # --------------------------------------------------
-
-    ax_lambda.plot(
-        d.t, d.acs_lambda,
-        color=S1, lw=1.2,
-    )
-
-    ax_lambda.set_yscale("symlog", linthresh=1e-6)
-
-    # --------------------------------------------------
     # Controller mode
     # --------------------------------------------------
 
@@ -476,36 +370,7 @@ def plot_acs(d, imu, title, output, *, exclusive=False):
     ax_health.set_yticks([0, 1])
     ax_health.set_ylim(-0.15, 1.15)
 
-    ax_fails = ax_health.twinx()
-
-    ax_fails.step(
-        d.t, d.acs_fails,
-        where="post",
-        color=S1, lw=1.2,
-        label="Failure count",
-    )
-
-    ax_fails.set_ylabel("Failure count", color=S1)
-    ax_fails.tick_params(axis="y", colors=S1, length=0)
-    ax_fails.set_ylim(bottom=0)
-
-    ax_fails.yaxis.set_major_locator(
-        matplotlib.ticker.MaxNLocator(integer=True)
-    )
-
-    ax_fails.spines["top"].set_visible(False)
-    ax_fails.spines["left"].set_visible(False)
-
-    lines1, labels1 = ax_health.get_legend_handles_labels()
-    lines2, labels2 = ax_fails.get_legend_handles_labels()
-
-    ax_health.legend(
-        lines1 + lines2,
-        labels1 + labels2,
-        loc="upper right",
-        frameon=False,
-        fontsize=9,
-    )
+    ax_health.legend(loc="upper right", frameon=False, fontsize=9)
 
     # --------------------------------------------------
     # Flight state labels
