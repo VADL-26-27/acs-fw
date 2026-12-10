@@ -169,97 +169,97 @@ int main(void) {
   logger_init(&flash);
 
   while (1) {
-    if ((deployed) && (now_ms() - deployed_time >= LATCH_HOLD_TIME)) {
-      set_latch_low(GPIOB, SW_2);
-      set_latch_low(GPIOA, SW_3);
-      deployed = 0;
-    }
+//     if ((deployed) && (now_ms() - deployed_time >= LATCH_HOLD_TIME)) {
+//       set_latch_low(GPIOB, SW_2);
+//       set_latch_low(GPIOA, SW_3);
+//       deployed = 0;
+//     }
 
-    oscillate_led(oscillate);
-    spi_poll(&spi1);
-    flash_poll(&flash);
+//     oscillate_led(oscillate);
+//     spi_poll(&spi1);
+//     flash_poll(&flash);
 
-#if !HIL_TEST
-    if (dump_active) {
-      poll_dump();
-      continue;
-    }
-#endif
+// #if !HIL_TEST
+//     if (dump_active) {
+//       poll_dump();
+//       continue;
+//     }
+// #endif
 
-    while (1) {
-      // Search for the packet header
-      if (!synced) {
-        if (!usart_read(IMU_UART, &imu_packet[0], 1U)) {
-          break; // No more bytes available.
-        }
+//     while (1) {
+//       // Search for the packet header
+//       if (!synced) {
+//         if (!usart_read(IMU_UART, &imu_packet[0], 1U)) {
+//           break; // No more bytes available.
+//         }
 
-        if (imu_packet[0] != 0xFA) {
-          continue;
-        }
+//         if (imu_packet[0] != 0xFA) {
+//           continue;
+//         }
 
-        synced = 1;
-      }
+//         synced = 1;
+//       }
 
-      // Read the remaining packet once all its bytes are available.
-      if (!usart_read(IMU_UART, &imu_packet[1], PACKET_SIZE - 1U)) {
-        break; // Preserve synced until more bytes arrive.
-      }
+//       // Read the remaining packet once all its bytes are available.
+//       if (!usart_read(IMU_UART, &imu_packet[1], PACKET_SIZE - 1U)) {
+//         break; // Preserve synced until more bytes arrive.
+//       }
 
-      synced = 0;
+//       synced = 0;
 
-      if (validate_packet(imu_packet)) {
-        imu_started = true;
-        updateState(imu_packet, &state, &kalman_filter);
+//       if (validate_packet(imu_packet)) {
+//         imu_started = true;
+//         updateState(imu_packet, &state, &kalman_filter);
 
-        if (state.altitude > maxAltitude)
-          maxAltitude = state.altitude;
+//         if (state.altitude > maxAltitude)
+//           maxAltitude = state.altitude;
 
-        State previous = current_flight_state;
-        FlightState_Update(&current_flight_state, state.altitude,
-                           state.velocity, state.acceleration, maxAltitude);
+//         State previous = current_flight_state;
+//         FlightState_Update(&current_flight_state, state.altitude,
+//                            state.velocity, state.acceleration, maxAltitude);
 
-        IMURecord record = {
-            .timestamp_ms = now_ms(),
-            .postKf = state,
-            .flightState = current_flight_state,
-        };
-        parsePacket(imu_packet, &record.rawPacket);
+//         IMURecord record = {
+//             .timestamp_ms = now_ms(),
+//             .postKf = state,
+//             .flightState = current_flight_state,
+//         };
+//         parsePacket(imu_packet, &record.rawPacket);
 
-        if (previous == STANDBY && current_flight_state == LAUNCH)
-          logger_start();
+//         if (previous == STANDBY && current_flight_state == LAUNCH)
+//           logger_start();
 
-        if (current_flight_state == STANDBY) {
-          logger_push_ground(&record);
-        } else if (previous != LANDED) {
-          logger_push_flight(&record);
-          if (current_flight_state == LANDED)
-            logger_finish();
-        }
-      }
-    }
+//         if (current_flight_state == STANDBY) {
+//           logger_push_ground(&record);
+//         } else if (previous != LANDED) {
+//           logger_push_flight(&record);
+//           if (current_flight_state == LANDED)
+//             logger_finish();
+//         }
+//       }
+//     }
 
-    if (read_encoders() == 0x07U) {
-      usart_write(&uart2, (const uint8_t *)encoder_pos, sizeof encoder_pos);
+    if (read_encoders() & 1U) {
+      usart_write(&uart2, (const uint8_t *)&encoder_pos[0], sizeof encoder_pos[0]);
     }
     
 
-#if !HIL_TEST
-    poll_log_commands();
-    if (dump_active)
-      continue;
-#endif
+// #if !HIL_TEST
+//     poll_log_commands();
+//     if (dump_active)
+//       continue;
+// #endif
 
-    logger_poll();
+//     logger_poll();
 
-#if !HIL_TEST
-    uint32_t now = now_ms();
+// #if !HIL_TEST
+//     uint32_t now = now_ms();
 
-    if (!imu_started && (uint32_t)(now - last_imu_command_ms) >= 1000U) {
-      if (usart_write(&uart1, (const uint8_t *)imu_command,
-                      sizeof(imu_command) - 1U)) {
-        last_imu_command_ms = now;
-      }
-    }
-#endif
+//     if (!imu_started && (uint32_t)(now - last_imu_command_ms) >= 1000U) {
+//       if (usart_write(&uart1, (const uint8_t *)imu_command,
+//                       sizeof(imu_command) - 1U)) {
+//         last_imu_command_ms = now;
+//       }
+//     }
+// #endif
   }
 }
