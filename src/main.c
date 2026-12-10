@@ -153,11 +153,15 @@ int main(void) {
 
   hardwareInit();
   board_usart_init();
-  board_spi_init();
 
 #if !HIL_TEST
   usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
+#endif
+
+  board_spi_init();
   delay_ms(500U);
+
+#if !HIL_TEST
   last_imu_command_ms = now_ms();
 #endif
 

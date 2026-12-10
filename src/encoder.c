@@ -16,7 +16,6 @@ void encoder_init(void) {
   spi_init(&spi3); // Board GPIO initialization drives all three CS lines high.
   CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
   DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
-  delay_ms(201U); // At least 200 ms, accounting for the partial first tick.
   initialized = true;
 }
 
