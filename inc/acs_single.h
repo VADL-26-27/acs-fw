@@ -29,7 +29,8 @@ typedef enum {
     ACS_SINGLE_MODE_IDLE = 0,
     ACS_SINGLE_MODE_BAD_INPUT,
     ACS_SINGLE_MODE_FAULT,
-    ACS_SINGLE_MODE_TEST
+    ACS_SINGLE_MODE_TEST,
+    ACS_SINGLE_MODE_TRIGGERED,
 } ACSSingleMode;
 
 /* Forward declarations. */

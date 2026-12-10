@@ -29,19 +29,26 @@ BOOST_WINDOW_S = 5  # the boost peak is searched for before this time
 LANDING_HEIGHT_FT = 50  # the landing spike is searched for this close to the ground
 ACS_PERIOD_MS = 50.0
 METERS_TO_FEET = 3.28084
+FT_TO_METERS = 0.3048
+WINDOW_MIN_MPS = 300.0 * FT_TO_METERS
+WINDOW_MAX_MPS = 330.0 * FT_TO_METERS
 
 ACS_MODES = (
     "IDLE",
     "BAD_INPUT",
     "FAULT",
     "TEST",
+    "TRIGGERED",
 )
 
 ACS_PANELS = (
-    ("Control loop period (ms)", 1.5),
-    ("Controller mode", 1.5),
-    ("Controller health", 1.3),
+    ("Fin command (deg) & velocity (m/s)", 1.6),
+    ("Altitude & predicted apogee (m)", 1.5),
+    ("Control loop period (ms)", 1.4),
+    ("Controller mode & cutoff", 1.4),
+    ("Controller health & fault flags", 1.3),
 )
+
 
 def break_at_wraps(values):
     """Break the line at +/-180 degree wraps so it doesn't draw vertical streaks."""
@@ -53,7 +60,11 @@ def break_at_wraps(values):
 def end_labels(ax, items, min_sep=0.11):
     """Label series at the right edge, nudged apart so they never collide."""
     lo, hi = ax.get_ylim()
-    rows = sorted(((y - lo) / (hi - lo), name, c) for name, y, c in items)
+    if not np.isfinite(lo) or not np.isfinite(hi) or hi <= lo:
+        return
+    rows = sorted(((y - lo) / (hi - lo), name, c) for name, y, c in items if np.isfinite(y))
+    if not rows:
+        return
     pos = [r[0] for r in rows]
     for i in range(1, len(pos)):
         pos[i] = max(pos[i], pos[i - 1] + min_sep)
@@ -98,7 +109,6 @@ def plot_flight(d, title, output, *, exclusive=False):
     fig, axes = plt.subplots(len(panels), 1, sharex=True, figsize=(12, 17 if has_gyro else 15),
                              gridspec_kw={"height_ratios": [p[1] for p in panels], "hspace": 0.26})
 
-    # Flight-state spans, shaded alternately on every panel.
     spans = d.groupby((d.flight_state != d.flight_state.shift()).cumsum()).agg(
         state=("flight_state", "first"), t0=("t", "first"), t1=("t", "last"))
     xmin, xmax = d.t.min(), d.t.max()
@@ -127,7 +137,6 @@ def plot_flight(d, title, output, *, exclusive=False):
         baro = offset + 44330.0 * 3.28084 * (1 - (d.pressure.where(valid_pressure) / p0) ** 0.190295)
         ax_alt.plot(d.t, baro, color=S2, lw=1.2, ls="--", label="From pressure")
         ax_alt.legend(loc="upper left", frameon=False)
-    # Headroom so the apogee callout clears the state names above the panel.
     lo, hi = ax_alt.get_ylim()
     ax_alt.set_ylim(top=hi + 0.078 * (hi - lo))
     ax_vel.plot(d.t, d.velocity, color=S1, lw=1.6)
@@ -144,7 +153,6 @@ def plot_flight(d, title, output, *, exclusive=False):
             ax_gyro.plot(d.t, d[name], color=color, lw=1.1)
         end_labels(ax_gyro, [(name, d[name].iloc[-1], color) for name, color in gyro_columns])
 
-    # Selective direct labels: the handful of values people read this chart for.
     i = d.altitude.idxmax()
     callout(ax_alt, d.t[i], d.altitude[i], f"Apogee {d.altitude[i]:,.0f} ft at T+{d.t[i]:.1f} s", 16, 2)
     i = d.velocity.idxmax()
@@ -153,7 +161,7 @@ def plot_flight(d, title, output, *, exclusive=False):
     callout(ax_vel, d.t[i], d.velocity[i], f"Descent peak −{abs(d.velocity[i]):.0f} ft/s", 0, 26, ha="center")
     i = d[d.t < BOOST_WINDOW_S].acceleration.idxmax()
     callout(ax_acc, d.t[i], d.acceleration[i], f"Boost {d.acceleration[i]:.1f} g", -14, 0, ha="right")
-    if (d.flight_state == "LANDED").any():  # otherwise the log has no touchdown to label
+    if (d.flight_state == "LANDED").any():
         landing = d[d.flight_state.isin(("DEPLOYMENT", "LANDED"))
                     & (d.altitude < d.altitude.iloc[-1] + LANDING_HEIGHT_FT)]
         i = landing.acceleration.idxmax()
@@ -163,9 +171,8 @@ def plot_flight(d, title, output, *, exclusive=False):
                      (ax_att, (("yaw", S1), ("pitch", S2), ("roll", S3)))):
         end_labels(ax, [(c, d[c].iloc[-1], col) for c, col in cols])
 
-    # State names in a strip above the first panel, with launch as T=0.
     for s in spans.itertuples():
-        if s.t1 - s.t0 < 1:  # too short to centre a name in, e.g. the final LANDED sample
+        if s.t1 - s.t0 < 1:
             x, ha = s.t0 + 0.4, "left"
         else:
             x, ha = (s.t0 + s.t1) / 2, "center"
@@ -190,33 +197,24 @@ def default_title(path):
     match = re.fullmatch(r"flight[ _-]?(\d+)", path.stem, re.IGNORECASE)
     return f"Flight {match[1]} telemetry" if match else f"{path.stem} telemetry"
 
-def plot_acs(d, imu, title, output, *, exclusive=False):
-    launch = imu.loc[
-        imu.flight_state == "LAUNCH", "timestamp_ms"
-    ]
 
+def plot_acs(d, imu, title, output, *, exclusive=False):
+    launch = imu.loc[imu.flight_state == "LAUNCH", "timestamp_ms"]
     if launch.empty:
         raise ValueError("IMU log never reaches LAUNCH")
-
     if d.empty:
         raise ValueError("ACS log contains no records")
 
     t0 = launch.iloc[0]
-
     d = d.copy()
     imu = imu.copy()
-
     d["t"] = (d.timestamp_ms - t0) / 1000.0
     imu["t"] = (imu.timestamp_ms - t0) / 1000.0
-
     d["period_ms"] = d.timestamp_ms.diff()
 
     plt.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": [
-            "Inter", "Noto Sans",
-            "Liberation Sans", "DejaVu Sans"
-        ],
+        "font.sans-serif": ["Inter", "Noto Sans", "Liberation Sans", "DejaVu Sans"],
         "font.size": 10,
         "axes.edgecolor": AXIS,
         "axes.labelcolor": INK2,
@@ -230,10 +228,10 @@ def plot_acs(d, imu, title, output, *, exclusive=False):
         len(ACS_PANELS),
         1,
         sharex=True,
-        figsize=(12, 8),
+        figsize=(12, 12.5),
         gridspec_kw={
             "height_ratios": [p[1] for p in ACS_PANELS],
-            "hspace": 0.32,
+            "hspace": 0.34,
         },
     )
 
@@ -245,182 +243,124 @@ def plot_acs(d, imu, title, output, *, exclusive=False):
         t1=("t", "last"),
     )
 
-    xmin = imu.t.min()
-    xmax = imu.t.max()
+    xmin = min(imu.t.min(), d.t.min())
+    xmax = max(imu.t.max(), d.t.max())
 
     for ax, (panel_title, _) in zip(axes, ACS_PANELS):
         for i, s in enumerate(spans.itertuples()):
             if i % 2:
-                ax.axvspan(
-                    s.t0, s.t1,
-                    color=BAND, lw=0, zorder=0
-                )
-
+                ax.axvspan(s.t0, s.t1, color=BAND, lw=0, zorder=0)
             if i:
-                ax.axvline(
-                    s.t0,
-                    color=AXIS, lw=0.8, zorder=1
-                )
-
-        ax.set_title(
-            panel_title,
-            loc="left",
-            fontsize=11,
-            color=INK,
-            fontweight="bold",
-            pad=6,
-        )
-
+                ax.axvline(s.t0, color=AXIS, lw=0.8, zorder=1)
+        ax.set_title(panel_title, loc="left", fontsize=11, color=INK, fontweight="bold", pad=6)
         ax.grid(axis="y", color=GRID, lw=0.7)
         ax.set_axisbelow(True)
         ax.tick_params(length=0)
         ax.set_xlim(xmin, xmax)
-
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
 
-    ax_period, ax_mode, ax_health = axes
+    ax_cmd, ax_apo, ax_period, ax_mode, ax_health = axes
 
-    # --------------------------------------------------
-    # Control loop timing
-    # --------------------------------------------------
+    # 1. Fin command (deg) & velocity window
+    if "acs_v" in d.columns:
+        ax_cmd.axhspan(WINDOW_MIN_MPS, WINDOW_MAX_MPS, color=S3, alpha=0.14, lw=0,
+                       label="300–330 ft/s window")
+        ax_cmd.plot(d.t, d.acs_v, color=S2, lw=1.2, ls="--", label="acs_v (m/s)")
+    if "acs_d_cmd" in d.columns:
+        d_cmd_deg = np.degrees(d.acs_d_cmd.to_numpy(dtype=float))
+        ax_cmd.step(d.t, d_cmd_deg, where="post", color=S1, lw=1.8, label="acs_d_cmd (deg)")
+        non_zero = d[d.acs_d_cmd.notna() & (d.acs_d_cmd.abs() > 0)]
+        if not non_zero.empty:
+            first_nz = non_zero.iloc[0]
+            deg_val = math.degrees(float(first_nz.acs_d_cmd))
+            callout(ax_cmd, first_nz.t, deg_val,
+                    f"Cmd {deg_val:+.1f} deg", 12, 12)
+        else:
+            max_abs_deg = float(np.nanmax(np.abs(d_cmd_deg))) if np.isfinite(d_cmd_deg).any() else 0.0
+            d_max_deg = float(np.nanmax(d_cmd_deg)) if np.isfinite(d_cmd_deg).any() else 0.0
+            ax_cmd.text(0.99, 0.92, f"Max |d_cmd|: {max_abs_deg:.2f} deg (d_max={d_max_deg:+.2f} deg)",
+                        transform=ax_cmd.transAxes, ha="right", va="top", fontsize=8.5, color=INK2)
+    ax_cmd.legend(loc="upper left", frameon=False, fontsize=8.5, ncol=3)
 
-    ax_period.plot(
-        d.t, d.period_ms,
-        color=S1, lw=0.9,
-        label="Measured period",
-    )
+    # 2. Altitude & predicted apogee
+    if "acs_h" in d.columns:
+        ax_apo.plot(d.t, d.acs_h, color=S1, lw=1.5, label="acs_h (m)")
+        if d.acs_h.notna().any():
+            idx_max = d.acs_h.idxmax()
+            ax_apo.text(0.99, 0.88, f"Peak logged h: {d.acs_h.loc[idx_max]:.1f} m",
+                        transform=ax_apo.transAxes, ha="right", va="top", fontsize=8.5, color=INK2)
+    if "acs_apo_pred" in d.columns and d.acs_apo_pred.notna().any():
+        ax_apo.plot(d.t, d.acs_apo_pred, color=S2, lw=1.5, ls="--", label="acs_apo_pred (m)")
+        first_pred = d[d.acs_apo_pred.notna()].iloc[0]
+        callout(ax_apo, first_pred.t, first_pred.acs_apo_pred,
+                f"Pred apogee: {first_pred.acs_apo_pred:.1f} m at t={first_pred.t:.1f} s", 14, -14)
+    ax_apo.legend(loc="upper left", frameon=False, fontsize=8.5)
 
-    ax_period.axhline(
-        ACS_PERIOD_MS,
-        color=S2, lw=1.2, ls="--",
-        label="50 ms target",
-    )
-
+    # 3. Control loop timing
+    ax_period.plot(d.t, d.period_ms, color=S1, lw=0.9, label="Measured period")
+    ax_period.axhline(ACS_PERIOD_MS, color=S2, lw=1.2, ls="--", label="50 ms target")
     periods = d.period_ms.dropna()
-
     if not periods.empty:
         mean = periods.mean()
         std = periods.std(ddof=0)
         frequency = 1000.0 / mean if mean > 0 else np.nan
-
+        overruns = int((periods > ACS_PERIOD_MS).sum())
         timing_text = (
             f"Mean: {mean:.3f} ms  |  "
-            f"Frequency: {frequency:.3f} Hz  |  "
+            f"Freq: {frequency:.3f} Hz  |  "
             f"Std: {std:.3f} ms  |  "
-            f"Min: {periods.min():.0f} ms  |  "
-            f"Max: {periods.max():.0f} ms"
+            f"Min/Max: {periods.min():.0f}/{periods.max():.0f} ms  |  "
+            f">50ms: {overruns}"
         )
-
         ax_period.text(
-            0.99, 0.95,
-            timing_text,
-            transform=ax_period.transAxes,
-            ha="right",
-            va="top",
-            fontsize=8.5,
-            color=INK2,
-            bbox=dict(
-                facecolor=SURFACE,
-                edgecolor="none",
-                alpha=0.9,
-            ),
+            0.99, 0.95, timing_text, transform=ax_period.transAxes,
+            ha="right", va="top", fontsize=8.5, color=INK2,
+            bbox=dict(facecolor=SURFACE, edgecolor="none", alpha=0.9),
         )
+    ax_period.legend(loc="lower left", frameon=False, fontsize=8.5)
 
-    ax_period.legend(
-        loc="lower left", frameon=False, fontsize=9
+    # 4. Controller mode & cutoff
+    max_mode = max(len(ACS_MODES) - 1, int(d.acs_mode.max()) if "acs_mode" in d.columns and d.acs_mode.notna().any() else 0)
+    mode_labels = [ACS_MODES[i] if i < len(ACS_MODES) else f"MODE_{i}" for i in range(max_mode + 1)]
+    if "acs_mode" in d.columns:
+        ax_mode.step(d.t, d.acs_mode, where="post", color=S1, lw=1.5, label="acs_mode")
+    if "acs_motor_cutoff" in d.columns:
+        ax_mode.step(d.t, d.acs_motor_cutoff * 0.4, where="post", color=S3, lw=1.2, ls=":",
+                     label="motor_cutoff (scaled)")
+    ax_mode.set_yticks(np.arange(len(mode_labels)), labels=mode_labels, fontsize=8)
+    ax_mode.set_ylim(-0.5, len(mode_labels) - 0.5)
+    ax_mode.legend(loc="upper right", frameon=False, fontsize=8.5)
+
+    # 5. Controller health & fault flags
+    health_series = (
+        ("acs_ok", S3, "-", "acs_ok"),
+        ("acs_fault", S2, "--", "acs_fault"),
+        ("acs_info_ok", S1, "-.", "acs_info_ok"),
+        ("acs_measurement_fault", MUTED, ":", "meas_fault"),
     )
-
-    # --------------------------------------------------
-    # Controller mode
-    # --------------------------------------------------
-
-    ax_mode.step(
-        d.t, d.acs_mode,
-        where="post",
-        color=S1, lw=1.5,
-    )
-
-    ax_mode.set_yticks(
-        np.arange(len(ACS_MODES)),
-        labels=ACS_MODES,
-        fontsize=8,
-    )
-
-    ax_mode.set_ylim(-0.5, len(ACS_MODES) - 0.5)
-
-    # --------------------------------------------------
-    # Controller health
-    # --------------------------------------------------
-
-    ax_health.step(
-        d.t, d.acs_ok,
-        where="post",
-        color=S3, lw=1.4,
-        label="OK",
-    )
-
-    ax_health.step(
-        d.t, d.acs_fault,
-        where="post",
-        color=S2, lw=1.4, ls="--",
-        label="Fault",
-    )
-
+    plotted_any = False
+    for col, color, ls, lbl in health_series:
+        if col in d.columns:
+            ax_health.step(d.t, d[col], where="post", color=color, lw=1.3, ls=ls, label=lbl)
+            plotted_any = True
     ax_health.set_yticks([0, 1])
-    ax_health.set_ylim(-0.15, 1.15)
-
-    ax_health.legend(loc="upper right", frameon=False, fontsize=9)
-
-    # --------------------------------------------------
-    # Flight state labels
-    # --------------------------------------------------
+    ax_health.set_ylim(-0.15, 1.25)
+    if plotted_any:
+        ax_health.legend(loc="upper right", frameon=False, fontsize=8.5, ncol=2)
 
     for s in spans.itertuples():
         if s.t1 - s.t0 < 1:
             x, ha = s.t0 + 0.4, "left"
         else:
             x, ha = (s.t0 + s.t1) / 2, "center"
+        ax_cmd.text(x, 1.17, s.state, transform=ax_cmd.get_xaxis_transform(), ha=ha,
+                    va="bottom", fontsize=9, color=INK2, fontweight="bold")
 
-        ax_period.text(
-            x, 1.17, s.state,
-            transform=ax_period.get_xaxis_transform(),
-            ha=ha,
-            va="bottom",
-            fontsize=9,
-            color=INK2,
-            fontweight="bold",
-        )
-
-    ax_health.set_xlabel(
-        "Time since launch detection (s)",
-        color=INK2,
-    )
-
-    ax_health.set_xticks(
-        np.arange(
-            math.ceil(xmin / 10) * 10,
-            xmax,
-            10,
-        )
-    )
-
-    fig.text(
-        0.07, 0.968, title,
-        ha="left",
-        va="center",
-        fontsize=16,
-        fontweight="bold",
-        color=INK,
-    )
-
-    fig.subplots_adjust(
-        left=0.16,
-        right=0.91,
-        top=0.92,
-        bottom=0.05,
-    )
-
+    ax_health.set_xlabel("Time since launch detection (s)", color=INK2)
+    ax_health.set_xticks(np.arange(math.ceil(xmin / 10) * 10, xmax, 10))
+    fig.text(0.07, 0.968, title, ha="left", va="center", fontsize=16, fontweight="bold", color=INK)
+    fig.subplots_adjust(left=0.14, right=0.92, top=0.92, bottom=0.05)
     try:
         if exclusive:
             with output.open("xb") as image:
@@ -430,86 +370,34 @@ def plot_acs(d, imu, title, output, *, exclusive=False):
     finally:
         plt.close(fig)
 
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-
-    parser.add_argument(
-        "input",
-        type=Path,
-        help="IMU CSV written by flight_log.py parse",
-    )
-
-    parser.add_argument(
-        "output",
-        type=Path,
-        nargs="?",
-        help="IMU plot output path",
-    )
-
-    parser.add_argument(
-        "--title",
-        help="Chart title",
-    )
-
-    parser.add_argument(
-        "--acs",
-        type=Path,
-        help="ACS CSV path (default: auto-detect)",
-    )
-
-    parser.add_argument(
-        "--acs-output",
-        type=Path,
-        help="ACS plot output path",
-    )
-
-    parser.add_argument(
-        "--no-acs",
-        action="store_true",
-        help="Only generate the IMU telemetry plot",
-    )
-
+    parser.add_argument("input", type=Path, help="IMU CSV written by flight_log.py parse")
+    parser.add_argument("output", type=Path, nargs="?", help="IMU plot output path")
+    parser.add_argument("--title", help="Chart title")
+    parser.add_argument("--acs", type=Path, help="ACS CSV path (default: auto-detect)")
+    parser.add_argument("--acs-output", type=Path, help="ACS plot output path")
+    parser.add_argument("--no-acs", action="store_true", help="Only generate the IMU telemetry plot")
     args = parser.parse_args()
 
     output = args.output or args.input.with_suffix(".png")
-
-    acs_input = args.acs or args.input.with_name(
-        args.input.stem + "_acs.csv"
-    )
-
-    acs_output = args.acs_output or output.with_name(
-        output.stem + "_acs.png"
-    )
-
+    acs_input = args.acs or args.input.with_name(args.input.stem + "_acs.csv")
+    acs_output = args.acs_output or output.with_name(output.stem + "_acs.png")
     title = args.title or default_title(args.input)
 
     try:
         imu = pd.read_csv(args.input)
-
-        plot_flight(
-            imu,
-            title,
-            output,
-        )
-
+        plot_flight(imu, title, output)
         print(f"Wrote {output}")
 
         if not args.no_acs:
             if acs_input.exists():
                 acs = pd.read_csv(acs_input)
-
-                plot_acs(
-                    acs,
-                    imu,
-                    f"{title} | ACS diagnostics",
-                    acs_output,
-                )
-
+                plot_acs(acs, imu, f"{title} | ACS diagnostics", acs_output)
                 print(f"Wrote {acs_output}")
-
             elif args.acs is not None:
                 raise FileNotFoundError(acs_input)
-
             else:
                 print("No ACS CSV found; skipping ACS plot")
 

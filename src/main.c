@@ -16,12 +16,16 @@
 #include <math.h>
 #include "acs_single.h"
 #include "acs_single_types.h"
+#include "servo.h"
 
-#define HIL_TEST 0
+#define HIL_TEST 1
 
 #define IMU_FREQ_HZ      100U
 #define ACS_FREQ_HZ       20U
 #define ACS_LOOP_DIVIDER (IMU_FREQ_HZ / ACS_FREQ_HZ)
+
+#define FT_TO_M          0.3048f
+#define G_TO_MPS2        9.80665f
 
 _Static_assert(
     IMU_FREQ_HZ % ACS_FREQ_HZ == 0U,
@@ -70,6 +74,16 @@ static uint32_t last_imu_command_ms;
 static bool dump_active;
 static bool dump_queued;
 #endif
+
+Servo acs_servo = {
+    .id = 1,
+    .zero_offset = 180.0f,
+    .inverted = false,
+    .min_angle = 0.0f,
+    .max_angle = 360.0f,
+};
+
+volatile int servo_status;
 
 static void oscillate_led(uint8_t osc) {
   uint32_t now = now_ms();
@@ -184,6 +198,9 @@ int main(void) {
   hardwareInit();
   board_usart_init();
   board_spi_init();
+  servo_init(&acs_servo);
+  servo_enable(&acs_servo);
+  servo_status = servo_set_position(&acs_servo, acs_servo.zero_offset);
 
 #if !HIL_TEST
   usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
@@ -252,19 +269,19 @@ int main(void) {
 
         if (previous == STANDBY && current_flight_state == LAUNCH)
           logger_start();
-        
+
         if (current_flight_state == MECO && acs_loop_ready()) {
             ACSSingleMeasurement acs_measurement = {
                 .t            = (float)record.timestamp_ms * 0.001f,
-                .h            = 0.0f,
-                .v            = 0.0f,
-                .p            = 0.0f,
-                .accel        = 9.80665f,
+                .h            = state.altitude * FT_TO_M,
+                .v            = state.velocity * FT_TO_M,
+                .p            = record.rawPacket.gx,
+                .accel        = state.acceleration * G_TO_MPS2,
                 .delta_s      = 0.0f,
-                .motor_cutoff = false,
+                .motor_cutoff = true,
                 .fault        = false,
             };
-          
+
             ACSRecord acs_record = {
                 .timestamp_ms = now_ms(),
                 .acsMeasurement = acs_measurement,
@@ -287,6 +304,8 @@ int main(void) {
 
             if (acs_exec_time_ms >= (1000U / ACS_FREQ_HZ))
                 acs_overrun_count++;
+
+            servo_status = servo_set_position(&acs_servo, acs_record.acsOutput.d_cmd + acs_servo.zero_offset);
 
             logger_push_acs(&acs_record);
         }
