@@ -11,6 +11,13 @@ void spi1_enable_clock() {
   (void)RCC->APB2LPENR;
 }
 
+void spi3_enable_clock(){
+  RCC->APB1ENR |= RCC_APB1ENR_SPI3EN;
+  RCC->APB1LPENR |= RCC_APB1LPENR_SPI3LPEN;
+  (void)RCC->APB1ENR;
+  (void)RCC->APB1LPENR;
+}
+
 static void spi_dma_init(spi_t *port) {
   // Enable DMA2 Clock
   RCC->AHB1ENR |= RCC_AHB1ENR_DMA2EN;
@@ -47,7 +54,7 @@ static void spi_dma_init(spi_t *port) {
   port->tx_dma->PAR = (uint32_t)&port->regs->DR;
 
   // Clear pending DMA interrupt flags for Streams 0 and 3.
-  clear_dma_flags(port, SPI_TX_DMA_CLEAR_FLAGS | SPI_RX_DMA_CLEAR_FLAGS);
+  clear_dma_flags(port, SPI1_TX_DMA_CLEAR_FLAGS | SPI1_RX_DMA_CLEAR_FLAGS);
 
   NVIC_SetPriority(port->irqn, 6U);
   NVIC_SetPriority(port->rx_dma_irqn, 6U);
@@ -69,18 +76,52 @@ void spi_init(spi_t *port) {
   port->regs->CR2 = 0;
   port->regs->I2SCFGR = 0; // Selects SPI rather than I2S
 
-  // Configure Baud Rate for divisor to be /2
-  port->regs->CR1 |= SPI_CR1_MSTR | SPI_CR1_SSM | SPI_CR1_SSI;
+  // Configure Baud Rate for divisor from struct api
+  port->regs->CR1 |= SPI_CR1_MSTR | SPI_CR1_SSM | SPI_CR1_SSI | port->baud_rate_bits;
 
-  spi_dma_init(port);
+  if (port->using_dma) {
+    spi_dma_init(port); 
+    // No RXNEIE or TXEIE since we are using DMA
+    port->regs->CR2 |= SPI_CR2_ERRIE;
 
-  NVIC_ClearPendingIRQ(port->irqn);
-  NVIC_EnableIRQ(port->irqn);
-
-  // No RXNEIE or TXEIE since we are using DMA
-  port->regs->CR2 |= SPI_CR2_ERRIE;
+    NVIC_ClearPendingIRQ(port->irqn);
+    NVIC_EnableIRQ(port->irqn);
+  }
 
   port->regs->CR1 |= SPI_CR1_SPE;
+}
+
+static bool wait_status(SPI_TypeDef *regs, uint32_t mask, uint32_t expected,
+                        uint32_t start) {
+  for (;;) {
+    uint32_t status = regs->SR;
+    if (status & (SPI_SR_OVR | SPI_SR_MODF | SPI_SR_FRE))
+      return false;
+    if ((status & mask) == expected)
+      return true;
+    if ((uint32_t)(now_ms() - start) >= 2U)
+      return false;
+  }
+}
+
+bool spi_exchange_byte(spi_t *port, uint8_t tx, uint8_t *rx) {
+  if (!port || !rx || port->using_dma)
+    return false;
+
+  SPI_TypeDef *regs = port->regs;
+  uint32_t start = now_ms();
+  if (!wait_status(regs, SPI_SR_TXE | SPI_SR_BSY, SPI_SR_TXE, start))
+    return false;
+
+  volatile uint8_t *data = (volatile uint8_t *)&regs->DR;
+  *data = tx;
+  if (!wait_status(regs, SPI_SR_RXNE, SPI_SR_RXNE, start))
+    return false;
+  uint8_t value = *data;
+  if (!wait_status(regs, SPI_SR_BSY, 0U, start))
+    return false;
+  *rx = value;
+  return true;
 }
 
 bool spi_transfer_dma(spi_t *port, const uint8_t *tx, uint8_t *rx,
@@ -130,7 +171,7 @@ bool spi_transfer_dma(spi_t *port, const uint8_t *tx, uint8_t *rx,
   }
 
   // Clear old flags
-  clear_dma_flags(port, SPI_TX_DMA_CLEAR_FLAGS | SPI_RX_DMA_CLEAR_FLAGS);
+  clear_dma_flags(port, SPI1_TX_DMA_CLEAR_FLAGS | SPI1_RX_DMA_CLEAR_FLAGS);
 
   port->busy = true;
   port->tx_dma_done = false;
@@ -229,7 +270,7 @@ bool spi_recover(spi_t *port) {
   }
 
   // DMA2 Stream 0 RX and Stream 3 TX.
-  clear_dma_flags(port, SPI_TX_DMA_CLEAR_FLAGS | SPI_RX_DMA_CLEAR_FLAGS);
+  clear_dma_flags(port, SPI1_TX_DMA_CLEAR_FLAGS | SPI1_RX_DMA_CLEAR_FLAGS);
 
   NVIC_ClearPendingIRQ(port->rx_dma_irqn);
   NVIC_ClearPendingIRQ(port->tx_dma_irqn);
@@ -256,7 +297,7 @@ bool spi_recover(spi_t *port) {
 void spi_handle_tx_dma_irq(spi_t *port) {
   uint32_t status = port->dma->LISR;
 
-  clear_dma_flags(port, SPI_TX_DMA_CLEAR_FLAGS);
+  clear_dma_flags(port, SPI1_TX_DMA_CLEAR_FLAGS);
 
   if (status & (DMA_LISR_DMEIF3 | DMA_LISR_TEIF3)) {
     // Disable error interupts and TX/RX DMA
@@ -273,7 +314,7 @@ void spi_handle_tx_dma_irq(spi_t *port) {
 void spi_handle_rx_dma_irq(spi_t *port) {
   uint32_t status = port->dma->LISR;
 
-  clear_dma_flags(port, SPI_RX_DMA_CLEAR_FLAGS);
+  clear_dma_flags(port, SPI1_RX_DMA_CLEAR_FLAGS);
 
   if (status & (DMA_LISR_DMEIF0 | DMA_LISR_TEIF0)) {
     // Disable error interupts and TX/RX DMA
