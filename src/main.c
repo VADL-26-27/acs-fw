@@ -9,6 +9,7 @@
 #include "latch.h"
 #include "spi_board.h"
 #include "log.h"
+#include "encoder.h"
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -153,11 +154,15 @@ int main(void) {
 
   hardwareInit();
   board_usart_init();
-  board_spi_init();
 
 #if !HIL_TEST
   usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
+#endif
+
+  board_spi_init();
   delay_ms(500U);
+
+#if !HIL_TEST
   last_imu_command_ms = now_ms();
 #endif
 
@@ -232,6 +237,11 @@ int main(void) {
         }
       }
     }
+
+    if (read_encoders() == 0x07U) {
+      usart_write(&uart2, (const uint8_t *)encoder_pos, sizeof encoder_pos);
+    }
+    
 
 #if !HIL_TEST
     poll_log_commands();

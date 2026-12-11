@@ -1,11 +1,11 @@
 #ifndef SPI_H_
 #define SPI_H_
 
-#define SPI_TX_DMA_CLEAR_FLAGS                                                 \
+#define SPI1_TX_DMA_CLEAR_FLAGS                                                 \
   (DMA_LIFCR_CFEIF3 | DMA_LIFCR_CDMEIF3 | DMA_LIFCR_CTEIF3 |                   \
    DMA_LIFCR_CHTIF3 | DMA_LIFCR_CTCIF3)
 
-#define SPI_RX_DMA_CLEAR_FLAGS                                                 \
+#define SPI1_RX_DMA_CLEAR_FLAGS                                                 \
   (DMA_LIFCR_CFEIF0 | DMA_LIFCR_CDMEIF0 | DMA_LIFCR_CTEIF0 |                   \
    DMA_LIFCR_CHTIF0 | DMA_LIFCR_CTCIF0)
 
@@ -40,6 +40,7 @@ struct spi {
   IRQn_Type irqn;
 
   uint32_t transfer_start_ms;
+  uint32_t baud_rate_bits;
 
   uint8_t rx_dummy;
   uint8_t tx_dummy;
@@ -47,6 +48,7 @@ struct spi {
   volatile bool rx_dma_done;
   volatile bool tx_dma_done;
   volatile bool error;
+  bool using_dma;
   bool busy;
   volatile spi_result_t result;
 
@@ -56,6 +58,10 @@ struct spi {
 };
 
 void spi_init(spi_t *port);
+
+/* Blocking foreground exchange on an initialized, exclusively owned polling
+ * port. SysTick must be running. Returns after the last clock edge. */
+bool spi_exchange_byte(spi_t *port, uint8_t tx, uint8_t *rx);
 
 bool spi_transfer_dma(spi_t *port, const uint8_t *tx, uint8_t *rx,
                       uint32_t len);
@@ -73,6 +79,8 @@ bool spi_recover(spi_t *port);
 spi_result_t spi_take_result(spi_t *port);
 
 void spi1_enable_clock();
+
+void spi3_enable_clock();
 
 void spi1_reset_periphreal(spi_t *port);
 
