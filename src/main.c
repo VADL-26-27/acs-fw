@@ -168,6 +168,7 @@ int main(void) {
 
   logger_init(&flash);
 
+  zero_encoders();
   while (1) {
 //     if ((deployed) && (now_ms() - deployed_time >= LATCH_HOLD_TIME)) {
 //       set_latch_low(GPIOB, SW_2);

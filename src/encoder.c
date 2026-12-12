@@ -19,28 +19,53 @@ void encoder_init(void) {
   initialized = true;
 }
 
-static bool encoder_read(uint8_t i) {
-  const encoder_t *encoder = &encoders[i];
+
+uint8_t zero_encoders(void) {
+  uint8_t zeroed = 0;
   uint8_t packet[ENCODER_PACKET_SIZE];
+  if (initialized) {
+    for (uint8_t i = 0; i < NUM_ENCODERS; ++i) {
+      if (encoder_exchange(i, 0x70U, packet))
+        zeroed |= 1U << i;
+    }
+  }
+  
+  delay_ms(201U);
+  return zeroed;
+}
+
+bool encoder_exchange(uint8_t i, uint8_t command, uint8_t packet[ENCODER_PACKET_SIZE]) {
+  const encoder_t *encoder = &encoders[i];
+  
   encoder->cs_low();
   wait_us(3U); // T_CLK >= 2.5 us
-  bool received = spi_exchange_byte(encoder->spi, 0U, &packet[0]);
-  if (received) {
+  bool ok = spi_exchange_byte(encoder->spi, 0x00, &packet[0]);
+  
+  if (ok) {
     wait_us(3U); // T_B >= 2.5 us
-    received = spi_exchange_byte(encoder->spi, 0U, &packet[1]);
+    ok = spi_exchange_byte(encoder->spi, command, &packet[1]);
   }
+  
   wait_us(3U); // T_R
   encoder->cs_high();
-  if (!received) {
+
+  if (!ok) {
     // Discard any pending byte or sticky SPI error before the next CS.
     RCC->APB1RSTR |= RCC_APB1RSTR_SPI3RST;
     (void)RCC->APB1RSTR;
     RCC->APB1RSTR &= ~RCC_APB1RSTR_SPI3RST;
     spi_init(encoder->spi);
   }
-  wait_us(40U); // T_CS, including between consecutive read_encoders calls
-  if (!received)
+
+  wait_us(40U);
+  return ok;
+}
+
+static bool encoder_read(uint8_t i) {
+  uint8_t packet[ENCODER_PACKET_SIZE];
+  if (!encoder_exchange(i, 0x00U, packet)) {
     return false;
+  }
 
   uint16_t frame = ((uint16_t)packet[0] << 8) | packet[1];
   // Each alternating-bit group, including its check bit, has odd parity.

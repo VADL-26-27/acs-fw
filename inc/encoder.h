@@ -9,6 +9,9 @@
 // Last valid single-turn angle in degrees, indexed by SERVO_CONTROL port order.
 extern float encoder_pos[NUM_ENCODERS];
 
+// Call initially after servo is moved to the beginning position to zero out the encoders
+uint8_t zero_encoders(void);
+
 // Call from foreground with SysTick running, encoder power stable and shafts stationary.
 void encoder_init(void);
 
