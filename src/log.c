@@ -3,9 +3,9 @@
 
 /* Sector 0 is reserved for the existing flash bench test. */
 #define LOG_START FLASH_SECTOR_SIZE
-#define LOG_MAGIC 0x31474F4CU /* "LOG1" in little-endian byte order. */
-#define RECORD_BYTES 48U
-#define BLOCK_RECORDS 80U
+#define LOG_MAGIC 0x33474F4CU /* "LOG3" */
+#define RECORD_BYTES 64U
+#define BLOCK_RECORDS 63U
 
 typedef enum {
   BLOCK_HEADER = 1,
@@ -80,6 +80,8 @@ static void put_record(uint32_t *length, const IMURecord *record) {
       record->rawPacket.ay,       record->rawPacket.az,
       record->rawPacket.pressure, record->postKf.altitude,
       record->postKf.velocity,    record->postKf.acceleration,
+      record->encoder_deg[0],     record->encoder_deg[1],
+      record->encoder_deg[2],     record->fin_cmd_deg,
   };
   put_word(length, record->timestamp_ms);
   for (uint32_t i = 0; i < sizeof(values) / sizeof(values[0]); ++i) {

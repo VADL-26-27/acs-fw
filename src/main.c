@@ -16,8 +16,11 @@
 #include <string.h>
 #include <math.h>
 #include "servo.h"
+#include "fin_health.h"
 
-#define HIL_TEST 1
+#define HIL_TEST 0 // 1 -> running HIL
+#define SERVO_CALIBRATE 0 // 1 -> running calibration
+#define FIN_FAULT_TOLERANCE 0 // 1 -> running fin fault tolerance
 
 #if HIL_TEST
 #define IMU_UART (&uart2)
@@ -55,11 +58,28 @@ static bool dump_queued;
 
 Servo acs_servo = {
     .id = 1,
-    .zero_offset = 180.0f,
-    .inverted = false,
+    .zero_offset = 135.0f + 45.0f * SERVO_GEAR_RATIO, // center = mid-travel
+    .inverted = true,
     .min_angle = 0.0f,
-    .max_angle = 100.0f,
+    .max_angle = 90.0f * SERVO_GEAR_RATIO + 0.5f, // fin limit 90 deg, small margin
 };
+
+// put servo in 45 degree position (middle of turn) and reflash with this enabled
+#if SERVO_CALIBRATE
+  (void)servo_disable(&acs_servo); // torque off; never commands a move
+  delay_ms(500U);
+
+  const uint8_t unlock = 0U, calib = 128U, lock = 1U;
+  (void)sts3215_transport_write(1, 0x37U, &unlock, 1U);
+  delay_ms(100U);
+  (void)sts3215_transport_write(1, STS3215_REG_TORQUE_SWITCH, &calib, 1U);
+  delay_ms(100U);
+  (void)sts3215_transport_write(1, 0x37U, &lock, 1U);
+  delay_ms(100U);
+  GPIOA->BSRR = (1U << 0); // LED off = done
+  while (1) {
+  }
+#endif
 
 static void oscillate_led(uint8_t osc) {
   uint32_t now = now_ms();
@@ -159,22 +179,27 @@ static void poll_log_commands(void) {
 #endif
 
 volatile int servo_status;
+static float fin_cmd = 0.0f;
+static uint8_t encoder_fresh; 
 
 int main(void) {
   vn_kf_init(&kalman_filter, 0.5f, 0.01f, 0.5f);
-
   hardwareInit();
   board_usart_init();
   board_spi_init();
-  servo_status = servo_init(&acs_servo);
-  servo_status = servo_enable(&acs_servo);
-  servo_status = servo_set_position(&acs_servo, 0.0f);
+  servo_init(&acs_servo);
+  delay_ms(500U);
+  servo_enable(&acs_servo);
+  delay_ms(500U);
+  servo_set_output_angle(&acs_servo, fin_cmd);
+  delay_ms(500U);
 
 #if !HIL_TEST
   usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
 #endif
 
   board_spi_init();
+  encoder_init();
   delay_ms(500U);
 
 #if !HIL_TEST
@@ -232,23 +257,44 @@ int main(void) {
         State previous = current_flight_state;
         FlightState_Update(&current_flight_state, state.altitude,
                            state.velocity, state.acceleration, maxAltitude);
+#if FIN_FAULT_TOLERANCE
+        // verify fin health
+        // if (fin_fault() == FIN_OK) {
+        //   if (current_flight_state == ACTUATE) {
+        //     fin_cmd = 90.0f;
+        //     servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
+        //   }
+        //   if (current_flight_state == DESCENT) {
+        //     fin_cmd = 0.0f;
+        //     servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
+        //   }
+        // }
+#endif
+      
+        if (current_flight_state == ACTUATE) {
+          fin_cmd = 90.0f;
+          servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
+        }
+        if (current_flight_state == RETRACT) {
+          fin_cmd = 0.0f;
+          servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
+        }
 
         IMURecord record = {
             .timestamp_ms = now_ms(),
             .postKf = state,
+            .fin_cmd_deg = fin_cmd,
             .flightState = current_flight_state,
         };
+        for (uint32_t i = 0; i < NUM_ENCODERS; ++i)
+          record.encoder_deg[i] =
+              (encoder_fresh & (1U << i)) ? encoder_pos[i] : NAN;
         parsePacket(imu_packet, &record.rawPacket);
 
         if (previous == STANDBY && current_flight_state == LAUNCH)
           logger_start();
 
-        if (current_flight_state == ACTUATE) {
-          servo_status = servo_set_position(&acs_servo, 90.0f);
-        }
-        if (current_flight_state == DESCENT) {
-          servo_status = servo_set_position(&acs_servo, 0.0f);
-        }
+        
 
         if (current_flight_state == STANDBY) {
           logger_push_ground(&record);
@@ -260,9 +306,15 @@ int main(void) {
       }
     }
 
-    if (read_encoders() == 0x07U) {
-      usart_write(&uart2, (const uint8_t *)encoder_pos, sizeof encoder_pos);
-    }
+    encoder_fresh = read_encoders();
+#if FIN_FAULT_TOLERANCE
+    // if (current_flight_state != STANDBY) {
+    //   float enc[3];
+    //   for (uint32_t i = 0; i < 3U; ++i)
+    //     enc[i] = (encoder_fresh & (1U << i)) ? encoder_pos[i] : NAN;
+    //   fin_respond(fin_check(enc, fin_cmd, now_ms()), &acs_servo);
+    // }
+#endif
     
 
 #if !HIL_TEST
