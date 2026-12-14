@@ -15,8 +15,12 @@
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
+#include "servo.h"
+#include "fin_health.h"
 
-#define HIL_TEST 0
+#define HIL_TEST 0 // 1 -> running HIL
+#define SERVO_CALIBRATE 0 // 1 -> running calibration
+#define FIN_FAULT_TOLERANCE 0 // 1 -> running fin fault tolerance
 
 #if HIL_TEST
 #define IMU_UART (&uart2)
@@ -24,7 +28,7 @@
 #define IMU_UART (&uart1)
 #endif
 
-const char imu_command[] = "$VNWRG,75,2,8,05,0128,0020*XX\r\n";
+const char imu_command[] = "$VNWRG,75,2,8,05,0108,0020*XX\r\n";
 
 uint8_t imu_packet[PACKET_SIZE];
 IMUState state;
@@ -50,6 +54,35 @@ static bool imu_started = false;
 static uint32_t last_imu_command_ms;
 static bool dump_active;
 static bool dump_queued;
+#endif
+
+Servo acs_servo = {
+    .id = 1,
+    .zero_offset = 135.0f + 45.0f * SERVO_GEAR_RATIO, // center = mid-travel
+    .inverted = true,
+    .min_angle = 0.0f,
+    .max_angle = 90.0f * SERVO_GEAR_RATIO + 0.5f, // fin limit 90 deg, small margin
+};
+
+volatile int servo_status;
+static float fin_cmd = 0.0f;
+static uint8_t encoder_fresh;
+
+// put servo in 45 degree position (middle of turn) and reflash with this enabled
+#if SERVO_CALIBRATE
+  (void)servo_disable(&acs_servo); // torque off; never commands a move
+  delay_ms(500U);
+
+  const uint8_t unlock = 0U, calib = 128U, lock = 1U;
+  (void)sts3215_transport_write(1, 0x37U, &unlock, 1U);
+  delay_ms(100U);
+  (void)sts3215_transport_write(1, STS3215_REG_TORQUE_SWITCH, &calib, 1U);
+  delay_ms(100U);
+  (void)sts3215_transport_write(1, 0x37U, &lock, 1U);
+  delay_ms(100U);
+  GPIOA->BSRR = (1U << 0); // LED off = done
+  while (1) {
+  }
 #endif
 
 static void oscillate_led(uint8_t osc) {
@@ -139,7 +172,7 @@ static void poll_log_commands(void) {
       }
     }
     else if (!overflow && length == 7U && memcmp(command, "VERSION", 7U) == 0) {
-      reply = "Subscale v1.0 Flight Ready\r\n";
+      reply = "acs-firmware-v1-1\r\n";
     }
     length = 0;
     overflow = false;
@@ -150,19 +183,29 @@ static void poll_log_commands(void) {
 #endif
 
 int main(void) {
-  vn_kf_init(&kalman_filter, 0.5f, 0.01f, 0.5f);
 
+  // INITIALIZATIONS
   hardwareInit();
+  delay_ms(500U);
+  vn_kf_init(&kalman_filter, 0.5f, 0.01f, 0.5f);
+  delay_ms(500U);
   board_usart_init();
-
-#if !HIL_TEST
-  usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
-#endif
-
+  delay_ms(500U);
   board_spi_init();
+  delay_ms(500U);
+  servo_init(&acs_servo);
+  delay_ms(500U);
+  servo_enable(&acs_servo);
+  delay_ms(500U);
+  servo_set_output_angle(&acs_servo, fin_cmd);
+  delay_ms(500U);
+  encoder_init();
+  delay_ms(500U);
+  zero_encoders();
   delay_ms(500U);
 
 #if !HIL_TEST
+  usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
   last_imu_command_ms = now_ms();
 #endif
 
@@ -192,42 +235,67 @@ int main(void) {
         if (!usart_read(IMU_UART, &imu_packet[0], 1U)) {
           break; // No more bytes available.
         }
-
         if (imu_packet[0] != 0xFA) {
           continue;
         }
-
         synced = 1;
       }
-
       // Read the remaining packet once all its bytes are available.
       if (!usart_read(IMU_UART, &imu_packet[1], PACKET_SIZE - 1U)) {
         break; // Preserve synced until more bytes arrive.
       }
-
       synced = 0;
 
+      // PARSER
       if (validate_packet(imu_packet)) {
         imu_started = true;
+
+        // EKF
         updateState(imu_packet, &state, &kalman_filter);
 
+        // FSM
         if (state.altitude > maxAltitude)
           maxAltitude = state.altitude;
-
         State previous = current_flight_state;
         FlightState_Update(&current_flight_state, state.altitude,
                            state.velocity, state.acceleration, maxAltitude);
+#if FIN_FAULT_TOLERANCE
+        // verify fin health
+        // if (fin_fault() == FIN_OK) {
+        //   if (current_flight_state == ACTUATE) {
+        //     fin_cmd = 90.0f;
+        //     servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
+        //   }
+        //   if (current_flight_state == DESCENT) {
+        //     fin_cmd = 0.0f;
+        //     servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
+        //   }
+        // }
+#endif
 
+        // CONTROLLER
+        if (current_flight_state == ACTUATE) {
+          fin_cmd = 90.0f;
+          servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
+        }
+        if (current_flight_state == RETRACT) {
+          fin_cmd = 0.0f;
+          servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
+        }
+
+        // LOG
         IMURecord record = {
             .timestamp_ms = now_ms(),
             .postKf = state,
+            .fin_cmd_deg = fin_cmd,
             .flightState = current_flight_state,
         };
+        for (uint32_t i = 0; i < NUM_ENCODERS; ++i)
+          record.encoder_deg[i] =
+              (encoder_fresh & (1U << i)) ? encoder_pos[i] : NAN;
         parsePacket(imu_packet, &record.rawPacket);
-
         if (previous == STANDBY && current_flight_state == LAUNCH)
           logger_start();
-
         if (current_flight_state == STANDBY) {
           logger_push_ground(&record);
         } else if (previous != LANDED) {
@@ -238,9 +306,16 @@ int main(void) {
       }
     }
 
-    if (read_encoders() == 0x07U) {
-      usart_write(&uart2, (const uint8_t *)encoder_pos, sizeof encoder_pos);
-    }
+    encoder_fresh = read_encoders();
+  
+#if FIN_FAULT_TOLERANCE
+    // if (current_flight_state != STANDBY) {
+    //   float enc[3];
+    //   for (uint32_t i = 0; i < 3U; ++i)
+    //     enc[i] = (encoder_fresh & (1U << i)) ? encoder_pos[i] : NAN;
+    //   fin_respond(fin_check(enc, fin_cmd, now_ms()), &acs_servo);
+    // }
+#endif
     
 
 #if !HIL_TEST

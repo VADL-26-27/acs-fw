@@ -4,16 +4,19 @@
 #include "flash_mem.h"
 
 #define PRELAUNCH_RECORDS 3000U
-#define FLIGHT_BUFFER_RECORDS 128U
+#define FLIGHT_BUFFER_RECORDS 252U
 
 #include <stdint.h>
 #include "flight_state_logic.h"
 #include "imu.h"
+#include "encoder.h"
 
 typedef struct {
   uint32_t timestamp_ms;
   IMUPacket rawPacket;
   IMUState postKf;
+  float encoder_deg[NUM_ENCODERS];
+  float fin_cmd_deg;
   State flightState;
 } IMURecord;
 typedef enum {

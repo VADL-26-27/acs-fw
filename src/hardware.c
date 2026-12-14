@@ -23,6 +23,17 @@ void led0Init(void) {
   GPIOA->BSRR = (1U << 0); // high = LED off
 }
 
+void statusLedInit(void) {
+  GPIOB->MODER &= ~(3U << (7 * 2));
+  GPIOB->MODER |= (1U << (7 * 2)); // output
+
+  GPIOB->OTYPER &= ~(1U << 7); // push-pull
+
+  GPIOB->PUPDR &= ~(3U << (7 * 2)); // no pull
+
+  GPIOB->BSRR = (1U << 7); // high = LED on
+}
+
 void timer_init(void) {
   SystemCoreClockUpdate();
 
@@ -148,4 +159,5 @@ void hardwareInit(void) {
   enable_12V();
   latch_init();
   led0Init();
+  statusLedInit();
 }

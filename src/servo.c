@@ -79,3 +79,7 @@ int servo_set_velocity(Servo *servo, float deg_per_sec) {
 
   return write_u16(servo->id, STS3215_REG_RUNNING_SPEED, steps_per_sec);
 }
+
+int servo_set_output_angle(Servo *servo, float angle_deg) {
+  return servo_set_position(servo, angle_deg * SERVO_GEAR_RATIO);
+}

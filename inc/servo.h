@@ -6,6 +6,20 @@
 
 #include "sts3215_transport.h"
 
+// Gearbox between the motor shaft and the output (fin) shaft.
+// motor shaft -> bevel gear (26T) -> bevel pinion (12T) -> spur input (16T) -> spur output (100T)
+#define SERVO_BEVEL_PINION_TEETH 12.0f
+#define SERVO_BEVEL_GEAR_TEETH   26.0f
+#define SERVO_SPUR_INPUT_TEETH   16.0f
+#define SERVO_SPUR_OUTPUT_TEETH  100.0f
+
+#define TUNING_FACTOR 0.85
+
+// Motor degrees per output degree (~2.8846).
+#define SERVO_GEAR_RATIO                                                   \
+  ((SERVO_BEVEL_PINION_TEETH * SERVO_SPUR_OUTPUT_TEETH) /                  \
+   (SERVO_BEVEL_GEAR_TEETH * SERVO_SPUR_INPUT_TEETH)) * TUNING_FACTOR
+
 typedef struct {
   uint8_t id;
   float min_angle;   // Lower command limit in degrees.
@@ -28,5 +42,10 @@ int servo_set_position(Servo *servo, float angle_deg);
 
 // Set a positive travel speed in degrees per second for position moves.
 int servo_set_velocity(Servo *servo, float deg_per_sec);
+
+// Move the geared output shaft to angle_deg (output degrees, 0 = command zero).
+// Converted to a motor-side command and checked against min_angle/max_angle,
+// which stay in motor-side degrees.
+int servo_set_output_angle(Servo *servo, float angle_deg);
 
 #endif // SERVO_H_

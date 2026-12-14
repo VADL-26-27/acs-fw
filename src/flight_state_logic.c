@@ -9,7 +9,11 @@
 #define MECO_ACCEL_THRESH 2.0f            /* G */
 #define MECO_ALTITUDE_THRESH 200.0f       /* ft */
 #define MECO_TIME_THRESH 100u             /* ms */
-#define DESCENT_ALTITUDE_THRESH 200.0f    /* ft */
+#define ACTUATE_VELOCITY_THRESH 275.0f    /* ft/s */
+#define ACTUATE_TIME_THRESH 100u          /* ms */
+#define RETRACT_VELOCITY_THRESH 10.0f      /* ft/s */
+#define RETRACT_TIME_THRESH 100.0f         /* ms */
+#define DESCENT_ALTITUDE_THRESH 100.0f    /* ft */
 #define DESCENT_TIME_THRESH 100u          /* ms */
 #define DEPLOYMENT_ALTITUDE_THRESH 250.0f /* ft above ground */
 #define DEPLOYMENT_TIME_THRESH 100u       /* ms */
@@ -22,6 +26,10 @@ uint32_t launch_start_time = 0;
 uint32_t launch_time = 0;
 uint32_t meco_start_time = 0;
 uint32_t meco_time = 0;
+uint32_t actuate_time = 0;
+uint32_t actuate_start_time = 0;
+uint32_t retract_time = 0;
+uint32_t retract_start_time = 0;
 uint32_t descent_start_time = 0;
 uint32_t descent_time = 0;
 uint32_t max_altitude = 0;
@@ -84,6 +92,45 @@ void FlightState_Update(State *current_flight_state, float altitude,
     break;
 
   case MECO: // MECO
+    // while velocity is less than threshold
+    if (velocity < ACTUATE_VELOCITY_THRESH) {
+      if (timer == 0) {
+        actuate_start_time = now_ms();
+        timer = 1;
+      }
+
+      if (now_ms() - actuate_start_time >= ACTUATE_TIME_THRESH) {
+        actuate_time = now_ms() - actuate_start_time;
+        *current_flight_state = ACTUATE;
+        timer = 0;
+      }
+    } else {
+      timer = 0;
+    }
+    break;
+
+  case ACTUATE: // ACTUATE
+    // while velocity is lower than threshold
+    if (velocity < RETRACT_VELOCITY_THRESH) {
+
+      if (timer == 0) {
+        retract_start_time = now_ms();
+        timer = 1;
+      }
+
+      if (now_ms() - retract_start_time <= RETRACT_TIME_THRESH) {
+        retract_time = now_ms() - retract_start_time;
+        *current_flight_state = RETRACT;
+        timer = 0;
+      }
+
+    } else {
+      timer = 0;
+    }
+    break;
+    
+
+  case RETRACT: // RETRACT
     // while altitude is greater than max altitude - 500
     if (altitude < maxAltitude - DESCENT_ALTITUDE_THRESH) {
 
@@ -103,6 +150,7 @@ void FlightState_Update(State *current_flight_state, float altitude,
       timer = 0;
     }
     break;
+
 
 
   case DESCENT: // DESCENT
