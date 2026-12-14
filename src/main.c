@@ -64,6 +64,10 @@ Servo acs_servo = {
     .max_angle = 90.0f * SERVO_GEAR_RATIO + 0.5f, // fin limit 90 deg, small margin
 };
 
+volatile int servo_status;
+static float fin_cmd = 0.0f;
+static uint8_t encoder_fresh;
+
 // put servo in 45 degree position (middle of turn) and reflash with this enabled
 #if SERVO_CALIBRATE
   (void)servo_disable(&acs_servo); // torque off; never commands a move
@@ -168,7 +172,7 @@ static void poll_log_commands(void) {
       }
     }
     else if (!overflow && length == 7U && memcmp(command, "VERSION", 7U) == 0) {
-      reply = "Subscale v1.0 Flight Ready\r\n";
+      reply = "acs-firmware-v1-1\r\n";
     }
     length = 0;
     overflow = false;
@@ -178,31 +182,30 @@ static void poll_log_commands(void) {
 }
 #endif
 
-volatile int servo_status;
-static float fin_cmd = 0.0f;
-static uint8_t encoder_fresh; 
-
 int main(void) {
-  vn_kf_init(&kalman_filter, 0.5f, 0.01f, 0.5f);
+
+  // INITIALIZATIONS
   hardwareInit();
+  delay_ms(500U);
+  vn_kf_init(&kalman_filter, 0.5f, 0.01f, 0.5f);
+  delay_ms(500U);
   board_usart_init();
+  delay_ms(500U);
   board_spi_init();
+  delay_ms(500U);
   servo_init(&acs_servo);
   delay_ms(500U);
   servo_enable(&acs_servo);
   delay_ms(500U);
   servo_set_output_angle(&acs_servo, fin_cmd);
   delay_ms(500U);
-
-#if !HIL_TEST
-  usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
-#endif
-
-  board_spi_init();
   encoder_init();
+  delay_ms(500U);
+  zero_encoders();
   delay_ms(500U);
 
 #if !HIL_TEST
+  usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
   last_imu_command_ms = now_ms();
 #endif
 
@@ -232,28 +235,27 @@ int main(void) {
         if (!usart_read(IMU_UART, &imu_packet[0], 1U)) {
           break; // No more bytes available.
         }
-
         if (imu_packet[0] != 0xFA) {
           continue;
         }
-
         synced = 1;
       }
-
       // Read the remaining packet once all its bytes are available.
       if (!usart_read(IMU_UART, &imu_packet[1], PACKET_SIZE - 1U)) {
         break; // Preserve synced until more bytes arrive.
       }
-
       synced = 0;
 
+      // PARSER
       if (validate_packet(imu_packet)) {
         imu_started = true;
+
+        // EKF
         updateState(imu_packet, &state, &kalman_filter);
 
+        // FSM
         if (state.altitude > maxAltitude)
           maxAltitude = state.altitude;
-
         State previous = current_flight_state;
         FlightState_Update(&current_flight_state, state.altitude,
                            state.velocity, state.acceleration, maxAltitude);
@@ -270,7 +272,8 @@ int main(void) {
         //   }
         // }
 #endif
-      
+
+        // CONTROLLER
         if (current_flight_state == ACTUATE) {
           fin_cmd = 90.0f;
           servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
@@ -280,6 +283,7 @@ int main(void) {
           servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
         }
 
+        // LOG
         IMURecord record = {
             .timestamp_ms = now_ms(),
             .postKf = state,
@@ -290,12 +294,8 @@ int main(void) {
           record.encoder_deg[i] =
               (encoder_fresh & (1U << i)) ? encoder_pos[i] : NAN;
         parsePacket(imu_packet, &record.rawPacket);
-
         if (previous == STANDBY && current_flight_state == LAUNCH)
           logger_start();
-
-        
-
         if (current_flight_state == STANDBY) {
           logger_push_ground(&record);
         } else if (previous != LANDED) {
@@ -307,6 +307,7 @@ int main(void) {
     }
 
     encoder_fresh = read_encoders();
+  
 #if FIN_FAULT_TOLERANCE
     // if (current_flight_state != STANDBY) {
     //   float enc[3];
