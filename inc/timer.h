@@ -2,7 +2,7 @@
 #define TIMER_H_
 
 #include <stdint.h>
-#include "stm32f413xx.h"
+#include "stm32h753xx.h"
 
 uint32_t now_ms(void);
 void delay_ms(uint32_t duration);

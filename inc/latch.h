@@ -6,7 +6,7 @@
 #define SW_3 8U
 #define LATCH_HOLD_TIME 2000U
 
-#include "stm32f413xx.h"
+#include "stm32h753xx.h"
 void set_latch_high(GPIO_TypeDef *gpio, uint8_t pin);
 void set_latch_low(GPIO_TypeDef *gpio, uint8_t pin);
 #endif // LATCH_H_

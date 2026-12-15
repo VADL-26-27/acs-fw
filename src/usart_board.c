@@ -3,27 +3,20 @@
 // Each UART gets separate RX and TX buffers.
 static ring_buf uart1_rx;
 static ring_buf uart1_tx;
-static ring_buf uart2_rx;
-static ring_buf uart2_tx;
+static ring_buf uart3_rx;
+static ring_buf uart3_tx;
 
-static void hardwareUsart2Init(void) {
-  // Clear PA2/PA3, Make PA2/PA3 Alternate Function Mode
-  GPIOA->MODER &= ~((3U << 2 * 2) | (3U << 3 * 2));
-  GPIOA->MODER |= ((2U << 2 * 2) | (2U << 3 * 2));
+static void hardwareUsart3Init(void) {
+  // ST-LINK virtual COM port: PD8 TX, PD9 RX (AF7).
+  RCC->AHB4ENR |= RCC_AHB4ENR_GPIODEN;
+  (void)RCC->AHB4ENR;
 
-  // Clear PA2/PA3 Alternate Functions, Make PA2/PA3 Alternate Functions USART2
-  // (AF7)
-  GPIOA->AFR[0] &= ~((0xFU << 2 * 4) | (0xFU << 3 * 4));
-  GPIOA->AFR[0] |= ((7U << 2 * 4) | (7U << 3 * 4));
-
-  // High Speed for PA2/PA3
-  GPIOA->OSPEEDR |= ((3U << 2 * 2) | (3U << 3 * 2));
-
-  // Push PULL TX (PA2)
-  GPIOA->OTYPER &= ~(1U << 2);
-
-  // No pull up, no pull down
-  GPIOA->PUPDR &= ~((3U << 2 * 2) | (3U << 3 * 2));
+  const uint32_t mask = (3U << 16) | (3U << 18);
+  GPIOD->AFR[1] = (GPIOD->AFR[1] & ~0xFFU) | 0x77U;
+  GPIOD->OTYPER &= ~(1U << 8);
+  GPIOD->OSPEEDR |= mask;
+  GPIOD->PUPDR = (GPIOD->PUPDR & ~mask) | (1U << 18);
+  GPIOD->MODER = (GPIOD->MODER & ~mask) | (2U << 16) | (2U << 18);
 }
 
 static void hardwareUsart1Init(void) {
@@ -45,7 +38,6 @@ static void hardwareUsart1Init(void) {
 usart_t uart1 = {
     .regs = USART1,
     .irqn = USART1_IRQn,
-    .clock_hz = 50000000U,
     .baud_rate = 921600U,
     .rx = &uart1_rx,
     .tx = &uart1_tx,
@@ -53,26 +45,27 @@ usart_t uart1 = {
     .init_gpio = hardwareUsart1Init,
 };
 
-usart_t uart2 = {
-    .regs = USART2,
-    .irqn = USART2_IRQn,
-    .clock_hz = 50000000U,
+usart_t uart3 = {
+    .regs = USART3,
+    .irqn = USART3_IRQn,
     .baud_rate = 1000000U,
-    .rx = &uart2_rx,
-    .tx = &uart2_tx,
-    .enable_clock = usart_2_enable_clock,
-    .init_gpio = hardwareUsart2Init,
+    .rx = &uart3_rx,
+    .tx = &uart3_tx,
+    .enable_clock = usart_3_enable_clock,
+    .init_gpio = hardwareUsart3Init,
 };
 
 void board_usart_init(void) {
-  uint32_t cfgr = RCC->CFGR;
-  uint32_t ppre1 = (cfgr & RCC_CFGR_PPRE1) >> RCC_CFGR_PPRE1_Pos;
-  uint32_t ppre2 = (cfgr & RCC_CFGR_PPRE2) >> RCC_CFGR_PPRE2_Pos;
+  // H7 D2 APB prescalers encode /1, /2, /4, /8, /16.
+  static const uint8_t apb_shift[8] = {0, 0, 0, 0, 1, 2, 3, 4};
+  const uint32_t cfgr = RCC->D2CFGR;
+  const uint32_t ppre1 = (cfgr & RCC_D2CFGR_D2PPRE1) >> RCC_D2CFGR_D2PPRE1_Pos;
+  const uint32_t ppre2 = (cfgr & RCC_D2CFGR_D2PPRE2) >> RCC_D2CFGR_D2PPRE2_Pos;
 
-  uart1.clock_hz = SystemCoreClock >> APBPrescTable[ppre2];
-  uart2.clock_hz = SystemCoreClock >> APBPrescTable[ppre1];
-  uart2.baud_rate = uart2.clock_hz == 50000000U ? 1000000U : 500000U;
+  SystemCoreClockUpdate();
+  uart1.clock_hz = SystemD2Clock >> apb_shift[ppre2];
+  uart3.clock_hz = SystemD2Clock >> apb_shift[ppre1];
 
   usart_init(&uart1);
-  usart_init(&uart2);
+  usart_init(&uart3);
 }

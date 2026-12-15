@@ -1,4 +1,4 @@
-#include "stm32f413xx.h"
+#include "stm32h753xx.h"
 
 #include "hardware.h"
 #include "flight_state_logic.h"
@@ -7,7 +7,7 @@
 #include "timer.h"
 #include "usart_board.h"
 #include "latch.h"
-#include "spi_board.h"
+// #include "spi_board.h"
 #include "log.h"
 
 #include <stdbool.h>
@@ -25,7 +25,7 @@
 static uint32_t acs_loop_counter = 0U;
 
 #if HIL_TEST
-#define IMU_UART (&uart2)
+#define IMU_UART (&uart3)
 #else
 #define IMU_UART (&uart1)
 #endif
@@ -74,11 +74,7 @@ static void oscillate_led(uint8_t osc) {
   if (osc && (uint32_t)(now - last_time) >= led_delay) {
     green = !green;
 
-    if (green) {
-      GPIOA->BSRR = (1U << 16); // PA0 low = LED on
-    } else {
-      GPIOA->BSRR = (1U << 0); // PA0 high = LED off
-    }
+    led0Set(green);
 
     last_time = now;
   }
@@ -86,24 +82,24 @@ static void oscillate_led(uint8_t osc) {
 
 #if !HIL_TEST
 static bool dump_send(const uint8_t *data, uint32_t length) {
-  return usart_write(&uart2, data, length);
+  return usart_write(&uart3, data, length);
 }
 
 static void poll_dump(void) {
   /* Discard commands sent during the binary stream. */
   uint8_t byte;
-  for (uint32_t i = 0; i < BUFFER_SIZE && usart_read(&uart2, &byte, 1U); ++i) {
+  for (uint32_t i = 0; i < BUFFER_SIZE && usart_read(&uart3, &byte, 1U); ++i) {
   }
   if (!dump_queued)
     dump_queued = logger_dump_poll(dump_send);
-  if (!dump_queued || atomic_load(&uart2.tx->count) != 0U ||
-      !(uart2.regs->SR & USART_SR_TC))
+  if (!dump_queued || atomic_load(&uart3.tx->count) != 0U ||
+      !(uart3.regs->ISR & USART_ISR_TC))
     return;
 
   /* USART1 RX IRQ is disabled. Drop queued bytes and clear hardware errors. */
   init_buf(uart1.rx);
-  (void)uart1.regs->SR;
-  (void)uart1.regs->DR;
+  uart1.regs->RQR = USART_RQR_RXFRQ;
+  uart1.regs->ICR = USART_ICR_FECF | USART_ICR_NECF | USART_ICR_ORECF;
   synced = 0;
   NVIC_ClearPendingIRQ(uart1.irqn);
   NVIC_EnableIRQ(uart1.irqn);
@@ -117,13 +113,13 @@ static void poll_log_commands(void) {
   static const char *reply;
 
   if (reply != NULL) {
-    if (!usart_write(&uart2, (const uint8_t *)reply, strlen(reply)))
+    if (!usart_write(&uart3, (const uint8_t *)reply, strlen(reply)))
       return;
     reply = NULL;
   }
 
   uint8_t byte;
-  for (uint32_t i = 0; i < sizeof(command) && usart_read(&uart2, &byte, 1U);
+  for (uint32_t i = 0; i < sizeof(command) && usart_read(&uart3, &byte, 1U);
        ++i) {
     if (byte != '\n') {
       if (length < sizeof(command))
@@ -180,7 +176,7 @@ int main(void) {
   acs_mpc_default_params(&acs_params);
   hardwareInit();
   board_usart_init();
-  board_spi_init();
+  // board_spi_init();
 
 #if !HIL_TEST
   usart_write(&uart1, (const uint8_t *)imu_command, sizeof(imu_command) - 1U);
@@ -188,7 +184,7 @@ int main(void) {
   last_imu_command_ms = now_ms();
 #endif
 
-  logger_init(&flash);
+  // logger_init(&flash);
 
   while (1) {
     if ((deployed) && (now_ms() - deployed_time >= LATCH_HOLD_TIME)) {
@@ -198,8 +194,8 @@ int main(void) {
     }
 
     oscillate_led(oscillate);
-    spi_poll(&spi1);
-    flash_poll(&flash);
+    // spi_poll(&spi1);
+    // flash_poll(&flash);
 
 #if !HIL_TEST
     if (dump_active) {
@@ -247,8 +243,8 @@ int main(void) {
         };
         parsePacket(imu_packet, &record.rawPacket);
 
-        if (previous == STANDBY && current_flight_state == LAUNCH)
-          logger_start();
+        // if (previous == STANDBY && current_flight_state == LAUNCH)
+        //   logger_start();
         
         if (current_flight_state == MECO && acs_loop_ready()) {
             ACSMeasurement acs_measurement = {
@@ -283,16 +279,16 @@ int main(void) {
             if (acs_exec_time_ms >= (1000U / ACS_FREQ_HZ))
                 acs_overrun_count++;
 
-            logger_push_acs(&acs_record);
+            // logger_push_acs(&acs_record);
         }
 
-        if (current_flight_state == STANDBY) {
-          logger_push_ground(&record);
-        } else if (previous != LANDED) {
-          logger_push_flight(&record);
-          if (current_flight_state == LANDED)
-            logger_finish();
-        }
+        // if (current_flight_state == STANDBY) {
+        //   logger_push_ground(&record);
+        // } else if (previous != LANDED) {
+        //   logger_push_flight(&record);
+        //   if (current_flight_state == LANDED)
+        //     logger_finish();
+        // }
       }
     }
 
@@ -302,7 +298,7 @@ int main(void) {
       continue;
 #endif
 
-    logger_poll();
+    // logger_poll();
 
 #if !HIL_TEST
     uint32_t now = now_ms();

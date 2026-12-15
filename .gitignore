@@ -1,2 +1,4 @@
 build/
 *.bin
+*.csv
+.DS_Store

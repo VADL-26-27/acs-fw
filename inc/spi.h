@@ -10,7 +10,7 @@
    DMA_LIFCR_CHTIF0 | DMA_LIFCR_CTCIF0)
 
 #define SPI_TRANSFER_TIMEOUT_MS 300U
-#include "stm32f413xx.h"
+#include "stm32h753xx.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include "timer.h"

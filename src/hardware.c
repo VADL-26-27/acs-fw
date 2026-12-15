@@ -1,151 +1,126 @@
 #include "hardware.h"
-static bool wait_register(volatile uint32_t *reg, uint32_t mask,
-                          uint32_t expected) {
-  uint32_t timeout = 1000000U;
 
-  while ((*reg & mask) != expected) {
-    if (--timeout == 0U) {
-      return false;
+#if !defined(STM32H753xx) || HSE_VALUE != 8000000U || !defined(USE_PWR_LDO_SUPPLY)
+#error Build all sources including system_stm32h7xx.c with the supplied Makefile flags
+#endif
+
+volatile hardware_status_t hardware_status = HW_START;
+
+static void require(bool ok, hardware_status_t error) {
+    if (!ok) {
+        hardware_status = error;
+        for (;;) { __NOP(); }  // Halt here for debugger inspection.
     }
-  }
-
-  return true;
 }
 
-void led0Init(void) {
-  GPIOA->MODER &= ~(3U << (0 * 2));
-  GPIOA->MODER |= (1U << (0 * 2)); // output
-
-  GPIOA->OTYPER &= ~(1U << 0); // push-pull
-
-  GPIOA->PUPDR &= ~(3U << (0 * 2)); // no pull
-
-  GPIOA->BSRR = (1U << 0); // high = LED off
-}
-
-void timer_init(void) {
-  SystemCoreClockUpdate();
-
-  if (SysTick_Config(SystemCoreClock / 1000U) != 0U) {
-    while (1) {
+static void wait_register(volatile uint32_t *reg, uint32_t mask,
+                          uint32_t expected, hardware_status_t error) {
+    uint32_t timeout = 2000000U;
+    while ((*reg & mask) != expected) {
+        require(--timeout != 0U, error);
     }
-  }
-
-  NVIC_SetPriority(SysTick_IRQn, 15U);
 }
 
 void clock_init(void) {
+    // Reset-time setup for MB1364 with the default 8 MHz ST-LINK MCO.
+    require((DBGMCU->IDCODE >> DBGMCU_IDCODE_REV_ID_Pos) == 0x2003U, HW_REVISION);
+    require((RCC->CFGR & RCC_CFGR_SWS) == RCC_CFGR_SWS_HSI &&
+            !(RCC->CR & (RCC_CR_PLL1ON | RCC_CR_PLL2ON | RCC_CR_PLL3ON |
+                         RCC_CR_HSEON)), HW_RESET_CLOCK);
 
-  // Require normal HSI/reset
-  if ((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_HSI ||
-      (RCC->CR & RCC_CR_PLLON)) {
-    return;
-  }
+    // ST's ExitRun0Mode selects the onboard LDO before entering main.
+    require((PWR->CR3 & (PWR_CR3_LDOEN | PWR_CR3_BYPASS)) == PWR_CR3_LDOEN,
+            HW_SUPPLY);
+    wait_register(&PWR->CSR1, PWR_CSR1_ACTVOSRDY, PWR_CSR1_ACTVOSRDY, HW_SUPPLY);
+    RCC->APB4ENR |= RCC_APB4ENR_SYSCFGEN;
+    (void)RCC->APB4ENR;
+    PWR->D3CR |= PWR_D3CR_VOS;   // VOS1
+    (void)PWR->D3CR;
+    wait_register(&PWR->D3CR, PWR_D3CR_VOSRDY, PWR_D3CR_VOSRDY, HW_VOS1);
+    SYSCFG->PWRCR |= SYSCFG_PWRCR_ODEN;  // VOS0
+    (void)SYSCFG->PWRCR;
+    wait_register(&PWR->D3CR, PWR_D3CR_VOSRDY, PWR_D3CR_VOSRDY, HW_VOS0);
 
-  // Enable External Crystal Oscillator
-  RCC->CR &= ~RCC_CR_HSEBYP;
-  RCC->CR |= RCC_CR_HSEON;
+    const uint32_t mask = FLASH_ACR_LATENCY | FLASH_ACR_WRHIGHFREQ;
+    const uint32_t flash = FLASH_ACR_LATENCY_4WS | (2U << FLASH_ACR_WRHIGHFREQ_Pos);
+    FLASH->ACR = (FLASH->ACR & ~mask) | flash;
+    wait_register(&FLASH->ACR, mask, flash, HW_FLASH);
 
-  // Wait for the Register
-  if (!wait_register(&RCC->CR, RCC_CR_HSERDY, RCC_CR_HSERDY))
-    return;
+    RCC->CR |= RCC_CR_HSEBYP;
+    RCC->CR |= RCC_CR_HSEON;
+    wait_register(&RCC->CR, RCC_CR_HSERDY, RCC_CR_HSERDY, HW_HSE);
 
-  RCC->APB1ENR |= RCC_APB1ENR_PWREN;
-  (void)RCC->APB1ENR;
+    // PLL1: 8 MHz / 4 = 2 MHz, x 480 = 960 MHz wide VCO, / 2 = 480 MHz.
+    enum { pll_m = 4U, pll_n = 480U, pll_p = 2U };
+    _Static_assert((HSE_VALUE / pll_m) * pll_n / pll_p == 480000000U,
+                   "PLL1P must supply 480 MHz");
+    RCC->PLLCKSELR = (RCC->PLLCKSELR & ~(RCC_PLLCKSELR_PLLSRC |
+                        RCC_PLLCKSELR_DIVM1)) | RCC_PLLCKSELR_PLLSRC_HSE |
+                        (pll_m << RCC_PLLCKSELR_DIVM1_Pos);
+    RCC->PLLCFGR = (RCC->PLLCFGR & ~(RCC_PLLCFGR_PLL1RGE | RCC_PLLCFGR_PLL1VCOSEL |
+                    RCC_PLLCFGR_PLL1FRACEN | RCC_PLLCFGR_DIVQ1EN | RCC_PLLCFGR_DIVR1EN)) |
+                    RCC_PLLCFGR_PLL1RGE_1 | RCC_PLLCFGR_DIVP1EN;
+    RCC->PLL1DIVR = ((pll_n - 1U) << RCC_PLL1DIVR_N1_Pos) |
+                    ((pll_p - 1U) << RCC_PLL1DIVR_P1_Pos) |
+                    ((20U - 1U) << RCC_PLL1DIVR_Q1_Pos) |
+                    ((2U - 1U) << RCC_PLL1DIVR_R1_Pos);
+    RCC->CR |= RCC_CR_PLL1ON;
+    wait_register(&RCC->CR, RCC_CR_PLL1RDY, RCC_CR_PLL1RDY, HW_PLL1);
 
-  // Voltage Scale 1: VOS = 11
-  PWR->CR = (PWR->CR & ~PWR_CR_VOS) | PWR_CR_VOS_0 | PWR_CR_VOS_1;
-  (void)PWR->CR;
+    // CPU /1, AHB /2, APB1..4 /2 from AHB.
+    RCC->D1CFGR = RCC_D1CFGR_HPRE_DIV2 | RCC_D1CFGR_D1PPRE_DIV2;
+    RCC->D2CFGR = RCC_D2CFGR_D2PPRE1_DIV2 | RCC_D2CFGR_D2PPRE2_DIV2;
+    RCC->D3CFGR = RCC_D3CFGR_D3PPRE_DIV2;
+    __DSB();
+    RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW) | RCC_CFGR_SW_PLL1;
+    wait_register(&RCC->CFGR, RCC_CFGR_SWS, RCC_CFGR_SWS_PLL1, HW_SWITCH);
+    __ISB();
+    SystemCoreClockUpdate();
+    require(SystemCoreClock == 480000000U && SystemD2Clock == 240000000U,
+            HW_FREQUENCY);
+}
 
-  // Three wait states for 96 MHz at 3.3 V.
-  FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY) | FLASH_ACR_LATENCY_3WS;
+void timer_init(void) {
+    require(SysTick_Config(SystemCoreClock / 1000U) == 0U, HW_TICK);
+    NVIC_SetPriority(SysTick_IRQn, 15U);
+}
 
-  if (!wait_register(&FLASH->ACR, FLASH_ACR_LATENCY, FLASH_ACR_LATENCY_3WS))
-    return;
+static void output_low(GPIO_TypeDef *port, uint32_t pin) {
+    const uint32_t shift = 2U * pin;
+    port->BSRR = 1U << (pin + 16U);
+    port->OTYPER &= ~(1U << pin);
+    port->PUPDR &= ~(3U << shift);
+    port->OSPEEDR &= ~(3U << shift);
+    port->MODER = (port->MODER & ~(3U << shift)) | (1U << shift);
+}
 
-  // PLLM = 25, PLLN = 200, PLLP = 2, PLLQ = 4.
-  // PLLP encoding 00 means divide by 2.
-  RCC->PLLCFGR =
-      (RCC->PLLCFGR & ~(RCC_PLLCFGR_PLLM | RCC_PLLCFGR_PLLN | RCC_PLLCFGR_PLLP |
-                        RCC_PLLCFGR_PLLSRC | RCC_PLLCFGR_PLLQ)) |
-      25U | (200U << 6) | RCC_PLLCFGR_PLLSRC_HSE | (4U << 24);
+void led0Init(void) { output_low(GPIOB, 0U); } // LD1, active high
 
-  RCC->CR |= RCC_CR_PLLON;
-
-  if (!wait_register(&RCC->CR, RCC_CR_PLLRDY, RCC_CR_PLLRDY))
-    return;
-
-  if (!wait_register(&PWR->CSR, PWR_CSR_VOSRDY, PWR_CSR_VOSRDY))
-    return;
-
-  // HCLK = SYSCLK /1.
-  // PCLK1 = HCLK /2; PCLK2 = HCLK /2.
-  RCC->CFGR = (RCC->CFGR & ~(RCC_CFGR_HPRE | RCC_CFGR_PPRE1 | RCC_CFGR_PPRE2)) |
-              RCC_CFGR_PPRE1_DIV2 | RCC_CFGR_PPRE2_DIV2;
-
-  // Switch SYSCLK from HSI to PLL.
-  RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW) | RCC_CFGR_SW_PLL;
-
-  if (!wait_register(&RCC->CFGR, RCC_CFGR_SWS, RCC_CFGR_SWS_PLL))
-    return;
-
-  SystemCoreClockUpdate();
+void led0Set(bool on) {
+    GPIOB->BSRR = on ? GPIO_BSRR_BS0 : GPIO_BSRR_BR0;
 }
 
 void latch_init(void) {
-  // Set PA8 (Latch_SW3) to low
-  GPIOA->BSRR = (1U << (8 + 16));
-
-  // Set PB4 (Latch_SW1) and PB5 (Latch_SW2) to low
-  GPIOB->BSRR = (1U << (4 + 16)) | (1U << (5 + 16));
-
-  // Push-Pull Output Type
-  GPIOA->OTYPER &= ~(1U << 8);
-  GPIOB->OTYPER &= ~((1U << 4) | (1U << 5));
-
-  // No Internal pulls, external gate pull downs are present
-  GPIOA->PUPDR &= ~(3U << (2 * 8));
-  GPIOB->PUPDR &= ~((3U << (2 * 4)) | (3U << (2 * 5)));
-
-  // Set output speed low
-  GPIOA->OSPEEDR &= ~(3U << (2 * 8));
-  GPIOB->OSPEEDR &= ~((3U << (2 * 4)) | (3U << (2 * 5)));
-
-  // GPIO Output Mode
-  GPIOA->MODER &= ~(3U << (2 * 8));
-  GPIOA->MODER |= (1U << (2 * 8));
-
-  GPIOB->MODER &= ~((3U << (2 * 4)) | (3U << (2 * 5)));
-  GPIOB->MODER |= ((1U << (2 * 4)) | (1U << (2 * 5)));
+    output_low(GPIOB, 4U);  // SW1, use SWD instead of full JTAG
+    output_low(GPIOB, 5U);  // SW2
+    output_low(GPIOA, 8U);  // SW3
 }
 
+// D9 is a proposed external logic enable, never a 12 V connection.
 void enable_12V(void) {
-  GPIOC->BSRR = (1U << (13 + 16));
-  GPIOC->OTYPER &= ~(1U << 13);
-  GPIOC->PUPDR &= ~(3U << (2 * 13));
-  GPIOC->OSPEEDR &= ~(3U << (2 * 13));
-
-  GPIOC->MODER &= ~(3U << (2 * 13));
-  GPIOC->MODER |= (1U << (2 * 13));
-
-  // Enable, assuming active-high
-  GPIOC->BSRR = 1U << 13;
+    if (hardware_status == HW_READY) GPIOD->BSRR = 1U << 15;
 }
 
 void hardwareInit(void) {
-  // Enable clock
-  RCC->AHB1ENR |=
-      RCC_AHB1ENR_GPIOAEN | RCC_AHB1ENR_GPIOBEN | RCC_AHB1ENR_GPIOCEN;
-  RCC->AHB1LPENR |= RCC_AHB1LPENR_GPIOALPEN | RCC_AHB1LPENR_GPIOBLPEN |
-                    RCC_AHB1LPENR_GPIOCLPEN;
-
-  (void)RCC->AHB1ENR;
-  (void)RCC->AHB1LPENR;
-
-  clock_init();
-
-  timer_init();
-  enable_12V();
-  latch_init();
-  led0Init();
+    RCC->AHB4ENR |= RCC_AHB4ENR_GPIOAEN | RCC_AHB4ENR_GPIOBEN | RCC_AHB4ENR_GPIODEN;
+    RCC->AHB4LPENR |= RCC_AHB4LPENR_GPIOALPEN | RCC_AHB4LPENR_GPIOBLPEN |
+                      RCC_AHB4LPENR_GPIODLPEN;
+    (void)RCC->AHB4ENR;
+    output_low(GPIOD, 15U);
+    latch_init();
+    led0Init();
+    clock_init();
+    timer_init();  // Application must provide SysTick_Handler.
+    hardware_status = HW_READY;
+    // Call enable_12V() from main only after confirming the wiring and polarity.
 }

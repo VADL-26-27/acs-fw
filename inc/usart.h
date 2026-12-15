@@ -1,12 +1,12 @@
 #ifndef USART_H_
 #define USART_H_
 
-#include "stm32f413xx.h"
+#include "stm32h753xx.h"
 #include "ring_buf.h"
 #include <stdbool.h>
 
 #define USART1_PRIORITY 4
-#define USART2_PRIORITY 8
+#define USART3_PRIORITY 8
 
 typedef struct usart usart_t;
 
@@ -29,6 +29,6 @@ bool usart_read(usart_t *port, uint8_t *data, uint32_t len);
 void usart_handle_irq(usart_t *port);
 
 void usart_1_enable_clock(void);
-void usart_2_enable_clock(void);
+void usart_3_enable_clock(void);
 
 #endif // USART_H_

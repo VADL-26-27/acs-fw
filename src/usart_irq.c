@@ -6,7 +6,7 @@ void USART1_IRQHandler(void)
     usart_handle_irq(&uart1);
 }
 
-void USART2_IRQHandler(void)
+void USART3_IRQHandler(void)
 {
-    usart_handle_irq(&uart2);
+    usart_handle_irq(&uart3);
 }
