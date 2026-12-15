@@ -24,6 +24,18 @@ void led0Init(void) {
 }
 
 void statusLedInit(void) {
+
+  // PB6 (green)
+  GPIOB->MODER &= ~(3U << (6 * 2));
+  GPIOB->MODER |= (1U << (6 * 2)); // output
+
+  GPIOB->OTYPER &= ~(1U << 6); // push-pull
+
+  GPIOB->PUPDR &= ~(3U << (6 * 2)); // no pull
+
+  GPIOB->BSRR = (1U << (6 + 16)); // low = LED off
+  
+  // PB7 (blue)
   GPIOB->MODER &= ~(3U << (7 * 2));
   GPIOB->MODER |= (1U << (7 * 2)); // output
 
@@ -31,7 +43,8 @@ void statusLedInit(void) {
 
   GPIOB->PUPDR &= ~(3U << (7 * 2)); // no pull
 
-  GPIOB->BSRR = (1U << 7); // high = LED on
+  GPIOB->BSRR = (1U << 7); // low = LED off
+
 }
 
 void timer_init(void) {

@@ -68,22 +68,7 @@ volatile int servo_status;
 static float fin_cmd = 0.0f;
 static uint8_t encoder_fresh;
 
-// put servo in 45 degree position (middle of turn) and reflash with this enabled
-#if SERVO_CALIBRATE
-  (void)servo_disable(&acs_servo); // torque off; never commands a move
-  delay_ms(500U);
 
-  const uint8_t unlock = 0U, calib = 128U, lock = 1U;
-  (void)sts3215_transport_write(1, 0x37U, &unlock, 1U);
-  delay_ms(100U);
-  (void)sts3215_transport_write(1, STS3215_REG_TORQUE_SWITCH, &calib, 1U);
-  delay_ms(100U);
-  (void)sts3215_transport_write(1, 0x37U, &lock, 1U);
-  delay_ms(100U);
-  GPIOA->BSRR = (1U << 0); // LED off = done
-  while (1) {
-  }
-#endif
 
 static void oscillate_led(uint8_t osc) {
   uint32_t now = now_ms();
@@ -92,9 +77,9 @@ static void oscillate_led(uint8_t osc) {
     green = !green;
 
     if (green) {
-      GPIOA->BSRR = (1U << 16); // PA0 low = LED on
+      leds_on();
     } else {
-      GPIOA->BSRR = (1U << 0); // PA0 high = LED off
+      leds_off();
     }
 
     last_time = now;
@@ -193,6 +178,23 @@ int main(void) {
   delay_ms(500U);
   board_spi_init();
   delay_ms(500U);
+
+  // put servo in 45 degree position (middle of turn) and reflash with this enabled
+#if SERVO_CALIBRATE
+  (void)servo_disable(&acs_servo); // torque off; never commands a move
+  delay_ms(500U);
+
+  const uint8_t unlock = 0U, calib = 128U, lock = 1U;
+  (void)sts3215_transport_write(1, 0x37U, &unlock, 1U);
+  delay_ms(100U);
+  (void)sts3215_transport_write(1, STS3215_REG_TORQUE_SWITCH, &calib, 1U);
+  delay_ms(100U);
+  (void)sts3215_transport_write(1, 0x37U, &lock, 1U);
+  delay_ms(100U);
+  GPIOA->BSRR = (1U << 0); // LED off = done
+  while (1) {
+  }
+#endif
   servo_init(&acs_servo);
   delay_ms(500U);
   servo_enable(&acs_servo);
@@ -238,7 +240,7 @@ int main(void) {
         if (imu_packet[0] != 0xFA) {
           continue;
         }
-        synced = 1;
+        synced = 1;       
       }
       // Read the remaining packet once all its bytes are available.
       if (!usart_read(IMU_UART, &imu_packet[1], PACKET_SIZE - 1U)) {
@@ -266,7 +268,7 @@ int main(void) {
         //     fin_cmd = 90.0f;
         //     servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
         //   }
-        //   if (current_flight_state == DESCENT) {
+        //   if (current_flight_state == RETRACT) {
         //     fin_cmd = 0.0f;
         //     servo_status = servo_set_output_angle(&acs_servo, fin_cmd);
         //   }
@@ -290,10 +292,17 @@ int main(void) {
             .fin_cmd_deg = fin_cmd,
             .flightState = current_flight_state,
         };
+
+        // no encoder_fresh check gate
         for (uint32_t i = 0; i < NUM_ENCODERS; ++i)
-          record.encoder_deg[i] =
-              (encoder_fresh & (1U << i)) ? encoder_pos[i] : NAN;
+          record.encoder_deg[i] = encoder_pos[i];
+
+        // if including the encoder_fresh check
+        // for (uint32_t i = 0; i < NUM_ENCODERS; ++i)
+        //   record.encoder_deg[i] =
+        //       (encoder_fresh & (1U << i)) ? encoder_pos[i] : NAN;
         parsePacket(imu_packet, &record.rawPacket);
+
         if (previous == STANDBY && current_flight_state == LAUNCH)
           logger_start();
         if (current_flight_state == STANDBY) {

@@ -9,7 +9,7 @@
 #define MECO_ACCEL_THRESH 2.0f            /* G */
 #define MECO_ALTITUDE_THRESH 200.0f       /* ft */
 #define MECO_TIME_THRESH 100u             /* ms */
-#define ACTUATE_VELOCITY_THRESH 275.0f    /* ft/s */
+#define ACTUATE_VELOCITY_THRESH 200.0f    /* ft/s */
 #define ACTUATE_TIME_THRESH 100u          /* ms */
 #define RETRACT_VELOCITY_THRESH 10.0f      /* ft/s */
 #define RETRACT_TIME_THRESH 100.0f         /* ms */
@@ -139,7 +139,7 @@ void FlightState_Update(State *current_flight_state, float altitude,
         timer = 1;
       }
 
-      if (now_ms() - descent_start_time >= DESCENT_TIME_THRESH) {
+      if (now_ms() - descent_start_time <= DESCENT_TIME_THRESH) {
         descent_time = now_ms() - descent_start_time;
         *current_flight_state = DESCENT;
         // GPIOA->BSRR = (1U << 16); // PA0 low = LED on (active-low)
@@ -197,8 +197,8 @@ void FlightState_Update(State *current_flight_state, float altitude,
       timer = 0;
     }
     break;
-  case LANDED:                // LANDED
-    GPIOA->BSRR = (1U << 16); // PA0 low = LED on (active-low)
+  case LANDED: // LANDED
+    landing_led_on();
     break;
   }
 }
