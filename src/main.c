@@ -44,7 +44,7 @@ bool on = false;
 uint32_t switch_on;
 uint8_t packet_count = 0;
 
-uint8_t green = 0;
+uint8_t blink = 0;
 uint32_t led_delay = 200U;
 uint32_t last_time = 0;
 
@@ -74,15 +74,17 @@ static void oscillate_led(uint8_t osc) {
   uint32_t now = now_ms();
 
   if (osc && (uint32_t)(now - last_time) >= led_delay) {
-    green = !green;
-
-    if (green) {
-      leds_on();
-    } else {
-      leds_off();
-    }
-
     last_time = now;
+    if ((osc & 1U)) {
+      blink_led(&blink, GPIOB, 7U);
+    }
+    else if (osc & (1U << 1)) {
+      alternate_leds(&blink, GPIOB, GPIOB, 6U, 7U);
+    }
+    else if (osc & (1U << 2)) {
+      GPIOB->BSRR = (1U << (7 + 16)); // low = LED off
+      blink_led(&blink, GPIOB, 6U);
+    }
   }
 }
 

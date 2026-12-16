@@ -9,10 +9,10 @@
 #define MECO_ACCEL_THRESH 2.0f            /* G */
 #define MECO_ALTITUDE_THRESH 200.0f       /* ft */
 #define MECO_TIME_THRESH 100u             /* ms */
-#define ACTUATE_VELOCITY_THRESH 200.0f    /* ft/s */
+#define ACTUATE_VELOCITY_THRESH 230.0f    /* ft/s */
 #define ACTUATE_TIME_THRESH 100u          /* ms */
 #define RETRACT_VELOCITY_THRESH 10.0f      /* ft/s */
-#define RETRACT_TIME_THRESH 100.0f         /* ms */
+#define RETRACT_TIME_THRESH 100u         /* ms */
 #define DESCENT_ALTITUDE_THRESH 100.0f    /* ft */
 #define DESCENT_TIME_THRESH 100u          /* ms */
 #define DEPLOYMENT_ALTITUDE_THRESH 250.0f /* ft above ground */
@@ -84,6 +84,7 @@ void FlightState_Update(State *current_flight_state, float altitude,
         *current_flight_state = MECO;
         // GPIOA->BSRR = (1U << 16); // PA0 low = LED on (active-low)
         timer = 0;
+        oscillate <<= 1;
       }
 
     } else {
@@ -103,6 +104,7 @@ void FlightState_Update(State *current_flight_state, float altitude,
         actuate_time = now_ms() - actuate_start_time;
         *current_flight_state = ACTUATE;
         timer = 0;
+        oscillate <<= 1;
       }
     } else {
       timer = 0;
@@ -122,6 +124,9 @@ void FlightState_Update(State *current_flight_state, float altitude,
         retract_time = now_ms() - retract_start_time;
         *current_flight_state = RETRACT;
         timer = 0;
+        oscillate = 0;
+        turn_off(GPIOB, 7U);
+        landing_led_on();
       }
 
     } else {
@@ -167,8 +172,8 @@ void FlightState_Update(State *current_flight_state, float altitude,
         deployment_time = now_ms() - deployment_start_time;
         *current_flight_state = DEPLOYMENT;
         // GPIOA->BSRR = (1U << 0); // PA0 low = LED on (active-low)
-        set_latch_high(GPIOB, SW_2);
-        set_latch_high(GPIOA, SW_3);
+        // set_latch_high(GPIOB, SW_2);
+        // set_latch_high(GPIOA, SW_3);
         deployed_time = now_ms();
         deployed = 1;
         timer = 0;
@@ -190,6 +195,7 @@ void FlightState_Update(State *current_flight_state, float altitude,
         landed_time = now_ms() - landed_start_time;
         *current_flight_state = LANDED;
         oscillate = 0;
+        GPIOA->BSRR = (1U << (0 + 16)); // PA0 low  = on
         timer = 0;
       }
 
