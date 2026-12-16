@@ -5,17 +5,17 @@
 #include <stdint.h>
 
 typedef struct {
-    double t;          /* Monotonic time [s] */
-    double h;          /* Altitude AGL [m] */
-    double v;          /* Vertical velocity [m/s] */
-    double p;          /* Roll rate [rad/s] */
-    double delta_s;    /* Measured fin angle [rad] */
-    double c;          /* Drag correction factor [-] */
+    float t;          /* Monotonic time [s] */
+    float h;          /* Altitude AGL [m] */
+    float v;          /* Vertical velocity [m/s] */
+    float p;          /* Roll rate [rad/s] */
+    float delta_s;    /* Measured fin angle [rad] */
+    float c;          /* Drag correction factor [-] */
 } ACSMeasurement;
 
 typedef struct {
-    double d_cmd;
-    double apo_pred;
+    float d_cmd;
+    float apo_pred;
     bool ok;
     bool fault;
 } ACSOutput;
@@ -36,13 +36,13 @@ typedef struct ACSState ACSState;
 typedef struct ACSInfo {
     ACSMode mode;
     bool ok;
-    double cost;
+    float cost;
     uint32_t iters;
-    double apo_stowed;
-    double apo_full;
-    double s;
-    double z[6];
-    double lambda;
+    float apo_stowed;
+    float apo_full;
+    float s;
+    float z[6];
+    float lambda;
     uint32_t fails;
     bool fault;
 } ACSInfo;

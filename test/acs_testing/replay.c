@@ -19,31 +19,31 @@ static const char *COLN[NCOL] = {"case_id","tick","t","h","v","p","delta_s","c",
     "z1","z2","z3","z4","z5","z6"};
 static const char *MODES[] = {"mpc","mpc_unreachable","skip_stowed","bad_input","solve_fail","fault"};
 
-static double rtol = 1e-6, abstol = 1e-9;          /* columns independent of the LM linear solve */
-static double lm_rtol = 1e-4, lm_abstol = 1e-4;    /* d_cmd, apo_pred, cost, z1..z6: depend on LM step selection */
+static float rtol = 1e-6, abstol = 1e-9;          /* columns independent of the LM linear solve */
+static float lm_rtol = 1e-4, lm_abstol = 1e-4;    /* d_cmd, apo_pred, cost, z1..z6: depend on LM step selection */
 static int strict_lambda = 0;                      /* lambda is informational unless --strict-lambda */
 static long n_mismatch = 0, n_rows = 0, n_skipped = 0;
-static double max_abs[NCOL], max_rel[NCOL];
+static float max_abs[NCOL], max_rel[NCOL];
 static long col_bad[NCOL];
 
-static void mismatch(const char *cs, long tick, int col, double ref, double got)
+static void mismatch(const char *cs, long tick, int col, float ref, float got)
 {
     col_bad[col]++;  n_mismatch++;
     if (n_mismatch <= 25)
         printf("MISMATCH case=%s tick=%ld col=%s ref=%.12g c=%.12g\n", cs, tick, COLN[col], ref, got);
 }
 
-static int cmp_num(const char *cs, long tick, int col, double ref, double got)
+static int cmp_num(const char *cs, long tick, int col, float ref, float got)
 {
     if (isnan(ref) && isnan(got)) return 1;
     if (isinf(ref) && isinf(got) && ((ref > 0) == (got > 0))) return 1;
     if (!isfinite(ref) || !isfinite(got)) { mismatch(cs, tick, col, ref, got); return 0; }
-    double e = fabs(ref - got), rel = e / (fabs(ref) > 1e-300 ? fabs(ref) : 1.0);
+    float e = fabs(ref - got), rel = e / (fabs(ref) > 1e-300 ? fabs(ref) : 1.0);
     if (e > max_abs[col]) max_abs[col] = e;
     if (rel > max_rel[col]) max_rel[col] = rel;
     int lm = (col == C_DCMD || col == C_APO || col == C_COST || (col >= C_Z1 && col < C_Z1 + 6));
     if (col == C_LAMBDA && !strict_lambda) return 1;
-    double rt = lm ? lm_rtol : rtol, at = lm ? lm_abstol : abstol;
+    float rt = lm ? lm_rtol : rtol, at = lm ? lm_abstol : abstol;
     if (e > at + rt * fabs(ref)) { mismatch(cs, tick, col, ref, got); return 0; }
     return 1;
 }
@@ -51,7 +51,7 @@ static int cmp_num(const char *cs, long tick, int col, double ref, double got)
 static int cmp_int(const char *cs, long tick, int col, long ref, long got)
 {
     if (ref == got) return 1;
-    mismatch(cs, tick, col, (double)ref, (double)got);
+    mismatch(cs, tick, col, (float)ref, (float)got);
     return 0;
 }
 
@@ -73,7 +73,7 @@ static int split(char *line, char *f[], int max)
 
 static int load_alt(const char *file, ACSParams *P)
 {
-    static double vel[ACS_LUT_MAX_VEL], ang[ACS_LUT_MAX_ANG], cd[ACS_LUT_MAX_ANG * ACS_LUT_MAX_VEL];
+    static float vel[ACS_LUT_MAX_VEL], ang[ACS_LUT_MAX_ANG], cd[ACS_LUT_MAX_ANG * ACS_LUT_MAX_VEL];
     FILE *fp = fopen(file, "r");  char line[4096], *f[64];
     if (!fp) return 0;
     uint32_t nv = 0, na = 0;

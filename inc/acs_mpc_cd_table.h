@@ -6,9 +6,9 @@
 #define ACS_CD_NVEL 10
 
 /* Total-vehicle C_D, referenced to the body cross-section area. Angles in deg (converted at boot), speeds in m/s. */
-static const double acs_cd_ang_deg[ACS_CD_NANG] = { 0.0, 30.0, 45.0, 60.0, 75.0, 90.0 };
-static const double acs_cd_vel[ACS_CD_NVEL] = { 15.24, 30.48, 45.72, 60.96, 76.2, 91.44, 106.68, 121.92, 137.16, 152.4 };
-static const double acs_cd_table[ACS_CD_NANG][ACS_CD_NVEL] = {
+static const float acs_cd_ang_deg[ACS_CD_NANG] = { 0.0, 30.0, 45.0, 60.0, 75.0, 90.0 };
+static const float acs_cd_vel[ACS_CD_NVEL] = { 15.24, 30.48, 45.72, 60.96, 76.2, 91.44, 106.68, 121.92, 137.16, 152.4 };
+static const float acs_cd_table[ACS_CD_NANG][ACS_CD_NVEL] = {
     { 0.48455, 0.47457, 0.4695, 0.46587, 0.46318, 0.46102, 0.45916, 0.45763, 0.4564, 0.45521 },
     { 0.99423, 0.98541, 0.98119, 0.97854, 0.97647, 0.9749, 0.97387, 0.97281, 0.97186, 0.97125 },
     { 1.4263, 1.4207, 1.4179, 1.4159, 1.4144, 1.4134, 1.4124, 1.4114, 1.4109, 1.4103 },

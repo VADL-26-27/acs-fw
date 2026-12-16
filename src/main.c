@@ -43,8 +43,8 @@ static volatile uint32_t acs_max_exec_time_ms = 0U;
 static volatile uint32_t acs_exec_count = 0U;
 static volatile uint32_t acs_overrun_count = 0U;
 
-static double acs_fin_angle_rad = 0.0;
-static const double acs_drag_correction = 1.0;
+static float acs_fin_angle_rad = 0.0;
+static const float acs_drag_correction = 1.0;
 
 static float maxAltitude;
 
@@ -248,10 +248,10 @@ int main(void) {
         
         if (current_flight_state == MECO && acs_loop_ready()) {
             ACSMeasurement acs_measurement = {
-                .t       = (double)record.timestamp_ms / 1000.0,
-                .h       = (double)state.altitude * 0.3048,
-                .v       = (double)state.velocity * 0.3048,
-                .p       = (double)record.rawPacket.gz,
+                .t       = (float)record.timestamp_ms / 1000.0,
+                .h       = (float)state.altitude * 0.3048,
+                .v       = (float)state.velocity * 0.3048,
+                .p       = (float)record.rawPacket.gz,
                 .delta_s = acs_fin_angle_rad,
                 .c       = acs_drag_correction,
             };

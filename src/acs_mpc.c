@@ -19,15 +19,15 @@
 /* ------------------------------------------------------------------------------------------------ */
 /* acs_model                                                                                        */
 /* ------------------------------------------------------------------------------------------------ */
-static double air_density(double h, const ACSParams *P)
+static float air_density(float h, const ACSParams *P)
 {
-    double pressure    = 101325.0 * pow(1.0 - 0.0065 * (h + P->h_launch) / P->T0, 5.255);
-    double temperature = P->T0 - 0.0065 * h;
+    float pressure    = 101325.0 * pow(1.0 - 0.0065 * (h + P->h_launch) / P->T0, 5.255);
+    float temperature = P->T0 - 0.0065 * h;
     return pressure / (287.058 * temperature);
 }
 
 /* Grid lines just below/above x (0-based) and fractional position; clamped to the axis. */
-static void bracket(const double *ax, uint32_t n, double x, uint32_t *lo, uint32_t *hi, double *frac)
+static void bracket(const float *ax, uint32_t n, float x, uint32_t *lo, uint32_t *hi, float *frac)
 {
     if (n == 1) { *lo = 0; *hi = 0; *frac = 0.0; return; }
     x = fmin(fmax(x, ax[0]), ax[n - 1]);
@@ -39,14 +39,14 @@ static void bracket(const double *ax, uint32_t n, double x, uint32_t *lo, uint32
     *frac = (x - ax[*lo]) / (ax[*hi] - ax[*lo]);
 }
 
-static double drag_coefficient(double fin_angle, double v, const ACSDragTable *T)
+static float drag_coefficient(float fin_angle, float v, const ACSDragTable *T)
 {
     uint32_t rl, rh, cl, ch;
-    double af, vf;
+    float af, vf;
     bracket(T->ang, T->n_ang, fabs(fin_angle), &rl, &rh, &af);
     bracket(T->vel, T->n_vel, v, &cl, &ch, &vf);
-    double lo = (1.0 - vf) * T->cd[rl][cl] + vf * T->cd[rl][ch];
-    double hi = (1.0 - vf) * T->cd[rh][cl] + vf * T->cd[rh][ch];
+    float lo = (1.0 - vf) * T->cd[rl][cl] + vf * T->cd[rl][ch];
+    float hi = (1.0 - vf) * T->cd[rh][cl] + vf * T->cd[rh][ch];
     return (1.0 - af) * lo + af * hi;
 }
 
@@ -69,29 +69,29 @@ static void cfd_drag_table(ACSDragTable *T)
 #endif /* !ACS_USE_PLACEHOLDER_TABLE */
 
 #ifdef ACS_USE_PLACEHOLDER_TABLE   /* build with -DACS_USE_PLACEHOLDER_TABLE to get the old placeholder */
-static void placeholder_drag_table(ACSDragTable *T, double A)
+static void placeholder_drag_table(ACSDragTable *T, float A)
 {
-    const double in_to_m = 1.0 / 39.3701;
-    double fin_area = (3.65 * in_to_m) * (4.24 * in_to_m);
-    double aspect   = 2.0 * (4.24 * in_to_m) / (3.65 * in_to_m);
-    double beta     = sqrt(1.0 - 0.4 * 0.4);
-    double cn_slope = 2.0 * ACS_PI * aspect / (2.0 + sqrt(4.0 + (beta * aspect) * (beta * aspect)));
-    double cn_max   = 1.28;
+    const float in_to_m = 1.0 / 39.3701;
+    float fin_area = (3.65 * in_to_m) * (4.24 * in_to_m);
+    float aspect   = 2.0 * (4.24 * in_to_m) / (3.65 * in_to_m);
+    float beta     = sqrt(1.0 - 0.4 * 0.4);
+    float cn_slope = 2.0 * ACS_PI * aspect / (2.0 + sqrt(4.0 + (beta * aspect) * (beta * aspect)));
+    float cn_max   = 1.28;
 
     memset(T, 0, sizeof *T);
     T->n_ang = 19;  T->n_vel = 17;
-    for (uint32_t j = 0; j < T->n_vel; j++) T->vel[j] = 10.0 * (double)j;
+    for (uint32_t j = 0; j < T->n_vel; j++) T->vel[j] = 10.0 * (float)j;
     for (uint32_t i = 0; i < T->n_ang; i++) {
-        double a  = (double)i * (5.0 * ACS_PI / 180.0);
-        double cd = 0.391 + 3.0 * fin_area * cn_max * tanh(cn_slope * a / cn_max) * sin(a) / A;
+        float a  = (float)i * (5.0 * ACS_PI / 180.0);
+        float cd = 0.391 + 3.0 * fin_area * cn_max * tanh(cn_slope * a / cn_max) * sin(a) / A;
         T->ang[i] = a;
         for (uint32_t j = 0; j < T->n_vel; j++) T->cd[i][j] = cd;
     }
 }
 #endif
 
-bool acs_mpc_set_drag_table(ACSParams *params, uint32_t n_ang, const double *ang_rad,
-                            uint32_t n_vel, const double *vel, const double *cd)
+bool acs_mpc_set_drag_table(ACSParams *params, uint32_t n_ang, const float *ang_rad,
+                            uint32_t n_vel, const float *vel, const float *cd)
 {
     if (!params || !ang_rad || !vel || !cd) return false;
     if (n_ang < 2 || n_ang > ACS_LUT_MAX_ANG || n_vel < 1 || n_vel > ACS_LUT_MAX_VEL) return false;
@@ -108,8 +108,8 @@ bool acs_mpc_set_drag_table(ACSParams *params, uint32_t n_ang, const double *ang
     ACSDragTable *T = &params->lut;
     memset(T, 0, sizeof *T);
     T->n_ang = n_ang;  T->n_vel = n_vel;
-    memcpy(T->ang, ang_rad, n_ang * sizeof(double));
-    memcpy(T->vel, vel, n_vel * sizeof(double));
+    memcpy(T->ang, ang_rad, n_ang * sizeof(float));
+    memcpy(T->vel, vel, n_vel * sizeof(float));
     for (uint32_t i = 0; i < n_ang; i++)
         for (uint32_t j = 0; j < n_vel; j++) T->cd[i][j] = cd[i * n_vel + j];
     return true;
@@ -118,50 +118,50 @@ bool acs_mpc_set_drag_table(ACSParams *params, uint32_t n_ang, const double *ang
 /* ------------------------------------------------------------------------------------------------ */
 /* Prediction model                                                                                 */
 /* ------------------------------------------------------------------------------------------------ */
-typedef struct { double h, v, ds, d_prev, s, c; } Ctx;
+typedef struct { float h, v, ds, d_prev, s, c; } Ctx;
 
-static void fmodel(const double X[3], double d_cmd, double c, const ACSParams *P, double Xd[3])
+static void fmodel(const float X[3], float d_cmd, float c, const ACSParams *P, float Xd[3])
 {
-    double q  = 0.5 * air_density(X[0], P) * X[1] * X[1];
+    float q  = 0.5 * air_density(X[0], P) * X[1] * X[1];
     Xd[0] = X[1];
     Xd[1] = -P->g - q * P->A * c * drag_coefficient(X[2], X[1], &P->lut) / P->m;
     Xd[2] = (d_cmd - X[2]) / P->tau;
 }
 
 /* Apogee holding fin angle d: h + int_0^v w/(g + k w^2) dw, 24 midpoint steps [E22]. */
-static double apogee_hold(double h, double v, double d, double c, const ACSParams *P)
+static float apogee_hold(float h, float v, float d, float c, const ACSParams *P)
 {
     const int n = 24;
-    double v0 = fmax(v, 1.0);
-    double dw = v0 / n;
-    double hh = h;
+    float v0 = fmax(v, 1.0);
+    float dw = v0 / n;
+    float hh = h;
     for (int j = 0; j < n; j++) {
-        double w  = v0 - j * dw;
-        double k1 = air_density(hh, P) * c * drag_coefficient(d, w, &P->lut) * P->A / (2.0 * P->m);
-        double f1 = w / (P->g + k1 * w * w);
-        double hm = hh + 0.5 * dw * f1;
-        double wm = w - 0.5 * dw;
-        double k2 = air_density(hm, P) * c * drag_coefficient(d, wm, &P->lut) * P->A / (2.0 * P->m);
+        float w  = v0 - j * dw;
+        float k1 = air_density(hh, P) * c * drag_coefficient(d, w, &P->lut) * P->A / (2.0 * P->m);
+        float f1 = w / (P->g + k1 * w * w);
+        float hm = hh + 0.5 * dw * f1;
+        float wm = w - 0.5 * dw;
+        float k2 = air_density(hm, P) * c * drag_coefficient(d, wm, &P->lut) * P->A / (2.0 * P->m);
         hh = hh + dw * wm / (P->g + k2 * wm * wm);
     }
     return hh;
 }
 
 /* One candidate plan z (ACS_NB blocks). R has N+1 residuals, U the N commands. */
-static void rollout(const double z[ACS_NB], const Ctx *ctx, const ACSParams *P,
-                    double R[ACS_N + 1], double U[ACS_N], double *h_apo)
+static void rollout(const float z[ACS_NB], const Ctx *ctx, const ACSParams *P,
+                    float R[ACS_N + 1], float U[ACS_N], float *h_apo)
 {
-    const double dt = P->dt, rdt = P->rate_max * dt;
-    const double sq_dd = sqrt(P->w_dd);
-    double X[3] = { ctx->h, ctx->v, ctx->ds };
-    double d_prev = ctx->d_prev;
+    const float dt = P->dt, rdt = P->rate_max * dt;
+    const float sq_dd = sqrt(P->w_dd);
+    float X[3] = { ctx->h, ctx->v, ctx->ds };
+    float d_prev = ctx->d_prev;
 
     for (int k = 0; k < ACS_N; k++) {
-        double d = fmin(fmax(ctx->s * z[P->bidx[k]], d_prev - rdt), d_prev + rdt);
+        float d = fmin(fmax(ctx->s * z[P->bidx[k]], d_prev - rdt), d_prev + rdt);
         U[k] = d;
         R[k] = sq_dd * (d - d_prev);
 
-        double k1[3], k2[3], k3[3], k4[3], T[3];
+        float k1[3], k2[3], k3[3], k4[3], T[3];
         fmodel(X, d, ctx->c, P, k1);
         for (int i = 0; i < 3; i++) T[i] = X[i] + 0.5 * dt * k1[i];
         fmodel(T, d, ctx->c, P, k2);
@@ -176,32 +176,32 @@ static void rollout(const double z[ACS_NB], const Ctx *ctx, const ACSParams *P,
     R[ACS_N] = sqrt(P->w_apo) * (*h_apo - P->h_tgt);
 }
 
-static double sumsq(const double *r, int n)
+static float sumsq(const float *r, int n)
 {
-    double s = 0.0;
+    float s = 0.0;
     for (int i = 0; i < n; i++) s += r[i] * r[i];
     return s;
 }
 
 /* Solve A x = b (n = ACS_NB) by Gaussian elimination with partial pivoting. A, b are destroyed. */
-static void solve6(double A[ACS_NB][ACS_NB], double b[ACS_NB], double x[ACS_NB])
+static void solve6(float A[ACS_NB][ACS_NB], float b[ACS_NB], float x[ACS_NB])
 {
     for (int c = 0; c < ACS_NB; c++) {
         int p = c;
         for (int r = c + 1; r < ACS_NB; r++)
             if (fabs(A[r][c]) > fabs(A[p][c])) p = r;
         if (p != c) {
-            for (int k = 0; k < ACS_NB; k++) { double t = A[c][k]; A[c][k] = A[p][k]; A[p][k] = t; }
-            double t = b[c]; b[c] = b[p]; b[p] = t;
+            for (int k = 0; k < ACS_NB; k++) { float t = A[c][k]; A[c][k] = A[p][k]; A[p][k] = t; }
+            float t = b[c]; b[c] = b[p]; b[p] = t;
         }
         for (int r = c + 1; r < ACS_NB; r++) {
-            double f = A[r][c] / A[c][c];
+            float f = A[r][c] / A[c][c];
             for (int k = c; k < ACS_NB; k++) A[r][k] -= f * A[c][k];
             b[r] -= f * b[c];
         }
     }
     for (int r = ACS_NB - 1; r >= 0; r--) {
-        double s = b[r];
+        float s = b[r];
         for (int k = r + 1; k < ACS_NB; k++) s -= A[r][k] * x[k];
         x[r] = s / A[r][r];
     }
@@ -220,7 +220,7 @@ void acs_mpc_init_state(ACSState *state)
 
 void acs_mpc_default_params(ACSParams *P)
 {
-    const double ft = 0.3048, in = 1.0 / 39.3701;
+    const float ft = 0.3048, in = 1.0 / 39.3701;
     memset(P, 0, sizeof *P);
     P->g        = 9.80665;
     P->h_tgt    = 1086.0 * ft;
@@ -273,7 +273,7 @@ static void finish(const ACSState *st, ACSInfo *info)
     info->s = st->s;  info->lambda = st->lam;  info->fails = st->fails;  info->fault = st->fault;
 }
 
-static ACSOutput make_out(const ACSState *st, const ACSInfo *info, double d_cmd, double apo)
+static ACSOutput make_out(const ACSState *st, const ACSInfo *info, float d_cmd, float apo)
 {
     ACSOutput o;
     o.d_cmd = d_cmd;  o.apo_pred = apo;  o.ok = info->ok;  o.fault = st->fault;
@@ -284,7 +284,7 @@ ACSOutput acs_mpc_step(const ACSMeasurement *meas, ACSState *state, const ACSPar
 {
     ACSInfo local;
     ACSInfo *info = info_out ? info_out : &local;
-    double apo_pred = NAN, d_cmd;
+    float apo_pred = NAN, d_cmd;
 
     state->tick++;
     info->mode = ACS_MODE_MPC;  info->ok = false;  info->cost = NAN;  info->iters = 0;
@@ -313,18 +313,18 @@ ACSOutput acs_mpc_step(const ACSMeasurement *meas, ACSState *state, const ACSPar
         state->s = (fabs(meas->p) > P->p_db0) ? ((meas->p > 0) ? -1.0 : 1.0) : P->s_default;
         state->t_s = meas->t;
     } else if (P->track && fabs(meas->p) > P->p_flip) {
-        double want = (meas->p > 0) ? -1.0 : 1.0;
+        float want = (meas->p > 0) ? -1.0 : 1.0;
         if (want != state->s && (meas->t - state->t_s) > P->t_dwell) {
             state->s = want;  state->t_s = meas->t;  state->n_flips++;
         }
     }
-    const double s = state->s;
+    const float s = state->s;
 
     /* actuation check */
     info->apo_stowed = apogee_hold(meas->h, meas->v, 0.0,     meas->c, P);
     info->apo_full   = apogee_hold(meas->h, meas->v, P->dmax, meas->c, P);
     if (P->skip_if_not_needed && isfinite(info->apo_stowed)) {
-        double thr = state->skip_latched ? P->h_tgt + 2.0 * P->h_band : P->h_tgt + P->h_band;
+        float thr = state->skip_latched ? P->h_tgt + 2.0 * P->h_band : P->h_tgt + P->h_band;
         if (info->apo_stowed <= thr) {
             state->skip_latched = true;
             state->have_plan = false;  state->d_prev = 0.0;  state->fails = 0;
@@ -338,16 +338,16 @@ ACSOutput acs_mpc_step(const ACSMeasurement *meas, ACSState *state, const ACSPar
     info->mode = (info->apo_full > P->h_tgt) ? ACS_MODE_MPC_UNREACHABLE : ACS_MODE_MPC;
 
     /* 2-3. move blocking + warm start */
-    const double lb = 0.0, ub = P->dmax;
-    double z[ACS_NB];
+    const float lb = 0.0, ub = P->dmax;
+    float z[ACS_NB];
     if (state->have_plan) {
-        double zs[ACS_N], sum[ACS_NB] = {0};
+        float zs[ACS_N], sum[ACS_NB] = {0};
         for (int k = 0; k < ACS_N; k++) zs[k] = state->Z[P->bidx[k]];
         for (int k = 0; k < ACS_N; k++) {
-            double shifted = (k + 1 < ACS_N) ? zs[k + 1] : zs[ACS_N - 1];
+            float shifted = (k + 1 < ACS_N) ? zs[k + 1] : zs[ACS_N - 1];
             sum[P->bidx[k]] += shifted;
         }
-        for (int b = 0; b < ACS_NB; b++) z[b] = sum[b] / (double)P->blocks[b];
+        for (int b = 0; b < ACS_NB; b++) z[b] = sum[b] / (float)P->blocks[b];
     } else {
         for (int b = 0; b < ACS_NB; b++) z[b] = 0.25 * P->dmax;
     }
@@ -359,25 +359,25 @@ ACSOutput acs_mpc_step(const ACSMeasurement *meas, ACSState *state, const ACSPar
     Ctx ctx = { meas->h, meas->v, meas->delta_s, state->d_prev, s, meas->c };
 
     /* 6. Levenberg-Marquardt */
-    double r[ACS_N + 1], U[ACS_N], h_apo;
+    float r[ACS_N + 1], U[ACS_N], h_apo;
     rollout(z, &ctx, P, r, U, &h_apo);
-    double cost = sumsq(r, ACS_N + 1);
-    double lam = state->lam;
-    const double h_fd = 2e-3;
+    float cost = sumsq(r, ACS_N + 1);
+    float lam = state->lam;
+    const float h_fd = 2e-3;
     uint32_t iters = 0;
 
     for (uint32_t it = 1; it <= P->max_iter; it++) {
         iters = it;
-        double J[ACS_N + 1][ACS_NB], Rp[ACS_N + 1], Up[ACS_N], hp;
+        float J[ACS_N + 1][ACS_NB], Rp[ACS_N + 1], Up[ACS_N], hp;
         for (int j = 0; j < ACS_NB; j++) {
-            double stp = (z[j] + h_fd > ub) ? -h_fd : h_fd;
-            double zp[ACS_NB];
+            float stp = (z[j] + h_fd > ub) ? -h_fd : h_fd;
+            float zp[ACS_NB];
             memcpy(zp, z, sizeof zp);
             zp[j] += stp;
             rollout(zp, &ctx, P, Rp, Up, &hp);
             for (int i = 0; i <= ACS_N; i++) J[i][j] = (Rp[i] - r[i]) / stp;
         }
-        double g[ACS_NB], H[ACS_NB][ACS_NB], dH[ACS_NB];
+        float g[ACS_NB], H[ACS_NB][ACS_NB], dH[ACS_NB];
         for (int a = 0; a < ACS_NB; a++) {
             g[a] = 0.0;
             for (int i = 0; i <= ACS_N; i++) g[a] += J[i][a] * r[i];
@@ -388,11 +388,11 @@ ACSOutput acs_mpc_step(const ACSMeasurement *meas, ACSState *state, const ACSPar
         }
         for (int a = 0; a < ACS_NB; a++) dH[a] = H[a][a] + 1e-9;
 
-        static const double mult[5] = {0.1, 1.0, 10.0, 100.0, 1000.0};
-        double lams[5], Zt[5][ACS_NB], Rt[5][ACS_N + 1], Jt[5];
+        static const float mult[5] = {0.1, 1.0, 10.0, 100.0, 1000.0};
+        float lams[5], Zt[5][ACS_NB], Rt[5][ACS_N + 1], Jt[5];
         for (int i = 0; i < 5; i++) {
             lams[i] = lam * mult[i];
-            double A[ACS_NB][ACS_NB], b[ACS_NB], x[ACS_NB];
+            float A[ACS_NB][ACS_NB], b[ACS_NB], x[ACS_NB];
             memcpy(A, H, sizeof A);
             memcpy(b, g, sizeof b);
             for (int a = 0; a < ACS_NB; a++) A[a][a] += lams[i] * dH[a];
@@ -401,14 +401,14 @@ ACSOutput acs_mpc_step(const ACSMeasurement *meas, ACSState *state, const ACSPar
             rollout(Zt[i], &ctx, P, Rt[i], Up, &hp);
             Jt[i] = sumsq(Rt[i], ACS_N + 1);
         }
-        double Jb = NAN;  int ib = 0;                       /* MATLAB min(): first minimum, NaN ignored */
+        float Jb = NAN;  int ib = 0;                       /* MATLAB min(): first minimum, NaN ignored */
         for (int i = 0; i < 5; i++) {
             if (!isnan(Jt[i]) && (isnan(Jb) || Jt[i] < Jb)) { Jb = Jt[i]; ib = i; }
         }
         if (Jb < cost) {
-            double dzn = 0.0;
+            float dzn = 0.0;
             for (int a = 0; a < ACS_NB; a++) dzn = fmax(dzn, fabs(Zt[ib][a] - z[a]));
-            double gain = cost - Jb;
+            float gain = cost - Jb;
             memcpy(z, Zt[ib], sizeof z);
             memcpy(r, Rt[ib], sizeof r);
             cost = Jb;
@@ -422,7 +422,7 @@ ACSOutput acs_mpc_step(const ACSMeasurement *meas, ACSState *state, const ACSPar
 
     /* 7. output and failure handling */
     rollout(z, &ctx, P, r, U, &h_apo);
-    double d_new = U[0];
+    float d_new = U[0];
     info->cost = cost;  info->iters = iters;
     memcpy(info->z, z, sizeof z);
     if (isfinite(d_new) && isfinite(h_apo) && isfinite(cost)) {

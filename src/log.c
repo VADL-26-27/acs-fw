@@ -36,8 +36,8 @@ _Static_assert(sizeof(float) == 4U, "Log format requires 32-bit floats");
 _Static_assert(sizeof(IMURecord) == RECORD_BYTES, "Check record buffer sizing");
 _Static_assert(24U + BLOCK_RECORDS * RECORD_BYTES + 4U <= FLASH_SECTOR_SIZE,
                "A log block must fit in one sector");
-_Static_assert(sizeof(double) == 8U,
-               "Log format requires 64-bit doubles");
+_Static_assert(sizeof(float) == 4U,
+               "Log format requires 64-bit floats");
 _Static_assert(
     24U + ACS_BLOCK_RECORDS * ACS_RECORD_BYTES + 4U
         <= FLASH_SECTOR_SIZE,
@@ -92,7 +92,7 @@ static void put_word(uint32_t *length, uint32_t value) {
     block[(*length)++] = (uint8_t)(value >> shift);
 }
 
-static void put_double(uint32_t *length, double value)
+static void put_float(uint32_t *length, float value)
 {
     uint64_t bits;
     memcpy(&bits, &value, sizeof(bits));
@@ -135,33 +135,33 @@ static void put_acs_record(uint32_t *length,
     put_word(length, record->timestamp_ms);
 
     /* ACSMeasurement */
-    put_double(length, m->t);
-    put_double(length, m->h);
-    put_double(length, m->v);
-    put_double(length, m->p);
-    put_double(length, m->delta_s);
-    put_double(length, m->c);
+    put_float(length, m->t);
+    put_float(length, m->h);
+    put_float(length, m->v);
+    put_float(length, m->p);
+    put_float(length, m->delta_s);
+    put_float(length, m->c);
 
     /* ACSOutput */
-    put_double(length, o->d_cmd);
-    put_double(length, o->apo_pred);
+    put_float(length, o->d_cmd);
+    put_float(length, o->apo_pred);
     put_bool(length, o->ok);
     put_bool(length, o->fault);
 
     /* ACSInfo */
     put_word(length, (uint32_t)i->mode);
     put_bool(length, i->ok);
-    put_double(length, i->cost);
+    put_float(length, i->cost);
     put_word(length, i->iters);
-    put_double(length, i->apo_stowed);
-    put_double(length, i->apo_full);
-    put_double(length, i->s);
+    put_float(length, i->apo_stowed);
+    put_float(length, i->apo_full);
+    put_float(length, i->s);
 
     for (uint32_t j = 0; j < 6U; ++j) {
-        put_double(length, i->z[j]);
+        put_float(length, i->z[j]);
     }
 
-    put_double(length, i->lambda);
+    put_float(length, i->lambda);
     put_word(length, i->fails);
     put_bool(length, i->fault);
 }

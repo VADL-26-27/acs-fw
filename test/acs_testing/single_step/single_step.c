@@ -13,7 +13,7 @@ int main(int argc, char **argv)
     if (argc < 7) { fprintf(stderr, "usage: single_step out.txt t h v p delta_s c [h_tgt]\n"); return 2; }
     static ACSParams P;  static ACSState S;  ACSInfo I;
     acs_mpc_default_params(&P);  acs_mpc_init_state(&S);
-    if (argc > 8) { double ht = strtod(argv[8], NULL); if (!isnan(ht)) P.h_tgt = ht; }
+    if (argc > 8) { float ht = strtod(argv[8], NULL); if (!isnan(ht)) P.h_tgt = ht; }
     ACSMeasurement m = { strtod(argv[2],0), strtod(argv[3],0), strtod(argv[4],0),
                          strtod(argv[5],0), strtod(argv[6],0), strtod(argv[7],0) };
     ACSOutput o = acs_mpc_step(&m, &S, &P, &I);

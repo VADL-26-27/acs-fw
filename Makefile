@@ -15,7 +15,7 @@ CMSIS ?= cmsis
 CPPFLAGS := -DSTM32H753xx -DHSE_VALUE=8000000U -DUSE_PWR_LDO_SUPPLY \
             -Iinc -Isrc -I$(CMSIS) -I$(CMSIS)/Include \
             -I$(CMSIS)/Device/ST/STM32H7xx/Include
-CFLAGS := $(CPUFLAGS) -std=c11 -O3 -g -ffunction-sections -fdata-sections \
+CFLAGS := $(CPUFLAGS) -std=c11 -O2 -g -ffunction-sections -fdata-sections \
           -Wall -Wextra -MMD -MP
 
 # The linker script must use ENTRY(Reset_Handler) and KEEP the vector table.

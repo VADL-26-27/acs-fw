@@ -14,33 +14,33 @@
 
 typedef struct {
     uint32_t n_ang, n_vel;
-    double ang[ACS_LUT_MAX_ANG];                      /* [rad], increasing, ang[0] = 0 */
-    double vel[ACS_LUT_MAX_VEL];                      /* [m/s], increasing             */
-    double cd[ACS_LUT_MAX_ANG][ACS_LUT_MAX_VEL];      /* total-vehicle C_D [ang][vel]  */
+    float ang[ACS_LUT_MAX_ANG];                      /* [rad], increasing, ang[0] = 0 */
+    float vel[ACS_LUT_MAX_VEL];                      /* [m/s], increasing             */
+    float cd[ACS_LUT_MAX_ANG][ACS_LUT_MAX_VEL];      /* total-vehicle C_D [ang][vel]  */
 } ACSDragTable;
 
 struct ACSParams {
-    double g, h_tgt, h_launch, T0, m, d, A, dmax, tau, rate_max, dt;
+    float g, h_tgt, h_launch, T0, m, d, A, dmax, tau, rate_max, dt;
     uint32_t blocks[ACS_NB];
     uint32_t bidx[ACS_N];          /* 0-based step -> block */
     uint32_t max_iter;
-    double w_apo, w_dd;
-    double p_db0, p_flip, t_dwell, s_default;
+    float w_apo, w_dd;
+    float p_db0, p_flip, t_dwell, s_default;
     bool track;
     bool skip_if_not_needed;
-    double h_band;
+    float h_band;
     uint32_t max_fails;
     ACSDragTable lut;
 };
 
 struct ACSState {
     uint32_t tick;
-    double Z[ACS_NB];
+    float Z[ACS_NB];
     bool have_plan;
-    double lam;
-    double d_prev;
-    double s;                      /* NaN until first engagement */
-    double t_s;
+    float lam;
+    float d_prev;
+    float s;                      /* NaN until first engagement */
+    float t_s;
     uint32_t n_flips;
     uint32_t fails;
     bool fault;
@@ -50,7 +50,7 @@ struct ACSState {
 /* Replace the drag table (CFD data). ang_rad[0] must be 0, both axes strictly increasing,
  * n_ang >= 2, n_vel >= 1, all C_D > 0 and finite. cd is row-major [n_ang][n_vel].
  * Returns false (params untouched) on any violation. Call at boot, not mid-flight. */
-bool acs_mpc_set_drag_table(ACSParams *params, uint32_t n_ang, const double *ang_rad,
-                            uint32_t n_vel, const double *vel, const double *cd);
+bool acs_mpc_set_drag_table(ACSParams *params, uint32_t n_ang, const float *ang_rad,
+                            uint32_t n_vel, const float *vel, const float *cd);
 
 #endif
