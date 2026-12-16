@@ -168,7 +168,7 @@ int main(void) {
 
   logger_init(&flash);
 
-  zero_encoders();
+  // zero_encoders();
   while (1) {
 //     if ((deployed) && (now_ms() - deployed_time >= LATCH_HOLD_TIME)) {
 //       set_latch_low(GPIOB, SW_2);
@@ -239,9 +239,14 @@ int main(void) {
 //       }
 //     }
 
-    if (read_encoders() & 1U) {
-      usart_write(&uart2, (const uint8_t *)&encoder_pos[0], sizeof encoder_pos[0]);
-    }
+    uint8_t valid = read_encoders();
+float positions[NUM_ENCODERS];
+
+for (uint8_t i = 0; i < NUM_ENCODERS; ++i) {
+    positions[i] = (valid & (1U << i)) ? encoder_pos[i] : NAN;
+}
+
+usart_write(&uart2, (const uint8_t *)positions, sizeof positions);
     
 
 // #if !HIL_TEST

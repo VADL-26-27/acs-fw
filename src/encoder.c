@@ -20,20 +20,6 @@ void encoder_init(void) {
 }
 
 
-uint8_t zero_encoders(void) {
-  uint8_t zeroed = 0;
-  uint8_t packet[ENCODER_PACKET_SIZE];
-  if (initialized) {
-    for (uint8_t i = 0; i < NUM_ENCODERS; ++i) {
-      if (encoder_exchange(i, 0x70U, packet))
-        zeroed |= 1U << i;
-    }
-  }
-  
-  delay_ms(201U);
-  return zeroed;
-}
-
 bool encoder_exchange(uint8_t i, uint8_t command, uint8_t packet[ENCODER_PACKET_SIZE]) {
   const encoder_t *encoder = &encoders[i];
   
@@ -59,6 +45,20 @@ bool encoder_exchange(uint8_t i, uint8_t command, uint8_t packet[ENCODER_PACKET_
 
   wait_us(40U);
   return ok;
+}
+
+uint8_t zero_encoders(void) {
+  uint8_t zeroed = 0;
+  uint8_t packet[ENCODER_PACKET_SIZE];
+  if (initialized) {
+    for (uint8_t i = 0; i < NUM_ENCODERS; ++i) {
+      if (encoder_exchange(i, 0x70U, packet))
+        zeroed |= 1U << i;
+    }
+  }
+  
+  delay_ms(201U);
+  return zeroed;
 }
 
 static bool encoder_read(uint8_t i) {

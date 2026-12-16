@@ -1,23 +1,38 @@
-"""Read encoder 0 from a dedicated USART2 stream. Start before resetting the board."""
-
 import argparse
+import math
 import struct
 
 import serial
 
+NUM_ENCODERS = 3
+
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument("port", help="serial device, e.g. /dev/cu.usbmodem11203")
     args = parser.parse_args()
-    angle = struct.Struct("<f")
+
+    angles = struct.Struct(f"<{NUM_ENCODERS}f")
+
     try:
         with serial.Serial(args.port, baudrate=1_000_000, timeout=None) as port:
-            print("encoder_0_deg", flush=True)
+            buffer = bytearray(port.read(angles.size))
+
             while True:
-                # Blocking read collects all four bytes, even across USB transfers.
-                degrees, = angle.unpack(port.read(angle.size))
-                print(f"{degrees:.6f}", flush=True)
+                degrees = angles.unpack(buffer)
+
+                # Synchronize using disconnected encoder 0.
+                if not math.isnan(degrees[0]):
+                    del buffer[0]
+                    buffer.extend(port.read(1))
+                    continue
+
+                print(" | ".join(
+                    f"ENC{i}: {d:.3f}" for i, d in enumerate(degrees)
+                ), flush=True)
+
+                buffer = bytearray(port.read(angles.size))
+
     except KeyboardInterrupt:
         return
     except OSError as exc:
